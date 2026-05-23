@@ -21,6 +21,18 @@ class TenantMiddleware
         $slug = $request->route('tenant');
 
         if (! $slug) {
+            $host          = $request->getHost();
+            $url           = config('app.url');
+            $urlStr        = is_string($url) ? $url : 'http://localhost';
+            $centralDomain = parse_url($urlStr, PHP_URL_HOST) ?: 'localhost';
+            $centralDomain = ltrim($centralDomain, '.');
+
+            if ($host !== $centralDomain && str_ends_with($host, '.' . $centralDomain)) {
+                $slug = substr($host, 0, -strlen('.' . $centralDomain));
+            }
+        }
+
+        if (! $slug) {
             abort(404);
         }
 
