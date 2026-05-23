@@ -77,5 +77,35 @@ Route::domain('{tenant}.' . $centralDomain)->middleware(['web', TenantMiddleware
 
             return 'Access granted';
         });
+
+        // Phase 2.1 — Operational Registers
+        Route::get('/environments', function (): Illuminate\Contracts\View\Factory|Illuminate\Contracts\View\View {
+            return view('tenant.environments');
+        })->name('tenant.environments');
+
+        Route::get('/measurement-units', function (): Illuminate\Contracts\View\Factory|Illuminate\Contracts\View\View {
+            return view('tenant.measurement-units');
+        })->name('tenant.measurement-units');
+
+        Route::get('/suppliers', function (): Illuminate\Contracts\View\Factory|Illuminate\Contracts\View\View {
+            return view('tenant.suppliers');
+        })->name('tenant.suppliers');
+
+        Route::get('/employees', function (): Illuminate\Contracts\View\Factory|Illuminate\Contracts\View\View {
+            return view('tenant.employees');
+        })->name('tenant.employees');
+
+        // Phase 2.2 — CRM
+        Route::get('/clients', function (): Illuminate\Contracts\View\Factory|Illuminate\Contracts\View\View {
+            return view('tenant.clients');
+        })->name('tenant.clients');
+
+        Route::get('/crm', function (): Illuminate\Contracts\View\Factory|Illuminate\Contracts\View\View {
+            return view('tenant.crm');
+        })->name('tenant.crm');
     });
+
+    // WhatsApp Webhook (no auth required — external webhook)
+    Route::post('/webhooks/whatsapp', [App\Http\Controllers\Webhooks\WhatsAppWebhookController::class, 'handle'])
+        ->name('tenant.webhooks.whatsapp');
 });

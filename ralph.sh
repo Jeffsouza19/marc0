@@ -7,12 +7,14 @@
 #
 # Uso:
 #   chmod +x ralph.sh
-#   ./ralph.sh [--engine codex|claude|agy] [caminho-do-arquivo]
+#   ./ralph.sh [--engine codex|claude|agy] [--phase 1|5.3] [caminho-do-arquivo]
 #
 # Exemplos:
-#   ./ralph.sh                          # default: codex
-#   ./ralph.sh --engine claude          # usa Claude Code
-#   ./ralph.sh --engine agy     # usa agy (Gemini CLI)
+#   ./ralph.sh                                    # default: codex, roda todas as fases
+#   ./ralph.sh --engine claude                    # usa Claude Code
+#   ./ralph.sh --engine agy                       # usa agy (Antigravity CLI)
+#   ./ralph.sh --phase 1                          # executa apenas a Phase 1
+#   ./ralph.sh --phase 5.3                        # executa apenas a Phase 5.3
 #   ./ralph.sh --engine codex docs/project-phases.md
 #
 # Pre-requisitos:
@@ -25,6 +27,7 @@ set -euo pipefail
 
 ENGINE="codex"
 INPUT_FILE=""
+TARGET_PHASE=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -34,6 +37,14 @@ while [[ $# -gt 0 ]]; do
       ;;
     --engine=*)
       ENGINE="${1#*=}"
+      shift
+      ;;
+    --phase)
+      TARGET_PHASE="$2"
+      shift 2
+      ;;
+    --phase=*)
+      TARGET_PHASE="${1#*=}"
       shift
       ;;
     *)
@@ -49,12 +60,28 @@ if [[ "$ENGINE" != "codex" && "$ENGINE" != "claude" && "$ENGINE" != "agy" ]]; th
   echo "Engine invalida: $ENGINE. Use 'codex', 'claude' ou 'agy'."
   exit 1
 fi
+
 PHASES_DIR=".phases"
 LOG_DIR=".phases/logs"
 PROMPT_DIR=".phases/prompts"
 MANIFEST="$PHASES_DIR/manifest.txt"
 PROGRESS_FILE="$PHASES_DIR/.progress"
 MAX_RETRIES=2
+
+# Normaliza o TARGET_PHASE para corresponder aos nomes dos arquivos (ex: "1" -> "phase-01", "5.3" -> "phase-05-3")
+TARGET_PREFIX=""
+if [ -n "$TARGET_PHASE" ]; then
+  # Remove a palavra "phase", espaços iniciais e converte pontos em hifens
+  CLEAN_PHASE=$(echo "$TARGET_PHASE" | tr '[:upper:]' '[:lower:]' | sed -E 's/^phase[-[:space:]]*//' | sed 's/\./-/g')
+
+  # Adiciona zero à esquerda se for um único dígito (ex: "1" vira "01", "5-3" vira "05-3")
+  if [[ "$CLEAN_PHASE" =~ ^[0-9]$ ]]; then
+    CLEAN_PHASE="0$CLEAN_PHASE"
+  elif [[ "$CLEAN_PHASE" =~ ^[0-9]- ]]; then
+    CLEAN_PHASE="0$CLEAN_PHASE"
+  fi
+  TARGET_PREFIX="phase-${CLEAN_PHASE}"
+fi
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -95,7 +122,7 @@ preflight_checks() {
     fi
   elif [[ "$ENGINE" == "agy" ]]; then
     if ! command -v agy &> /dev/null; then
-      fail "Gemini CLI (agy) nao encontrado. Instale com: npm install -g @google/gemini-cli"
+      fail "Antigravity CLI (agy) nao encontrado. Instale com: npm install -g @google/gemini-cli"
       exit 1
     fi
   fi
@@ -233,7 +260,7 @@ run_engine() {
   local prompt_file="$1"
   local log_file="$2"
 
-  # Exporta contexto da fase atual para os hooks (notify-n8n.sh usa quando .message vem vazio)
+  # Exporta contexto da fase atual para os hooks
   export RALPH_ENGINE="$ENGINE"
   export RALPH_PHASE_TITLE="${RALPH_PHASE_TITLE:-}"
   export RALPH_PHASE_NUM="${RALPH_PHASE_NUM:-}"
@@ -246,7 +273,8 @@ run_engine() {
   elif [[ "$ENGINE" == "claude" ]]; then
     env -u CLAUDECODE claude --dangerously-skip-permissions -p "$(cat "$prompt_file")" --output-format text --verbose 2>&1 | tee "$log_file"
   elif [[ "$ENGINE" == "agy" ]]; then
-    agy --dangerously-skip-permissions --sandbox -p "$(cat "$prompt_file")" | tee "$log_file"
+    # Comando melhorado utilizando -y, output-format e redirecionamento correto
+    agy --dangerously-skip-permissions --sandbox -p "$(cat "$prompt_file")" 2>&1 | tee "$log_file"
   fi
 }
 
@@ -330,18 +358,39 @@ main() {
   total_phases=$(wc -l < "$MANIFEST")
 
   echo ""
-  log "$total_phases fases para implementar"
+  if [ -n "$TARGET_PHASE" ]; then
+    log "Filtro ativo: procurando fase '$TARGET_PHASE' (Prefixo: $TARGET_PREFIX)"
+  else
+    log "$total_phases fases para implementar"
+  fi
   echo ""
 
   local num=0
+  local filtered_count=0
+
   while IFS="|" read -r file title; do
     num=$((num + 1))
+
+    # Aplica o filtro de target phase
+    if [ -n "$TARGET_PREFIX" ]; then
+      if [[ ! "$file" == "$TARGET_PREFIX"* ]]; then
+        continue # Pula as fases que nao correspondem ao alvo
+      fi
+    fi
+
+    filtered_count=$((filtered_count + 1))
+
     if is_phase_done "$file"; then
       echo -e "  ${GREEN}[$num] $title (ja completada)${NC}"
     else
       echo -e "  ${YELLOW}[$num] $title${NC}"
     fi
   done < "$MANIFEST"
+
+  if [ "$filtered_count" -eq 0 ]; then
+    fail "Nenhuma fase encontrada correspondente a '$TARGET_PHASE'"
+    exit 1
+  fi
 
   echo ""
   read -p "Iniciar implementacao? (Y/n) " -n 1 -r
@@ -359,6 +408,13 @@ main() {
 
   while IFS="|" read -r file title; do
     current=$((current + 1))
+
+    # Aplica o filtro de target phase novamente no loop de execucao
+    if [ -n "$TARGET_PREFIX" ]; then
+      if [[ ! "$file" == "$TARGET_PREFIX"* ]]; then
+        continue
+      fi
+    fi
 
     if is_phase_done "$file"; then
       log "Pulando $title (ja completada)"
