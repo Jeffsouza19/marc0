@@ -60,8 +60,11 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 ## 5. Code Quality
 
 - Always use these commands before finish each task `./vendor/bin/rector`, `./vendor/bin/pint` and `./vendor/bin/phpstan`, if it has any error, resolve it before continue
-- 
 
+## 6. Documentation
+
+- Create two files for technical and professional documentation; they should include a summary, introduction, task description, usage examples, and references.
+- Create a file to document an end-to-end test for each task completed. This document should contain simple text, such as a step-by-step guide to correctly performing the task.
 
 === foundation rules ===
 
