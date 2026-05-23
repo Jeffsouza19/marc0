@@ -186,6 +186,8 @@ Voce e um desenvolvedor Laravel senior.
 ## Sua tarefa agora
 Implemente COMPLETAMENTE a fase descrita abaixo.
 
+**Importante** Valide se a phase foi implementada antes de iniciar
+
 Para cada item:
 1. Implemente o codigo completo (nao deixe TODOs ou placeholders)
 2. Crie os testes listados
@@ -244,7 +246,7 @@ run_engine() {
   elif [[ "$ENGINE" == "claude" ]]; then
     env -u CLAUDECODE claude --dangerously-skip-permissions -p "$(cat "$prompt_file")" --output-format text --verbose 2>&1 | tee "$log_file"
   elif [[ "$ENGINE" == "agy" ]]; then
-    agy -y --skip-trust -p "$(cat "$prompt_file")" --output-format text 2>&1 | tee "$log_file"
+    agy --dangerously-skip-permissions --sandbox -p "$(cat "$prompt_file")" | tee "$log_file"
   fi
 }
 
