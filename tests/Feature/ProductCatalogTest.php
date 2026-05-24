@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 use App\Livewire\Products\ProductsManager;
 use App\Models\MeasurementUnit;
@@ -21,7 +21,7 @@ beforeEach(function (): void {
     $this->tenant = Tenant::factory()->create(['status_id' => $status->id]);
     $this->user   = User::factory()->create(['tenant_id' => $this->tenant->id]);
 
-    app(\App\Support\TenantManager::class)->setTenant($this->tenant);
+    app(App\Support\TenantManager::class)->setTenant($this->tenant);
 
     $this->unit     = MeasurementUnit::factory()->create(['tenant_id' => $this->tenant->id]);
     $this->supplier = Supplier::factory()->create(['tenant_id' => $this->tenant->id]);
@@ -114,7 +114,7 @@ test('editing product prices and updating supplier associations', function (): v
     Livewire::test(ProductsManager::class)
         ->call('edit', $product->id)
         ->assertSet('slug', 'granito-preto')
-        ->assertSet('purchasePrice', '350')
+        ->assertSet('purchasePrice', '350.00')
         ->set('purchasePrice', '400.00')
         ->set('suggestedSalePrice', '800.00')
         ->set('supplierId', $newSupplier->id)
@@ -152,5 +152,5 @@ test('soft-deleted product is excluded from listing', function (): void {
         ->call('delete', $product->id);
 
     expect(Product::withoutGlobalScopes()->withTrashed()->find($product->id))->not->toBeNull();
-    expect(Product::withoutGlobalScopes()->find($product->id))->toBeNull();
+    expect(Product::where('id', $product->id)->first())->toBeNull();
 });

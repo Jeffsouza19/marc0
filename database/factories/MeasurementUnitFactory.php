@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Database\Factories;
 
@@ -29,6 +29,7 @@ class MeasurementUnitFactory extends Factory
             ['name' => 'Metro Linear', 'abbreviation' => 'm'],
         ];
 
+        /** @var array{name: string, abbreviation: string} $unit */
         $unit = fake()->randomElement($units);
 
         return [

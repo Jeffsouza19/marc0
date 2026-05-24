@@ -26,7 +26,7 @@ class TenantFactory extends Factory
         return [
             'name'      => $name,
             'slug'      => Str::slug($name) . '-' . Str::random(4),
-            'cnpj'      => '00.000.000/0001-91',
+            'cnpj'      => $this->faker->unique()->numerify('##.###.###/####-##'),
             'email'     => $this->faker->safeEmail(),
             'phone'     => $this->faker->phoneNumber(),
             'status_id' => TenantStatus::factory(),

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Database\Factories;
 
@@ -21,6 +21,7 @@ class EnvironmentFactory extends Factory
      */
     public function definition(): array
     {
+        /** @var string $description */
         $description = fake()->randomElement(['Cozinha', 'Banheiro', 'Quarto', 'Sala', 'Escritório', 'Área de Serviço']);
 
         return [

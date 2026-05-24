@@ -42,17 +42,63 @@
                 </div>
             </div>
             <!-- Navigation Links -->
-            <div class="flex flex-col gap-sm flex-1">
+            <div class="flex flex-col gap-sm flex-1 overflow-y-auto custom-scrollbar">
                 <a class="flex items-center gap-md px-md py-sm {{ request()->routeIs('tenant.dashboard') ? 'bg-on-primary-fixed-variant text-white' : 'text-white opacity-70 hover:bg-on-primary-fixed-variant/50' }} rounded-lg scale-95 duration-75" href="{{ route('tenant.dashboard', ['tenant' => $slug]) }}">
                     <span class="material-symbols-outlined">dashboard</span>
                     <span class="font-label-md text-label-md">Dashboard</span>
                 </a>
-                <a class="flex items-center gap-md px-md py-sm {{ request()->routeIs('tenant.settings.roles') ? 'bg-on-primary-fixed-variant text-white' : 'text-white opacity-70 hover:bg-on-primary-fixed-variant/50' }} rounded-lg scale-95 duration-75" href="{{ route('tenant.settings.roles', ['tenant' => $slug]) }}">
+
+                <div class="px-md pt-md pb-xs text-[10px] font-bold text-on-primary-container opacity-50 uppercase tracking-widest">Cadastros</div>
+                <a class="flex items-center gap-md px-md py-sm {{ request()->routeIs('tenant.environments') ? 'bg-on-primary-fixed-variant text-white' : 'text-white opacity-70 hover:bg-on-primary-fixed-variant/50' }} rounded-lg scale-95 duration-75" href="{{ route('tenant.environments', ['tenant' => $slug]) }}">
+                    <span class="material-symbols-outlined">meeting_room</span>
+                    <span class="font-label-md text-label-md">Ambientes</span>
+                </a>
+                <a class="flex items-center gap-md px-md py-sm {{ request()->routeIs('tenant.measurement-units') ? 'bg-on-primary-fixed-variant text-white' : 'text-white opacity-70 hover:bg-on-primary-fixed-variant/50' }} rounded-lg scale-95 duration-75" href="{{ route('tenant.measurement-units', ['tenant' => $slug]) }}">
+                    <span class="material-symbols-outlined">straighten</span>
+                    <span class="font-label-md text-label-md">Unidades de Medida</span>
+                </a>
+                <a class="flex items-center gap-md px-md py-sm {{ request()->routeIs('tenant.suppliers') ? 'bg-on-primary-fixed-variant text-white' : 'text-white opacity-70 hover:bg-on-primary-fixed-variant/50' }} rounded-lg scale-95 duration-75" href="{{ route('tenant.suppliers', ['tenant' => $slug]) }}">
+                    <span class="material-symbols-outlined">local_shipping</span>
+                    <span class="font-label-md text-label-md">Fornecedores</span>
+                </a>
+                <a class="flex items-center gap-md px-md py-sm {{ request()->routeIs('tenant.employees') ? 'bg-on-primary-fixed-variant text-white' : 'text-white opacity-70 hover:bg-on-primary-fixed-variant/50' }} rounded-lg scale-95 duration-75" href="{{ route('tenant.employees', ['tenant' => $slug]) }}">
+                    <span class="material-symbols-outlined">badge</span>
+                    <span class="font-label-md text-label-md">Funcionários</span>
+                </a>
+
+                <div class="px-md pt-md pb-xs text-[10px] font-bold text-on-primary-container opacity-50 uppercase tracking-widest">CRM</div>
+                <a class="flex items-center gap-md px-md py-sm {{ request()->routeIs('tenant.clients') ? 'bg-on-primary-fixed-variant text-white' : 'text-white opacity-70 hover:bg-on-primary-fixed-variant/50' }} rounded-lg scale-95 duration-75" href="{{ route('tenant.clients', ['tenant' => $slug]) }}">
+                    <span class="material-symbols-outlined">group</span>
+                    <span class="font-label-md text-label-md">Clientes</span>
+                </a>
+                <a class="flex items-center gap-md px-md py-sm {{ request()->routeIs('tenant.crm') ? 'bg-on-primary-fixed-variant text-white' : 'text-white opacity-70 hover:bg-on-primary-fixed-variant/50' }} rounded-lg scale-95 duration-75" href="{{ route('tenant.crm', ['tenant' => $slug]) }}">
                     <span class="material-symbols-outlined">view_kanban</span>
+                    <span class="font-label-md text-label-md">Funil de Vendas</span>
+                </a>
+
+                <div class="px-md pt-md pb-xs text-[10px] font-bold text-on-primary-container opacity-50 uppercase tracking-widest">Estoque</div>
+                <a class="flex items-center gap-md px-md py-sm {{ request()->routeIs('tenant.products') ? 'bg-on-primary-fixed-variant text-white' : 'text-white opacity-70 hover:bg-on-primary-fixed-variant/50' }} rounded-lg scale-95 duration-75" href="{{ route('tenant.products', ['tenant' => $slug]) }}">
+                    <span class="material-symbols-outlined">inventory_2</span>
+                    <span class="font-label-md text-label-md">Produtos</span>
+                </a>
+
+                <div class="px-md pt-md pb-xs text-[10px] font-bold text-on-primary-container opacity-50 uppercase tracking-widest">Projetos & Vendas</div>
+                <a class="flex items-center gap-md px-md py-sm {{ request()->routeIs('tenant.projects') ? 'bg-on-primary-fixed-variant text-white' : 'text-white opacity-70 hover:bg-on-primary-fixed-variant/50' }} rounded-lg scale-95 duration-75" href="{{ route('tenant.projects', ['tenant' => $slug]) }}">
+                    <span class="material-symbols-outlined">design_services</span>
+                    <span class="font-label-md text-label-md">Kanban de Projetos</span>
+                </a>
+                <a class="flex items-center gap-md px-md py-sm {{ request()->routeIs('tenant.service-orders') ? 'bg-on-primary-fixed-variant text-white' : 'text-white opacity-70 hover:bg-on-primary-fixed-variant/50' }} rounded-lg scale-95 duration-75" href="{{ route('tenant.service-orders', ['tenant' => $slug]) }}">
+                    <span class="material-symbols-outlined">engineering</span>
+                    <span class="font-label-md text-label-md">Ordens de Serviço</span>
+                </a>
+
+                <div class="px-md pt-md pb-xs text-[10px] font-bold text-on-primary-container opacity-50 uppercase tracking-widest">Configurações</div>
+                <a class="flex items-center gap-md px-md py-sm {{ request()->routeIs('tenant.settings.roles') ? 'bg-on-primary-fixed-variant text-white' : 'text-white opacity-70 hover:bg-on-primary-fixed-variant/50' }} rounded-lg scale-95 duration-75" href="{{ route('tenant.settings.roles', ['tenant' => $slug]) }}">
+                    <span class="material-symbols-outlined">security</span>
                     <span class="font-label-md text-label-md">Cargos & Permissões</span>
                 </a>
                 <a class="flex items-center gap-md px-md py-sm {{ request()->routeIs('tenant.settings.profile') ? 'bg-on-primary-fixed-variant text-white' : 'text-white opacity-70 hover:bg-on-primary-fixed-variant/50' }} rounded-lg scale-95 duration-75" href="{{ route('tenant.settings.profile', ['tenant' => $slug]) }}">
-                    <span class="material-symbols-outlined">inventory_2</span>
+                    <span class="material-symbols-outlined">person</span>
                     <span class="font-label-md text-label-md">Meu Perfil</span>
                 </a>
             </div>

@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types = 1);
+
+namespace Database\Factories;
+
+use App\Models\Project;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\ProjectVersion>
+ */
+class ProjectVersionFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'project_id'     => Project::factory(),
+            'version_number' => 1,
+            'name'           => 'Version 1',
+            'status'         => 'draft',
+            'total_amount'   => $this->faker->randomFloat(2, 1000, 10000),
+        ];
+    }
+}

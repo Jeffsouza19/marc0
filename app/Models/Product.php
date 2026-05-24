@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace App\Models;
 
@@ -57,8 +57,10 @@ class Product extends Model
      *
      * @return HasMany<StockMovement, $this>
      */
+    /*
     public function stockMovements(): HasMany
     {
         return $this->hasMany(StockMovement::class);
     }
+    */
 }

@@ -1,4 +1,4 @@
-<x-layouts.app>
+<div>
     <div class="flex justify-between items-end pb-sm border-b border-surface-variant">
         <div>
             <p class="font-label-sm text-label-sm text-outline uppercase tracking-wider mb-xs">Cadastros</p>
@@ -73,4 +73,4 @@
             @endif
         </div>
     </div>
-</x-layouts.app>
+</div>

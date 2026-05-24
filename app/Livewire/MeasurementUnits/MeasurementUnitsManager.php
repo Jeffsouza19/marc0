@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace App\Livewire\MeasurementUnits;
 
@@ -48,10 +48,10 @@ class MeasurementUnitsManager extends Component
      */
     public function edit(int $id): void
     {
-        $unit                = MeasurementUnit::findOrFail($id);
-        $this->editingId     = $id;
-        $this->name          = $unit->name;
-        $this->abbreviation  = $unit->abbreviation ?? '';
+        $unit               = MeasurementUnit::findOrFail($id);
+        $this->editingId    = $id;
+        $this->name         = $unit->name;
+        $this->abbreviation = $unit->abbreviation ?? '';
     }
 
     /**
@@ -76,7 +76,7 @@ class MeasurementUnitsManager extends Component
     /**
      * Render the component.
      */
-    public function render(): Factory|View
+    public function render(): Factory | View
     {
         return view('livewire.measurement-units.measurement-units-manager', [
             'units' => MeasurementUnit::all(),

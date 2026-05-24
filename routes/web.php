@@ -3,6 +3,7 @@
 declare(strict_types = 1);
 
 use App\Http\Middleware\TenantMiddleware;
+use App\Models\Project;
 use App\Support\TenantManager;
 use Illuminate\Support\Facades\Route;
 
@@ -79,30 +80,51 @@ Route::domain('{tenant}.' . $centralDomain)->middleware(['web', TenantMiddleware
         });
 
         // Phase 2.1 — Operational Registers
-        Route::get('/environments', function (): Illuminate\Contracts\View\Factory|Illuminate\Contracts\View\View {
+        Route::get('/environments', function (): Illuminate\Contracts\View\Factory | Illuminate\Contracts\View\View {
             return view('tenant.environments');
         })->name('tenant.environments');
 
-        Route::get('/measurement-units', function (): Illuminate\Contracts\View\Factory|Illuminate\Contracts\View\View {
+        Route::get('/measurement-units', function (): Illuminate\Contracts\View\Factory | Illuminate\Contracts\View\View {
             return view('tenant.measurement-units');
         })->name('tenant.measurement-units');
 
-        Route::get('/suppliers', function (): Illuminate\Contracts\View\Factory|Illuminate\Contracts\View\View {
+        Route::get('/suppliers', function (): Illuminate\Contracts\View\Factory | Illuminate\Contracts\View\View {
             return view('tenant.suppliers');
         })->name('tenant.suppliers');
 
-        Route::get('/employees', function (): Illuminate\Contracts\View\Factory|Illuminate\Contracts\View\View {
+        Route::get('/employees', function (): Illuminate\Contracts\View\Factory | Illuminate\Contracts\View\View {
             return view('tenant.employees');
         })->name('tenant.employees');
 
         // Phase 2.2 — CRM
-        Route::get('/clients', function (): Illuminate\Contracts\View\Factory|Illuminate\Contracts\View\View {
+        Route::get('/clients', function (): Illuminate\Contracts\View\Factory | Illuminate\Contracts\View\View {
             return view('tenant.clients');
         })->name('tenant.clients');
 
-        Route::get('/crm', function (): Illuminate\Contracts\View\Factory|Illuminate\Contracts\View\View {
+        Route::get('/crm', function (): Illuminate\Contracts\View\Factory | Illuminate\Contracts\View\View {
             return view('tenant.crm');
         })->name('tenant.crm');
+
+        // Phase 3 — Inventory
+        Route::get('/products', function (): Illuminate\Contracts\View\Factory | Illuminate\Contracts\View\View {
+            return view('tenant.products');
+        })->name('tenant.products');
+
+        // Phase 4 — Projects & Sales
+        Route::get('/projects', function (): Illuminate\Contracts\View\Factory | Illuminate\Contracts\View\View {
+            return view('tenant.projects');
+        })->name('tenant.projects');
+
+        Route::get('/projects/{project}/finalize', function (Project $project): Illuminate\Contracts\View\Factory | Illuminate\Contracts\View\View {
+            return view('tenant.projects.finalize', ['project' => $project]);
+        })->name('tenant.projects.finalize');
+
+        Route::get('/sales/{sale}/invoice', [App\Http\Controllers\Tenant\SaleController::class, 'invoice'])->name('tenant.sales.invoice');
+        Route::get('/sales/{sale}/manifest', [App\Http\Controllers\Tenant\SaleController::class, 'manifest'])->name('tenant.sales.manifest');
+
+        Route::get('/service-orders', function (): Illuminate\Contracts\View\Factory | Illuminate\Contracts\View\View {
+            return view('tenant.service-orders');
+        })->name('tenant.service-orders');
     });
 
     // WhatsApp Webhook (no auth required — external webhook)

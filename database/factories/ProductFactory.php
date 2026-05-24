@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Database\Factories;
 
@@ -23,8 +23,9 @@ class ProductFactory extends Factory
      */
     public function definition(): array
     {
-        $tenant   = Tenant::factory()->create();
-        $name     = fake()->words(2, true);
+        $tenant = Tenant::factory()->create();
+        /** @var string $name */
+        $name = fake()->words(2, true);
 
         return [
             'tenant_id'            => $tenant->id,

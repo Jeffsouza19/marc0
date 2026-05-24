@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 use App\Livewire\Environments\EnvironmentsManager;
 use App\Models\Environment;
@@ -22,7 +22,7 @@ beforeEach(function (): void {
     $this->user = User::factory()->create(['tenant_id' => $this->tenant->id]);
 
     // Set tenant context
-    app(\App\Support\TenantManager::class)->setTenant($this->tenant);
+    app(App\Support\TenantManager::class)->setTenant($this->tenant);
 });
 
 test('authenticated users can create an environment', function (): void {
@@ -46,8 +46,8 @@ test('authenticated users can read environments listing', function (): void {
         'description' => 'Sala de Estar',
     ]);
 
-    $component = Livewire::test(EnvironmentsManager::class);
-    $component->assertSee('Sala de Estar');
+    $testable = Livewire::test(EnvironmentsManager::class);
+    $testable->assertSee('Sala de Estar');
 });
 
 test('authenticated users can update an environment', function (): void {
@@ -101,8 +101,8 @@ test('deleted environments are omitted from listings but historical links persis
 
     $env->delete();
 
-    $component = Livewire::test(EnvironmentsManager::class);
-    $component->assertDontSee('Escritório');
+    $testable = Livewire::test(EnvironmentsManager::class);
+    $testable->assertDontSee('Escritório');
 
     // Confirm the record still exists in DB (historical link preserved)
     expect(Environment::withTrashed()->where('id', $env->id)->exists())->toBeTrue();

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace App\Livewire\Environments;
 
@@ -76,7 +76,7 @@ class EnvironmentsManager extends Component
     /**
      * Render the component.
      */
-    public function render(): Factory|View
+    public function render(): Factory | View
     {
         return view('livewire.environments.environments-manager', [
             'environments' => Environment::all(),

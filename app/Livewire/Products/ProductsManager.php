@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace App\Livewire\Products;
 
@@ -79,15 +79,15 @@ class ProductsManager extends Component
      */
     public function edit(int $id): void
     {
-        $product                   = Product::findOrFail($id);
-        $this->editingId           = $id;
-        $this->slug                = $product->slug;
-        $this->brand               = $product->brand;
-        $this->purchasePrice       = (string) $product->purchase_price;
-        $this->suggestedSalePrice  = (string) $product->suggested_sale_price;
-        $this->measurementUnitId   = $product->measurement_unit_id;
-        $this->supplierId          = $product->supplier_id;
-        $this->minStock            = (string) $product->min_stock;
+        $product                  = Product::findOrFail($id);
+        $this->editingId          = $id;
+        $this->slug               = $product->slug;
+        $this->brand              = $product->brand;
+        $this->purchasePrice      = (string) $product->purchase_price;
+        $this->suggestedSalePrice = (string) $product->suggested_sale_price;
+        $this->measurementUnitId  = $product->measurement_unit_id;
+        $this->supplierId         = $product->supplier_id;
+        $this->minStock           = (string) $product->min_stock;
     }
 
     /**
@@ -117,7 +117,7 @@ class ProductsManager extends Component
     /**
      * Render the component.
      */
-    public function render(): Factory|View
+    public function render(): Factory | View
     {
         return view('livewire.products.products-manager', [
             'products'         => Product::with(['supplier', 'measurementUnit'])->get(),
