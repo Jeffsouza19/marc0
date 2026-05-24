@@ -28,8 +28,8 @@ class CrmKanban extends Component
      */
     public function render(): Factory | View
     {
-        $stages = CrmPipelineStage::with(['leads' => function (\Illuminate\Database\Eloquent\Relations\HasMany $query): void {
-            $query->with('client');
+        $stages = CrmPipelineStage::with(['leads' => function (\Illuminate\Database\Eloquent\Relations\HasMany $hasMany): void {
+            $hasMany->with('client');
         }])->orderBy('order')->get();
 
         return view('livewire.crm.crm-kanban', [

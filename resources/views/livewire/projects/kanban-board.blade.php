@@ -1,60 +1,137 @@
-<div class="p-6">
-    <div class="flex gap-4 overflow-x-auto pb-4">
-        @foreach ($stages as $stage)
-            <div class="flex-shrink-0 w-80 bg-zinc-100 dark:bg-zinc-800 rounded-lg p-4">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="font-bold text-zinc-900 dark:text-zinc-100">{{ $stage->name }}</h3>
-                    <span class="bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 px-2 py-1 rounded text-xs">
-                        {{ $projects->where('kanban_stage_id', $stage->id)->count() }}
-                    </span>
-                </div>
-
-                <div class="space-y-4" wire:key="stage-{{ $stage->id }}">
-                    @foreach ($projects->where('kanban_stage_id', $stage->id) as $project)
-                        <div
-                            draggable="true"
-                            wire:key="project-{{ $project->id }}"
-                            class="bg-white dark:bg-zinc-700 p-4 rounded shadow-sm border border-zinc-200 dark:border-zinc-600 cursor-move"
-                        >
-                            <h4 class="font-semibold text-zinc-900 dark:text-zinc-100">{{ $project->name }}</h4>
-                            <p class="text-sm text-zinc-500 dark:text-zinc-400">{{ $project->client_name }}</p>
-
-                            <div class="mt-4 flex justify-between items-center">
-                                <span class="text-xs text-zinc-400">
-                                    v{{ $project->versions->max('version_number') ?? 0 }}
-                                </span>
-
-                                <flux:dropdown>
-                                    <flux:button icon="ellipsis-vertical" variant="ghost" size="sm" />
-                                    <flux:menu>
-                                        @foreach ($stages as $targetStage)
-                                            @if ($targetStage->id !== $stage->id)
-                                                <flux:menu.item wire:click="moveProject({{ $project->id }}, {{ $targetStage->id }})">
-                                                    Mover para {{ $targetStage->name }}
-                                                </flux:menu.item>
-                                            @endif
-                                        @endforeach
-                                    </flux:menu>
-                                </flux:dropdown>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        @endforeach
+<div class="flex flex-col gap-5 w-full h-full animate-fade-in">
+    <div class="flex justify-between items-center pb-4 border-b border-white/10">
+        <div>
+            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">Kanban de Projetos</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Gerencie fluxos de trabalho em todos os estágios de fabricação e revisão.</p>
+        </div>
+        <button class="bg-gradient-to-tr from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white px-4 py-2.5 rounded-xl font-mono text-xs font-bold flex items-center gap-1.5 transition-all shadow-lg border border-white/15 cursor-pointer">
+            <i data-lucide="plus" class="h-4 w-4 text-white"></i>
+            <span>Novo Projeto</span>
+        </button>
     </div>
 
-    <flux:modal wire:model.self="showApprovalModal" name="approve-project">
+    <div class="flex-1 overflow-x-auto min-h-[500px] py-1 pb-4">
+        <div class="flex gap-4 h-full min-w-[1200px]">
+            @foreach ($stages as $stage)
+                <div class="w-80 flex flex-col bg-slate-950/20 backdrop-blur-xl rounded-2xl border border-white/5 shrink-0">
+                    <!-- Column Banner -->
+                    <div class="p-3.5 bg-white/5 border-b border-white/10 rounded-t-2xl flex justify-between items-center shrink-0">
+                        <span class="text-xs font-bold font-mono text-slate-200 tracking-wide uppercase">
+                            {{ $stage->name }}
+                        </span>
+                        <span class="text-[10px] font-mono font-bold bg-white/10 text-slate-300 border border-white/5 px-2 py-0.5 rounded-full">
+                            {{ $projects->where('kanban_stage_id', $stage->id)->count() }}
+                        </span>
+                    </div>
+
+                    <!-- Column Stage Body Cards -->
+                    <div class="flex-grow p-2.5 flex flex-col gap-2.5 overflow-y-auto max-h-[600px] custom-scrollbar" wire:key="stage-{{ $stage->id }}">
+                        @foreach ($projects->where('kanban_stage_id', $stage->id) as $project)
+                            @php
+                                $isApproved = $stage->name === 'Aprovado';
+                                $version = $project->versions->max('version_number') ?? 1;
+                            @endphp
+                            <div
+                                draggable="true"
+                                wire:key="project-{{ $project->id }}"
+                                class="glass glass-interactive text-left p-4 rounded-xl flex flex-col cursor-pointer transition-all relative group {{ $isApproved ? 'opacity-70' : '' }}"
+                            >
+                                <!-- Card Top Row -->
+                                <div class="flex justify-between items-start mb-2.5">
+                                    <span class="font-mono text-[9px] font-bold text-slate-400">
+                                        PRJ-{{ $project->id }}
+                                    </span>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded leading-none {{ $isApproved ? 'bg-white/10 text-slate-400' : 'bg-indigo-500/20 text-indigo-200 border border-indigo-500/30' }}">
+                                            v{{ $version }}
+                                        </span>
+                                        
+                                        <flux:dropdown>
+                                            <button class="p-1 hover:bg-white/10 rounded text-slate-400 transition-colors">
+                                                <i data-lucide="more-vertical" class="h-3 w-3"></i>
+                                            </button>
+                                            <flux:menu>
+                                                @foreach ($stages as $targetStage)
+                                                    @if ($targetStage->id !== $stage->id)
+                                                        <flux:menu.item wire:click="moveProject({{ $project->id }}, {{ $targetStage->id }})">
+                                                            Mover para {{ $targetStage->name }}
+                                                        </flux:menu.item>
+                                                    @endif
+                                                @endforeach
+                                            </flux:menu>
+                                        </flux:dropdown>
+                                    </div>
+                                </div>
+
+                                <h4 class="text-xs font-bold text-white leading-snug tracking-tight truncate {{ $isApproved ? 'line-through text-slate-400' : '' }}">
+                                    {{ $project->name }}
+                                </h4>
+                                <p class="text-[10px] text-slate-400 truncate mb-4">{{ $project->client_name }}</p>
+
+                                <!-- Progress bar (dummy logic for visual) -->
+                                <div class="w-full bg-white/5 border border-white/5 h-1.5 rounded-full mb-3.5 relative overflow-hidden">
+                                    <div class="bg-gradient-to-r from-indigo-500 to-cyan-400 h-1.5 rounded-full" 
+                                         style="width: {{ $isApproved ? 100 : 35 }}%">
+                                    </div>
+                                </div>
+
+                                <div class="flex justify-between items-center mt-auto">
+                                    <div class="flex items-center gap-1 text-[10px] font-mono text-slate-400">
+                                        @if($isApproved)
+                                            <i data-lucide="check-circle" class="h-3 w-3 text-emerald-400"></i>
+                                            <span class="text-emerald-400 font-bold">Concluído</span>
+                                        @else
+                                            <i data-lucide="clock" class="h-3 w-3 text-slate-400"></i>
+                                            <span>Prazo: 5 dias</span>
+                                        @endif
+                                    </div>
+                                    
+                                    <div class="w-5.5 h-5.5 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-[8px] font-bold text-slate-300">
+                                        {{ substr($project->name, 0, 1) }}
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+
+                        @if($projects->where('kanban_stage_id', $stage->id)->isEmpty())
+                            <div class="flex-grow py-12 flex flex-col items-center justify-center text-center opacity-30">
+                                <i data-lucide="check-circle-2" class="h-6 w-6 text-slate-400 mb-1"></i>
+                                <p class="text-[10px] font-mono">Coluna Vazia</p>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+
+    <flux:modal wire:model.self="showApprovalModal" name="approve-project" class="glass-heavy border border-white/12 rounded-2xl p-6 shadow-2xl animate-scale-up">
         <div class="space-y-6">
             <div>
-                <flux:heading size="lg">Confirmar Aprovação</flux:heading>
-                <flux:text class="mt-2">Deseja aprovar este projeto e gerar a venda?</flux:text>
+                <h3 class="text-lg font-bold text-white">Confirmar Aprovação</h3>
+                <p class="text-sm text-slate-400 mt-2">Deseja aprovar este projeto e gerar a venda?</p>
             </div>
 
-            <div class="flex justify-end gap-2">
-                <flux:button x-on:click="$wire.showApprovalModal = false">Cancelar</flux:button>
-                <flux:button variant="primary" wire:click="confirmApproval">Aprovar e Finalizar Venda</flux:button>
+            <div class="flex justify-end gap-2 pt-4 border-t border-white/10">
+                <button x-on:click="$wire.showApprovalModal = false" class="px-3.5 py-2 border border-white/10 rounded-xl text-xs font-mono font-medium text-slate-400 hover:bg-white/5 cursor-pointer">
+                    Cancelar
+                </button>
+                <button wire:click="confirmApproval" class="px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 border border-white/10 text-white font-mono text-xs font-bold rounded-xl transition-all cursor-pointer shadow-lg">
+                    Aprovar e Finalizar Venda
+                </button>
             </div>
         </div>
     </flux:modal>
+    
+    <script>
+        document.addEventListener('livewire:navigated', () => {
+            lucide.createIcons();
+        });
+        document.addEventListener('livewire:load', () => {
+            lucide.createIcons();
+        });
+        Livewire.hook('message.processed', (message, component) => {
+            lucide.createIcons();
+        });
+    </script>
 </div>

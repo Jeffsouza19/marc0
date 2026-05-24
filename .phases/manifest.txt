@@ -4,3 +4,4 @@ phase-03-inventory-stock-management.md|Phase 3: Inventory & Stock Management
 phase-04-project-management-execution-sales.md|Phase 4: Project Management, Execution & Sales
 phase-05-financial-lifecycle.md|Phase 5: Financial Lifecycle
 phase-06-operations-integrations.md|Phase 6: Operations & Integrations
+phase-07-ui-modernization-glass-edition.md|Phase 7: UI Modernization (Glass Edition Overhaul)
