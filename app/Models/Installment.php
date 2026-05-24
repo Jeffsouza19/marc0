@@ -23,7 +23,7 @@ class Installment extends Model
     {
         return [
             'due_date' => 'date',
-            'paid_at' => 'datetime',
+            'paid_at'  => 'datetime',
         ];
     }
 
@@ -57,30 +57,33 @@ class Installment extends Model
             app(\App\Services\AsaasService::class)->generatePaymentLink($installment);
         });
 
-        static::updating(function (Installment $model): void {
+        static::updating(function (Installment $installment): void {
             $paidStatus = InstallmentStatus::where('name', 'Paid')->first();
-            if ($paidStatus && $model->getOriginal('status_id') === $paidStatus->id && $model->isDirty(['amount', 'due_date', 'sale_id'])) {
+
+            if ($paidStatus && $installment->getOriginal('status_id') === $paidStatus->id && $installment->isDirty(['amount', 'due_date', 'sale_id'])) {
                 throw new \Exception("Cannot modify a paid installment.");
             }
         });
 
-        static::updated(function (Installment $model): void {
+        static::updated(function (Installment $installment): void {
             $paidStatus = InstallmentStatus::where('name', 'Paid')->first();
-            if ($paidStatus && $model->isDirty('status_id') && $model->status_id === $paidStatus->id) {
-                app(\App\Services\InvoiceService::class)->issueForInstallment($model);
+
+            if ($paidStatus && $installment->isDirty('status_id') && $installment->status_id === $paidStatus->id) {
+                app(\App\Services\InvoiceService::class)->issueForInstallment($installment);
 
                 // Update commission status to 'Available for Pay'
                 $availableStatus = CommissionStatus::firstOrCreate(
-                    ['tenant_id' => $model->tenant_id, 'name' => 'Available for Pay'],
+                    ['tenant_id' => $installment->tenant_id, 'name' => 'Available for Pay'],
                     ['color' => '#10B981']
                 );
-                Commission::where('sale_id', $model->sale_id)->update(['status_id' => $availableStatus->id]);
+                Commission::where('sale_id', $installment->sale_id)->update(['status_id' => $availableStatus->id]);
             }
         });
 
-        static::deleting(function (Installment $model): void {
+        static::deleting(function (Installment $installment): void {
             $paidStatus = InstallmentStatus::where('name', 'Paid')->first();
-            if ($paidStatus && $model->status_id === $paidStatus->id) {
+
+            if ($paidStatus && $installment->status_id === $paidStatus->id) {
                 throw new \Exception("Cannot delete a paid installment.");
             }
         });

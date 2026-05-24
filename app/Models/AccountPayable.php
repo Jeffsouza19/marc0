@@ -53,17 +53,18 @@ class AccountPayable extends Model
 
     protected static function booted()
     {
-        static::updating(function (AccountPayable $model): void {
+        static::updating(function (AccountPayable $accountPayable): void {
             $paidStatus = PayableStatus::where('name', 'Paid')->first();
-            if ($paidStatus && $model->getOriginal('status_id') === $paidStatus->id && $model->isDirty(['amount', 'due_date', 'supplier_id'])) {
+
+            if ($paidStatus && $accountPayable->getOriginal('status_id') === $paidStatus->id && $accountPayable->isDirty(['amount', 'due_date', 'supplier_id'])) {
                 throw new \Exception("Cannot modify a paid account payable.");
             }
         });
 
-        static::deleting(function (AccountPayable $model): void {
+        static::deleting(function (AccountPayable $accountPayable): void {
             $paidStatus = PayableStatus::where('name', 'Paid')->first();
 
-            if ($paidStatus && $model->status_id === $paidStatus->id) {
+            if ($paidStatus && $accountPayable->status_id === $paidStatus->id) {
                 throw new \Exception("Cannot delete a paid account payable.");
             }
         });

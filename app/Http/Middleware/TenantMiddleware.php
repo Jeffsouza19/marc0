@@ -42,8 +42,8 @@ class TenantMiddleware
             abort(404);
         }
 
-        // Check if tenant is suspended
-        if ($tenant->status && $tenant->status->name === 'Suspended') {
+        // Check if tenant is suspended (except for webhooks)
+        if (! $request->is('webhooks/*') && $tenant->status && $tenant->status->name === 'Suspended') {
             abort(403, 'Your organization account is suspended. Please contact support.');
         }
 

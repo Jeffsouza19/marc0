@@ -24,6 +24,12 @@ Route::domain($centralDomain)->group(function (): void {
     Route::get('/checkout', [App\Http\Controllers\Auth\CheckoutController::class, 'show'])->name('central.checkout');
     Route::post('/checkout', [App\Http\Controllers\Auth\CheckoutController::class, 'process'])->name('central.checkout.process');
     Route::get('/checkout/success', [App\Http\Controllers\Auth\CheckoutController::class, 'success'])->name('central.checkout.success');
+
+    Route::middleware(['auth'])->prefix('admin')->group(function (): void {
+        Route::get('/dashboard', [App\Http\Controllers\Central\SuperAdminDashboardController::class, 'index'])->name('central.admin.dashboard');
+        Route::post('/tenants/{tenant}/suspend', [App\Http\Controllers\Central\SuperAdminDashboardController::class, 'suspendTenant'])->name('central.admin.tenants.suspend');
+        Route::post('/tenants/{tenant}/activate', [App\Http\Controllers\Central\SuperAdminDashboardController::class, 'activateTenant'])->name('central.admin.tenants.activate');
+    });
 });
 
 // Tenant Subdomain Routes
@@ -55,6 +61,8 @@ Route::domain('{tenant}.' . $centralDomain)->middleware(['web', TenantMiddleware
         Route::get('/dashboard', function (): Illuminate\Contracts\View\Factory | Illuminate\Contracts\View\View {
             return view('tenant.dashboard');
         })->name('tenant.dashboard');
+
+        Route::post('/settings/dashboard/widgets', [App\Http\Controllers\DashboardSettingsController::class, 'saveWidgets'])->name('tenant.settings.dashboard.widgets');
 
         // User Profile Settings
         Route::get('/settings/profile', function (): Illuminate\Contracts\View\Factory | Illuminate\Contracts\View\View {
@@ -133,6 +141,11 @@ Route::domain('{tenant}.' . $centralDomain)->middleware(['web', TenantMiddleware
 
     // Asaas Webhook
     Route::post('/webhooks/asaas', [App\Http\Controllers\AsaasWebhookController::class, 'handle'])
-        ->withoutMiddleware([App\Http\Middleware\VerifyCsrfToken::class]) // Assuming we disable CSRF for webhooks later, but Pest handles it
+        ->withoutMiddleware([Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class]) // Assuming we disable CSRF for webhooks later, but Pest handles it
         ->name('tenant.webhooks.asaas');
+
+    // Google Calendar Webhook
+    Route::post('/webhooks/google-calendar', App\Http\Controllers\GoogleCalendarWebhookController::class)
+        ->withoutMiddleware([Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class])
+        ->name('tenant.webhooks.google-calendar');
 });

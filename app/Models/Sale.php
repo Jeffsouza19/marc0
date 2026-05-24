@@ -60,25 +60,25 @@ class Sale extends Model
 
     protected static function booted()
     {
-        static::created(function (Sale $model): void {
-            if ($model->user_id) {
+        static::created(function (Sale $sale): void {
+            if ($sale->user_id) {
                 $statusPending = CommissionStatus::firstOrCreate(
-                    ['tenant_id' => $model->tenant_id, 'name' => 'Pending'],
+                    ['tenant_id' => $sale->tenant_id, 'name' => 'Pending'],
                     ['color' => '#FCD34D']
                 );
 
                 // For example: 5% commission
                 $percentage = 500; // 5.00%
                 /** @var numeric $totalAmount */
-                $totalAmount = $model->total_amount;
-                $amount = (int) ($totalAmount * ($percentage / 10000) * 100); // total_amount is decimal, convert to cents
+                $totalAmount = $sale->total_amount;
+                $amount      = (int) ($totalAmount * ($percentage / 10000) * 100); // total_amount is decimal, convert to cents
 
                 Commission::create([
-                    'tenant_id' => $model->tenant_id,
-                    'user_id' => $model->user_id,
-                    'sale_id' => $model->id,
-                    'status_id' => $statusPending->id,
-                    'amount' => $amount,
+                    'tenant_id'  => $sale->tenant_id,
+                    'user_id'    => $sale->user_id,
+                    'sale_id'    => $sale->id,
+                    'status_id'  => $statusPending->id,
+                    'amount'     => $amount,
                     'percentage' => $percentage,
                 ]);
             }

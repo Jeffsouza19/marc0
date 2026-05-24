@@ -45,23 +45,23 @@ class Check extends Model
 
     protected static function booted()
     {
-        static::updated(function (Check $model): void {
-            if ($model->isDirty('status_id')) {
+        static::updated(function (Check $check): void {
+            if ($check->isDirty('status_id')) {
                 CheckHistory::create([
-                    'check_id' => $model->id,
-                    'previous_status_id' => $model->getOriginal('status_id'),
-                    'new_status_id' => $model->status_id,
-                    'user_id' => auth()->id() ?? User::first()->id ?? 1, // Fallback for tests
-                    'description' => 'Status changed automatically',
+                    'check_id'           => $check->id,
+                    'previous_status_id' => $check->getOriginal('status_id'),
+                    'new_status_id'      => $check->status_id,
+                    'user_id'            => auth()->id() ?? User::first()->id ?? 1, // Fallback for tests
+                    'description'        => 'Status changed automatically',
                 ]);
             }
         });
 
-        static::created(function (Check $model): void {
+        static::created(function (Check $check): void {
             CheckHistory::create([
-                'check_id'           => $model->id,
+                'check_id'           => $check->id,
                 'previous_status_id' => null,
-                'new_status_id'      => $model->status_id,
+                'new_status_id'      => $check->status_id,
                 'user_id'            => auth()->id() ?? User::first()->id ?? 1, // Fallback for tests
                 'description'        => 'Check registered',
             ]);
