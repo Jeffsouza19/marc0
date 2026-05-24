@@ -1,0 +1,85 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e5]: factory
+      - generic [ref=e6]:
+        - heading "Marc0 Woodwork" [level=1] [ref=e7]
+        - paragraph [ref=e8]: Shop Floor v2.4
+    - generic [ref=e9]:
+      - link "dashboard Dashboard" [ref=e10] [cursor=pointer]:
+        - /url: http://marc0.localhost/dashboard
+        - generic [ref=e11]: dashboard
+        - generic [ref=e12]: Dashboard
+      - generic [ref=e13]: Cadastros
+      - link "meeting_room Ambientes" [ref=e14] [cursor=pointer]:
+        - /url: http://marc0.localhost/environments
+        - generic [ref=e15]: meeting_room
+        - generic [ref=e16]: Ambientes
+      - link "straighten Unidades de Medida" [ref=e17] [cursor=pointer]:
+        - /url: http://marc0.localhost/measurement-units
+        - generic [ref=e18]: straighten
+        - generic [ref=e19]: Unidades de Medida
+      - link "local_shipping Fornecedores" [ref=e20] [cursor=pointer]:
+        - /url: http://marc0.localhost/suppliers
+        - generic [ref=e21]: local_shipping
+        - generic [ref=e22]: Fornecedores
+      - link "badge Funcionários" [ref=e23] [cursor=pointer]:
+        - /url: http://marc0.localhost/employees
+        - generic [ref=e24]: badge
+        - generic [ref=e25]: Funcionários
+      - generic [ref=e26]: CRM
+      - link "group Clientes" [ref=e27] [cursor=pointer]:
+        - /url: http://marc0.localhost/clients
+        - generic [ref=e28]: group
+        - generic [ref=e29]: Clientes
+      - link "view_kanban Funil de Vendas" [ref=e30] [cursor=pointer]:
+        - /url: http://marc0.localhost/crm
+        - generic [ref=e31]: view_kanban
+        - generic [ref=e32]: Funil de Vendas
+      - generic [ref=e33]: Estoque
+      - link "inventory_2 Produtos" [ref=e34] [cursor=pointer]:
+        - /url: http://marc0.localhost/products
+        - generic [ref=e35]: inventory_2
+        - generic [ref=e36]: Produtos
+      - generic [ref=e37]: Projetos & Vendas
+      - link "design_services Kanban de Projetos" [ref=e38] [cursor=pointer]:
+        - /url: http://marc0.localhost/projects
+        - generic [ref=e39]: design_services
+        - generic [ref=e40]: Kanban de Projetos
+      - link "engineering Ordens de Serviço" [ref=e41] [cursor=pointer]:
+        - /url: http://marc0.localhost/service-orders
+        - generic [ref=e42]: engineering
+        - generic [ref=e43]: Ordens de Serviço
+      - generic [ref=e44]: Configurações
+      - link "security Cargos & Permissões" [ref=e45] [cursor=pointer]:
+        - /url: http://marc0.localhost/settings/roles
+        - generic [ref=e46]: security
+        - generic [ref=e47]: Cargos & Permissões
+      - link "person Meu Perfil" [ref=e48] [cursor=pointer]:
+        - /url: http://marc0.localhost/settings/profile
+        - generic [ref=e49]: person
+        - generic [ref=e50]: Meu Perfil
+    - generic [ref=e51]:
+      - generic [ref=e52]: Olá, Jeff Owner
+      - link "logout Log Out" [ref=e53] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e54]: logout
+        - generic [ref=e55]: Log Out
+  - main [ref=e56]:
+    - generic [ref=e58]:
+      - generic:
+        - heading "Acesso por Link Mágico" [level=1]
+        - paragraph: Digite o seu e-mail cadastrado e enviaremos um link de login
+      - generic:
+        - generic:
+          - generic [ref=e59]: Endereço de E-mail
+          - generic:
+            - generic:
+              - img
+            - textbox "Endereço de E-mail" [ref=e60]:
+              - /placeholder: nome@suaempresa.com
+        - button "Enviar Link de Acesso" [ref=e61]:
+          - img [ref=e63]
+          - generic [ref=e66]: Enviar Link de Acesso
+      - link "Entrar com Senha (Fallback)" [ref=e67] [cursor=pointer]:
+        - /url: "#"

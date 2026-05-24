@@ -1,0 +1,42 @@
+- generic [ref=e4]:
+  - generic [ref=e5]:
+    - heading "Marc0 ERP" [level=1] [ref=e6]
+    - paragraph [ref=e7]: Registre sua marcenaria ou marmoraria e comece hoje mesmo
+  - generic [ref=e8]:
+    - generic [ref=e9]:
+      - generic [ref=e10]: Nome do Proprietário
+      - generic [ref=e11]:
+        - generic:
+          - img
+        - textbox "Nome do Proprietário" [ref=e12]:
+          - /placeholder: "Ex: João da Silva"
+    - generic [ref=e13]:
+      - generic [ref=e14]: E-mail
+      - generic [ref=e15]:
+        - generic:
+          - img
+        - textbox "E-mail" [ref=e16]:
+          - /placeholder: "Ex: joao@empresa.com"
+    - generic [ref=e17]:
+      - generic [ref=e18]: Telefone
+      - generic [ref=e19]:
+        - generic:
+          - img
+        - textbox "Telefone" [ref=e20]:
+          - /placeholder: "Ex: (11) 99999-9999"
+    - generic [ref=e21]:
+      - generic [ref=e22]: CPF ou CNPJ
+      - generic [ref=e23]:
+        - generic:
+          - img
+        - textbox "CPF ou CNPJ" [ref=e24]:
+          - /placeholder: "Ex: 00.000.000/0001-00"
+    - generic [ref=e25]:
+      - generic [ref=e26]: Subdomínio da Empresa (Slug)
+      - generic [ref=e27]:
+        - textbox "Subdomínio da Empresa (Slug)" [ref=e29]:
+          - /placeholder: minha-empresa
+        - generic [ref=e30]: .marc0.com
+    - button "Ir para o Pagamento" [ref=e32]:
+      - img [ref=e34]
+      - generic [ref=e37]: Ir para o Pagamento

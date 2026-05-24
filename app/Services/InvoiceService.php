@@ -17,11 +17,12 @@ class InvoiceService
     {
         $tenant = $installment->sale->tenant ?? $installment->tenant;
 
-        if (!$tenant) {
+        if (! $tenant) {
             return;
         }
 
-        $statusPending = InvoiceStatus::firstOrCreate(            ['tenant_id' => $tenant->id, 'name' => 'Issued'],
+        $statusPending = InvoiceStatus::firstOrCreate(
+            ['tenant_id' => $tenant->id, 'name' => 'Issued'],
             ['color' => '#10B981']
         );
 

@@ -51,12 +51,12 @@ class Conversation extends Model
     /**
      * Scope a query to only include inactive conversations (unanswered for > 2 hours).
      *
-     * @param \Illuminate\Database\Eloquent\Builder<self> $query
+     * @param \Illuminate\Database\Eloquent\Builder<self> $builder
      * @return \Illuminate\Database\Eloquent\Builder<self>
      */
-    public function scopeInactive(\Illuminate\Database\Eloquent\Builder $query): \Illuminate\Database\Eloquent\Builder
+    public function scopeInactive(\Illuminate\Database\Eloquent\Builder $builder): \Illuminate\Database\Eloquent\Builder
     {
-        return $query->where('is_answered', false)
+        return $builder->where('is_answered', false)
             ->where('last_client_message_at', '<=', now()->subHours(2));
     }
 }

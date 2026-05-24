@@ -1,0 +1,77 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e5]: factory
+      - generic [ref=e6]:
+        - heading "Marc0 Woodwork" [level=1] [ref=e7]
+        - paragraph [ref=e8]: Shop Floor v2.4
+    - generic [ref=e9]:
+      - link "dashboard Dashboard" [ref=e10] [cursor=pointer]:
+        - /url: http://marc0.localhost/dashboard
+        - generic [ref=e11]: dashboard
+        - generic [ref=e12]: Dashboard
+      - generic [ref=e13]: Cadastros
+      - link "meeting_room Ambientes" [ref=e14] [cursor=pointer]:
+        - /url: http://marc0.localhost/environments
+        - generic [ref=e15]: meeting_room
+        - generic [ref=e16]: Ambientes
+      - link "straighten Unidades de Medida" [ref=e17] [cursor=pointer]:
+        - /url: http://marc0.localhost/measurement-units
+        - generic [ref=e18]: straighten
+        - generic [ref=e19]: Unidades de Medida
+      - link "local_shipping Fornecedores" [ref=e20] [cursor=pointer]:
+        - /url: http://marc0.localhost/suppliers
+        - generic [ref=e21]: local_shipping
+        - generic [ref=e22]: Fornecedores
+      - link "badge Funcionários" [ref=e23] [cursor=pointer]:
+        - /url: http://marc0.localhost/employees
+        - generic [ref=e24]: badge
+        - generic [ref=e25]: Funcionários
+      - generic [ref=e26]: CRM
+      - link "group Clientes" [ref=e27] [cursor=pointer]:
+        - /url: http://marc0.localhost/clients
+        - generic [ref=e28]: group
+        - generic [ref=e29]: Clientes
+      - link "view_kanban Funil de Vendas" [ref=e30] [cursor=pointer]:
+        - /url: http://marc0.localhost/crm
+        - generic [ref=e31]: view_kanban
+        - generic [ref=e32]: Funil de Vendas
+      - generic [ref=e33]: Estoque
+      - link "inventory_2 Produtos" [ref=e34] [cursor=pointer]:
+        - /url: http://marc0.localhost/products
+        - generic [ref=e35]: inventory_2
+        - generic [ref=e36]: Produtos
+      - generic [ref=e37]: Configurações
+      - link "security Cargos & Permissões" [ref=e38] [cursor=pointer]:
+        - /url: http://marc0.localhost/settings/roles
+        - generic [ref=e39]: security
+        - generic [ref=e40]: Cargos & Permissões
+      - link "person Meu Perfil" [ref=e41] [cursor=pointer]:
+        - /url: http://marc0.localhost/settings/profile
+        - generic [ref=e42]: person
+        - generic [ref=e43]: Meu Perfil
+    - generic [ref=e44]:
+      - generic [ref=e45]: Olá, Jeff Owner
+      - link "logout Log Out" [ref=e46] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e47]: logout
+        - generic [ref=e48]: Log Out
+  - main [ref=e49]:
+    - generic [ref=e50]:
+      - generic [ref=e52]:
+        - paragraph [ref=e53]: Cadastros
+        - heading "Unidades de Medida" [level=2] [ref=e54]
+      - generic [ref=e55]:
+        - generic [ref=e56]:
+          - heading "Nova Unidade" [level=3] [ref=e57]
+          - generic [ref=e58]:
+            - generic [ref=e59]:
+              - generic [ref=e60]: Nome
+              - textbox "Metro Quadrado" [ref=e61]
+            - generic [ref=e62]:
+              - generic [ref=e63]: Abreviação (opcional)
+              - textbox "m²" [ref=e64]
+            - button "Criar" [ref=e66]
+        - generic [ref=e67]:
+          - heading "Unidades Cadastradas" [level=3] [ref=e68]
+          - paragraph [ref=e69]: Nenhuma unidade cadastrada.

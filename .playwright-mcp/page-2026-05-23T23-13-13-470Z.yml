@@ -1,0 +1,170 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e5]: factory
+      - generic [ref=e6]:
+        - heading "Marc0 Woodwork" [level=1] [ref=e7]
+        - paragraph [ref=e8]: Shop Floor v2.4
+    - generic [ref=e9]:
+      - link "dashboard Dashboard" [ref=e10] [cursor=pointer]:
+        - /url: http://marc0.localhost/dashboard
+        - generic [ref=e11]: dashboard
+        - generic [ref=e12]: Dashboard
+      - generic [ref=e13]: Cadastros
+      - link "meeting_room Ambientes" [ref=e14] [cursor=pointer]:
+        - /url: http://marc0.localhost/environments
+        - generic [ref=e15]: meeting_room
+        - generic [ref=e16]: Ambientes
+      - link "straighten Unidades de Medida" [ref=e17] [cursor=pointer]:
+        - /url: http://marc0.localhost/measurement-units
+        - generic [ref=e18]: straighten
+        - generic [ref=e19]: Unidades de Medida
+      - link "local_shipping Fornecedores" [ref=e20] [cursor=pointer]:
+        - /url: http://marc0.localhost/suppliers
+        - generic [ref=e21]: local_shipping
+        - generic [ref=e22]: Fornecedores
+      - link "badge Funcionários" [ref=e23] [cursor=pointer]:
+        - /url: http://marc0.localhost/employees
+        - generic [ref=e24]: badge
+        - generic [ref=e25]: Funcionários
+      - generic [ref=e26]: CRM
+      - link "group Clientes" [ref=e27] [cursor=pointer]:
+        - /url: http://marc0.localhost/clients
+        - generic [ref=e28]: group
+        - generic [ref=e29]: Clientes
+      - link "view_kanban Funil de Vendas" [ref=e30] [cursor=pointer]:
+        - /url: http://marc0.localhost/crm
+        - generic [ref=e31]: view_kanban
+        - generic [ref=e32]: Funil de Vendas
+      - generic [ref=e33]: Estoque
+      - link "inventory_2 Produtos" [ref=e34] [cursor=pointer]:
+        - /url: http://marc0.localhost/products
+        - generic [ref=e35]: inventory_2
+        - generic [ref=e36]: Produtos
+      - generic [ref=e37]: Configurações
+      - link "security Cargos & Permissões" [ref=e38] [cursor=pointer]:
+        - /url: http://marc0.localhost/settings/roles
+        - generic [ref=e39]: security
+        - generic [ref=e40]: Cargos & Permissões
+      - link "person Meu Perfil" [ref=e41] [cursor=pointer]:
+        - /url: http://marc0.localhost/settings/profile
+        - generic [ref=e42]: person
+        - generic [ref=e43]: Meu Perfil
+    - generic [ref=e44]:
+      - generic [ref=e45]: Olá, Jeff Owner
+      - link "logout Log Out" [ref=e46] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e47]: logout
+        - generic [ref=e48]: Log Out
+  - main [ref=e49]:
+    - generic [ref=e50]:
+      - generic [ref=e51]:
+        - paragraph [ref=e52]: Visão Geral
+        - heading "Executive Dashboard" [level=2] [ref=e53]
+      - generic [ref=e54]:
+        - button "download Exportar Relatório" [ref=e55]:
+          - generic [ref=e56]: download
+          - text: Exportar Relatório
+        - button "add Nova Ordem de Serviço" [ref=e57]:
+          - generic [ref=e58]: add
+          - text: Nova Ordem de Serviço
+    - generic [ref=e59]:
+      - generic [ref=e60]:
+        - generic [ref=e61]:
+          - generic [ref=e63]: architecture
+          - generic [ref=e64]:
+            - generic [ref=e65]: trending_up
+            - text: +12%
+        - generic [ref=e66]:
+          - heading "48" [level=3] [ref=e67]
+          - paragraph [ref=e68]: Total Active Projects
+      - generic [ref=e69]:
+        - generic [ref=e70]:
+          - generic [ref=e72]: attach_money
+          - generic [ref=e73]:
+            - generic [ref=e74]: trending_up
+            - text: +4.2%
+        - generic [ref=e75]:
+          - heading "$1.2M" [level=3] [ref=e76]
+          - paragraph [ref=e77]: Monthly Revenue
+      - generic [ref=e78]:
+        - generic [ref=e79]:
+          - generic [ref=e81]: warning
+          - generic [ref=e82]: Ação Necessária
+        - generic [ref=e83]:
+          - generic [ref=e84]:
+            - heading "14" [level=3] [ref=e85]
+            - generic [ref=e86]: Items
+          - paragraph [ref=e87]: Alertas de Estoque Baixo
+          - generic [ref=e88]:
+            - generic [ref=e89]:
+              - paragraph [ref=e90]: Materiais
+              - paragraph [ref=e91]: "9"
+            - generic [ref=e93]:
+              - paragraph [ref=e94]: Sobras
+              - paragraph [ref=e95]: "5"
+      - generic [ref=e96]:
+        - generic [ref=e97]:
+          - heading "Volume de Produção" [level=3] [ref=e98]
+          - generic [ref=e99]: Últimos 30 dias
+        - generic [ref=e100]:
+          - generic [ref=e102]: "Semana 1: 40u"
+          - generic [ref=e104]: "Semana 2: 65u"
+          - generic [ref=e106]: "Semana 3: 45u"
+          - generic [ref=e108]: "Semana 4: 80u"
+          - generic [ref=e110]: "Semana 5: 55u"
+          - generic [ref=e112]: "Semana 6: 90u"
+          - generic [ref=e114]: "Semana 7: 70u"
+        - generic [ref=e115]:
+          - generic [ref=e116]: S1
+          - generic [ref=e117]: S2
+          - generic [ref=e118]: S3
+          - generic [ref=e119]: S4
+          - generic [ref=e120]: S5
+          - generic [ref=e121]: S6
+          - generic [ref=e122]: S7
+      - generic [ref=e123]:
+        - generic [ref=e124]:
+          - heading "Atividades Recentes" [level=3] [ref=e125]
+          - button "more_vert" [ref=e126]:
+            - generic [ref=e127]: more_vert
+        - generic [ref=e128]:
+          - generic [ref=e129]:
+            - generic [ref=e132]: check
+            - generic [ref=e133]:
+              - paragraph [ref=e134]: PRJ-8902 versão aprovada pelo Controle de Qualidade
+              - paragraph [ref=e135]: 10 min atrás • Sarah J.
+          - generic [ref=e136]:
+            - generic [ref=e139]: edit_document
+            - generic [ref=e140]:
+              - paragraph [ref=e141]: BOM atualizado para PRJ-8850
+              - paragraph [ref=e142]: 1 hora atrás • Mike T.
+          - generic [ref=e143]:
+            - generic [ref=e146]: priority_high
+            - generic [ref=e147]:
+              - paragraph [ref=e148]: Falta de matéria-prima sinalizada na Máquina C
+              - paragraph [ref=e149]: 3 horas atrás • Sistema
+          - generic [ref=e150]:
+            - generic [ref=e152]: check
+            - generic [ref=e153]:
+              - paragraph [ref=e154]: PRJ-8711 versão aprovada pelo Cliente
+              - paragraph [ref=e155]: Ontem • Alex W.
+        - button "Ver Todas as Atividades" [ref=e157]
+    - generic [ref=e159]:
+      - generic:
+        - generic [ref=e162]: Passo 1 de 4
+        - button "Pular Tour" [ref=e163]:
+          - img [ref=e165]
+          - generic [ref=e168]: Pular Tour
+      - generic:
+        - generic:
+          - heading "1. Painel Principal" [level=2]
+          - paragraph: Bem-vindo ao seu novo ERP! O painel principal é o coração da sua gestão. Aqui você visualiza um resumo rápido do faturamento mensal, número de novos projetos, status do caixa e pendências de atendimento.
+        - generic:
+          - button "Voltar" [disabled]:
+            - generic:
+              - img
+            - generic: Voltar
+          - button "Próximo" [ref=e174]:
+            - img [ref=e176]
+            - generic [ref=e179]: Próximo

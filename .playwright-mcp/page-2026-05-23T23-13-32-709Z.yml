@@ -1,0 +1,201 @@
+- generic [ref=e2]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - img [ref=e7]
+      - generic [ref=e10]: Internal Server Error
+    - button "Copy as Markdown" [ref=e11] [cursor=pointer]:
+      - img [ref=e12]
+      - generic [ref=e15]: Copy as Markdown
+  - generic [ref=e18]:
+    - generic [ref=e19]:
+      - heading "Livewire\\Features\\SupportMultipleRootElementDetection\\MultipleRootElementsDetectedException" [level=1] [ref=e20]
+      - generic [ref=e22]: vendor/livewire/livewire/src/Features/SupportMultipleRootElementDetection/SupportMultipleRootElementDetection.php:26
+      - paragraph [ref=e23]: "Livewire only supports one HTML element per component. Multiple root elements detected for component: [environments.environments-manager]"
+    - generic [ref=e24]:
+      - generic [ref=e25]:
+        - generic [ref=e26]:
+          - generic [ref=e27]: LARAVEL
+          - generic [ref=e28]: 13.11.2
+        - generic [ref=e29]:
+          - generic [ref=e30]: PHP
+          - generic [ref=e31]: 8.5.6
+      - generic [ref=e32]:
+        - img [ref=e33]
+        - text: UNHANDLED
+      - generic [ref=e36]: CODE 0
+    - generic [ref=e38]:
+      - generic [ref=e39]:
+        - img [ref=e40]
+        - text: "500"
+      - generic [ref=e43]:
+        - img [ref=e44]
+        - text: GET
+      - generic [ref=e47]: http://marc0.localhost/environments
+      - button [ref=e48] [cursor=pointer]:
+        - img [ref=e49]
+  - generic [ref=e53]:
+    - generic [ref=e54]:
+      - generic [ref=e55]:
+        - img [ref=e57]
+        - heading "Exception trace" [level=3] [ref=e60]
+      - generic [ref=e61]:
+        - generic [ref=e63] [cursor=pointer]:
+          - img [ref=e64]
+          - generic [ref=e68]: 13 vendor frames
+          - button [ref=e69]:
+            - img [ref=e70]
+        - generic [ref=e74]:
+          - generic [ref=e75] [cursor=pointer]:
+            - generic [ref=e78]:
+              - code [ref=e82]:
+                - generic [ref=e83]: "Illuminate\\Pipeline\\Pipeline->{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():178}()"
+              - generic [ref=e85]: app/Http/Middleware/TenantMiddleware.php:61
+            - button [ref=e87]:
+              - img [ref=e88]
+          - code [ref=e96]:
+            - generic [ref=e97]: 56 // Remove the tenant parameter from the route parameters so controllers don't need to accept it
+            - generic [ref=e98]: "57 if ($request->route()) {"
+            - generic [ref=e99]: 58 $request->route()->forgetParameter('tenant');
+            - generic [ref=e100]: "59 }"
+            - generic [ref=e101]: "60"
+            - generic [ref=e102]: 61 $response = $next($request);
+            - generic [ref=e103]: "62"
+            - generic [ref=e104]: 63 /** @var Response $response */
+            - generic [ref=e105]: 64 return $response;
+            - generic [ref=e106]: "65 }"
+            - generic [ref=e107]: "66}"
+            - generic [ref=e108]: "67"
+        - generic [ref=e110] [cursor=pointer]:
+          - img [ref=e111]
+          - generic [ref=e115]: 49 vendor frames
+          - button [ref=e116]:
+            - img [ref=e117]
+        - generic [ref=e122] [cursor=pointer]:
+          - generic [ref=e125]:
+            - code [ref=e129]:
+              - generic [ref=e130]: Illuminate\Foundation\Application->handleRequest()
+            - generic [ref=e132]: public/index.php:22
+          - button [ref=e134]:
+            - img [ref=e135]
+        - generic [ref=e140] [cursor=pointer]:
+          - img [ref=e141]
+          - generic [ref=e145]: 1 vendor frame
+          - button [ref=e146]:
+            - img [ref=e147]
+    - generic [ref=e151]:
+      - generic [ref=e152]:
+        - generic [ref=e153]:
+          - img [ref=e155]
+          - heading "Queries" [level=3] [ref=e157]
+        - generic [ref=e159]: 1-5 of 5
+      - generic [ref=e160]:
+        - generic [ref=e161]:
+          - generic [ref=e162]:
+            - generic [ref=e163]:
+              - img [ref=e164]
+              - generic [ref=e166]: pgsql
+            - code [ref=e170]:
+              - generic [ref=e171]: select * from "sessions" where "id" = 'SRzBWffmTAFJ88jy6zfDAoVgpw3Jal5BYHe8cb9e' limit 1
+          - generic [ref=e172]: 9.09ms
+        - generic [ref=e173]:
+          - generic [ref=e174]:
+            - generic [ref=e175]:
+              - img [ref=e176]
+              - generic [ref=e178]: pgsql
+            - code [ref=e182]:
+              - generic [ref=e183]: select * from "users" where "id" = 1 limit 1
+          - generic [ref=e184]: 1.31ms
+        - generic [ref=e185]:
+          - generic [ref=e186]:
+            - generic [ref=e187]:
+              - img [ref=e188]
+              - generic [ref=e190]: pgsql
+            - code [ref=e194]:
+              - generic [ref=e195]: select * from "tenants" where "slug" = 'marc0' limit 1
+          - generic [ref=e196]: 0.65ms
+        - generic [ref=e197]:
+          - generic [ref=e198]:
+            - generic [ref=e199]:
+              - img [ref=e200]
+              - generic [ref=e202]: pgsql
+            - code [ref=e206]:
+              - generic [ref=e207]: select * from "tenant_statuses" where "tenant_statuses"."id" = 1 limit 1
+          - generic [ref=e208]: 0.47ms
+        - generic [ref=e209]:
+          - generic [ref=e210]:
+            - generic [ref=e211]:
+              - img [ref=e212]
+              - generic [ref=e214]: pgsql
+            - code [ref=e218]:
+              - generic [ref=e219]: select * from "environments" where "environments"."tenant_id" = 1 and "environments"."deleted_at" is null
+          - generic [ref=e220]: 0.7ms
+  - generic [ref=e222]:
+    - generic [ref=e223]:
+      - heading "Headers" [level=2] [ref=e224]
+      - generic [ref=e225]:
+        - generic [ref=e226]:
+          - generic [ref=e227]: host
+          - generic [ref=e229]: marc0.localhost
+        - generic [ref=e230]:
+          - generic [ref=e231]: connection
+          - generic [ref=e233]: keep-alive
+        - generic [ref=e234]:
+          - generic [ref=e235]: sec-ch-ua
+          - generic [ref=e237]: "\"Chromium\";v=\"148\", \"Google Chrome\";v=\"148\", \"Not/A)Brand\";v=\"99\""
+        - generic [ref=e238]:
+          - generic [ref=e239]: sec-ch-ua-mobile
+          - generic [ref=e241]: "?0"
+        - generic [ref=e242]:
+          - generic [ref=e243]: sec-ch-ua-platform
+          - generic [ref=e245]: "\"Linux\""
+        - generic [ref=e246]:
+          - generic [ref=e247]: upgrade-insecure-requests
+          - generic [ref=e249]: "1"
+        - generic [ref=e250]:
+          - generic [ref=e251]: user-agent
+          - generic [ref=e253]: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36
+        - generic [ref=e254]:
+          - generic [ref=e255]: accept
+          - generic [ref=e257]: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7
+        - generic [ref=e258]:
+          - generic [ref=e259]: sec-fetch-site
+          - generic [ref=e261]: none
+        - generic [ref=e262]:
+          - generic [ref=e263]: sec-fetch-mode
+          - generic [ref=e265]: navigate
+        - generic [ref=e266]:
+          - generic [ref=e267]: sec-fetch-user
+          - generic [ref=e269]: "?1"
+        - generic [ref=e270]:
+          - generic [ref=e271]: sec-fetch-dest
+          - generic [ref=e273]: document
+        - generic [ref=e274]:
+          - generic [ref=e275]: accept-encoding
+          - generic [ref=e277]: gzip, deflate, br, zstd
+        - generic [ref=e278]:
+          - generic [ref=e279]: accept-language
+          - generic [ref=e281]: pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7
+        - generic [ref=e282]:
+          - generic [ref=e283]: cookie
+          - generic [ref=e285]: XSRF-TOKEN=eyJpdiI6IlVvZ3BRWEY1NkNnTllpNitpTk4zYXc9PSIsInZhbHVlIjoiVFBBY3dZSW5tV2JpWk16cGJjRjJCZm1GTndpTkxQOEQ2T3pJdmM5cStpVlc2K0dIODRRY1FaVWRQbG9yR1A1ZW1jUEtwRUtlM01QNWMrZkpVNWc5SEVQTm44VDkrNDVZTVpUN0JwYk5Yc0I1YTFYSS81VEhGS0xwK3EyUHBDdnIiLCJtYWMiOiIxM2VmZTU5MWU5NzZjYWFmNjBhOTVhN2YxOGIxZTJjODJiNDVlNWVmMzQ5N2UzNjQwZGI4MTBhYTA1NjVjNTQzIiwidGFnIjoiIn0%3D; laravel-session=eyJpdiI6IkppWllsbXlrL28vVnk4NTUvWGtTUmc9PSIsInZhbHVlIjoiUWkzVW5CaThmaVhGcUNHejZIQXovK3hNd1U4cnRWc2JRWFdBY2swUHVkNTg2L3YwUnkrTG1acC9rK21WQXVmSTFheDZJaWx2MW8zNHcxVlhFbEVMNkNIRU1XdmNHbHBiRzdOTjd6TU5zNzBJZDE0d1lEanVlMTR2a2ErUGVhS00iLCJtYWMiOiI3YzA3MjQ0M2RjM2YxOTJiZmYyYjIxODFjMTJlNzM3MWU2MDkzY2U5ODdlM2MzM2I2N2U3NmQ4NWQzZmM2ZjI5IiwidGFnIjoiIn0%3D
+    - generic [ref=e286]:
+      - heading "Body" [level=2] [ref=e287]
+      - generic [ref=e288]: // No request body
+    - generic [ref=e289]:
+      - heading "Routing" [level=2] [ref=e290]
+      - generic [ref=e291]:
+        - generic [ref=e292]:
+          - generic [ref=e293]: controller
+          - generic [ref=e295]: App\Livewire\Environments\EnvironmentsManager
+        - generic [ref=e296]:
+          - generic [ref=e297]: route name
+          - generic [ref=e299]: tenant.environments
+        - generic [ref=e300]:
+          - generic [ref=e301]: middleware
+          - generic [ref=e303]: web, App\Http\Middleware\TenantMiddleware, auth
+    - generic [ref=e304]:
+      - heading "Routing parameters" [level=2] [ref=e305]
+      - generic [ref=e306]: // No routing parameters
+  - generic [ref=e309]:
+    - img [ref=e311]
+    - img [ref=e3349]
