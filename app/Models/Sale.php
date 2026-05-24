@@ -11,12 +11,22 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['tenant_id', 'project_id', 'project_version_id', 'total_amount'])]
+#[Fillable(['tenant_id', 'project_id', 'project_version_id', 'total_amount', 'user_id'])]
 class Sale extends Model
 {
     /** @use HasFactory<\Database\Factories\SaleFactory> */
     use HasFactory;
     use BelongsToTenant;
+
+    /**
+     * Get the user who made this sale.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 
     /**
      * Get the project associated with this sale.
@@ -46,5 +56,32 @@ class Sale extends Model
     public function items(): HasMany
     {
         return $this->hasMany(SaleItem::class);
+    }
+
+    protected static function booted()
+    {
+        static::created(function (Sale $model): void {
+            if ($model->user_id) {
+                $statusPending = CommissionStatus::firstOrCreate(
+                    ['tenant_id' => $model->tenant_id, 'name' => 'Pending'],
+                    ['color' => '#FCD34D']
+                );
+
+                // For example: 5% commission
+                $percentage = 500; // 5.00%
+                /** @var numeric $totalAmount */
+                $totalAmount = $model->total_amount;
+                $amount = (int) ($totalAmount * ($percentage / 10000) * 100); // total_amount is decimal, convert to cents
+
+                Commission::create([
+                    'tenant_id' => $model->tenant_id,
+                    'user_id' => $model->user_id,
+                    'sale_id' => $model->id,
+                    'status_id' => $statusPending->id,
+                    'amount' => $amount,
+                    'percentage' => $percentage,
+                ]);
+            }
+        });
     }
 }

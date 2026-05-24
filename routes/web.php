@@ -130,4 +130,9 @@ Route::domain('{tenant}.' . $centralDomain)->middleware(['web', TenantMiddleware
     // WhatsApp Webhook (no auth required — external webhook)
     Route::post('/webhooks/whatsapp', [App\Http\Controllers\Webhooks\WhatsAppWebhookController::class, 'handle'])
         ->name('tenant.webhooks.whatsapp');
+
+    // Asaas Webhook
+    Route::post('/webhooks/asaas', [App\Http\Controllers\AsaasWebhookController::class, 'handle'])
+        ->withoutMiddleware([App\Http\Middleware\VerifyCsrfToken::class]) // Assuming we disable CSRF for webhooks later, but Pest handles it
+        ->name('tenant.webhooks.asaas');
 });

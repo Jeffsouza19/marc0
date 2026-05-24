@@ -3,16 +3,16 @@
 # ralph.sh
 #
 # Orquestrador que le docs/project-phases.md, quebra em fases,
-# e alimenta cada uma ao Codex CLI, Claude Code ou agy para implementacao automatica.
+# e alimenta cada uma ao Codex CLI, Claude Code ou gemini para implementacao automatica.
 #
 # Uso:
 #   chmod +x ralph.sh
-#   ./ralph.sh [--engine codex|claude|agy] [--phase 1|5.3] [caminho-do-arquivo]
+#   ./ralph.sh [--engine codex|claude|gemini] [--phase 1|5.3] [caminho-do-arquivo]
 #
 # Exemplos:
 #   ./ralph.sh                                    # default: codex, roda todas as fases
 #   ./ralph.sh --engine claude                    # usa Claude Code
-#   ./ralph.sh --engine agy                       # usa agy (Antigravity CLI)
+#   ./ralph.sh --engine gemini                       # usa gemini (Antigravity CLI)
 #   ./ralph.sh --phase 1                          # executa apenas a Phase 1
 #   ./ralph.sh --phase 5.3                        # executa apenas a Phase 5.3
 #   ./ralph.sh --engine codex docs/project-phases.md
@@ -20,7 +20,7 @@
 # Pre-requisitos:
 #   - Codex: npm install -g @openai/codex + OPENAI_API_KEY
 #   - Claude: npm install -g @anthropic-ai/claude-code + ANTHROPIC_API_KEY
-#   - agy: npm install -g @google/gemini-cli
+#   - gemini: npm install -g @google/gemini-cli
 #   - Estar na raiz do projeto Laravel (dentro de um repo git)
 
 set -euo pipefail
@@ -56,8 +56,8 @@ done
 
 INPUT_FILE="${INPUT_FILE:-docs/project-phases.md}"
 
-if [[ "$ENGINE" != "codex" && "$ENGINE" != "claude" && "$ENGINE" != "agy" ]]; then
-  echo "Engine invalida: $ENGINE. Use 'codex', 'claude' ou 'agy'."
+if [[ "$ENGINE" != "codex" && "$ENGINE" != "claude" && "$ENGINE" != "gemini" ]]; then
+  echo "Engine invalida: $ENGINE. Use 'codex', 'claude' ou 'gemini'."
   exit 1
 fi
 
@@ -120,9 +120,9 @@ preflight_checks() {
       fail "Claude Code CLI nao encontrado. Instale com: npm install -g @anthropic-ai/claude-code"
       exit 1
     fi
-  elif [[ "$ENGINE" == "agy" ]]; then
-    if ! command -v agy &> /dev/null; then
-      fail "Antigravity CLI (agy) nao encontrado. Instale com: npm install -g @google/gemini-cli"
+  elif [[ "$ENGINE" == "gemini" ]]; then
+    if ! command -v gemini &> /dev/null; then
+      fail "Antigravity CLI (gemini) nao encontrado. Instale com: npm install -g @google/gemini-cli"
       exit 1
     fi
   fi
@@ -192,7 +192,7 @@ build_prompt_file() {
   local phase_file="$1"
   local prompt_file="$PROMPT_DIR/${phase_file%.md}.txt"
   local rules_file="CLAUDE.md"
-  if [[ "$ENGINE" == "agy" ]]; then
+  if [[ "$ENGINE" == "gemini" ]]; then
     rules_file="GEMINI.md"
   fi
 
@@ -223,7 +223,7 @@ Para cada item:
 5. So passe pro proximo item quando os testes passarem
 
 ## Regras obrigatorias
-- LEIA o $rules_file antes de comecar — ele contem as convencoes do projeto
+- LEIA o GEMINI.md antes de comecar — ele contem as convencoes do projeto
 - Todos os comandos devem usar ./vendor/bin/sail (Docker/Sail)
 - Factories devem criar todas as dependencias (role, user, product, etc.)
 - Nomes de classes, arquivos e metodos devem seguir EXATAMENTE o que esta descrito
@@ -275,6 +275,9 @@ run_engine() {
   elif [[ "$ENGINE" == "agy" ]]; then
     # Comando melhorado utilizando -y, output-format e redirecionamento correto
     agy --dangerously-skip-permissions --sandbox -p "$(cat "$prompt_file")" 2>&1 | tee "$log_file"
+  elif [[ "$ENGINE" == "gemini" ]]; then
+    # Comando melhorado utilizando -y, output-format e redirecionamento correto
+    gemini --yolo --sandbox --output-format text -p "$(cat "$prompt_file")" 2>&1 | tee "$log_file"
   fi
 }
 

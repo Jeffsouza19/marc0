@@ -9,23 +9,19 @@ use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<Supplier>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Supplier>
  */
 class SupplierFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
+    protected $model = Supplier::class;
+
     public function definition(): array
     {
         return [
             'tenant_id' => Tenant::factory(),
-            'name'      => fake()->company(),
-            'phone'     => fake()->phoneNumber(),
-            'email'     => fake()->companyEmail(),
-            'cpf_cnpj'  => fake()->numerify('##.###.###/####-##'),
+            'name'      => $this->faker->company(),
+            'phone'     => $this->faker->phoneNumber(),
+            'cpf_cnpj'  => $this->faker->numerify('##############'),
         ];
     }
 }
