@@ -1,0 +1,6 @@
+{
+  "name": "Marc0 Industrial",
+  "description": "Industrial ERP shop floor dashboard featuring Executive Dashboard, Active Projects Kanban, Financial Overview, and Stock & Scrap Management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
