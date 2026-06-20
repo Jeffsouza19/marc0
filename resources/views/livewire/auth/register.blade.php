@@ -1,7 +1,7 @@
-<div class="flex min-h-screen items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-pink-50 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950 p-6">
-    <flux:card class="w-full max-w-md shadow-xl border-zinc-200/50 dark:border-zinc-800/50 backdrop-blur-sm bg-white/90 dark:bg-zinc-900/90">
+<div class="flex items-center justify-center bg-linear-to-br from-indigo-50 via-white to-pink-50 dark:from-zinc-950 dark:via-zinc-800 dark:to-zinc-950 p-6 rounded-xl">
+    <flux:card class="w-full shadow-xl border-zinc-200/50 dark:border-zinc-800/50 backdrop-blur-sm bg-white/90 dark:bg-zinc-900/90">
         <div class="text-center mb-8">
-            <h1 class="text-3xl font-bold tracking-tight bg-gradient-to-r from-indigo-600 to-pink-600 bg-clip-text text-transparent dark:from-indigo-400 dark:to-pink-400">
+            <h1 class="text-3xl font-bold tracking-tight bg-linear-to-r from-indigo-600 to-pink-600 bg-clip-text text-transparent dark:from-indigo-400 dark:to-pink-400">
                 Marc0 ERP
             </h1>
             <p class="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
@@ -44,7 +44,7 @@
             </flux:field>
 
             <div class="pt-2">
-                <flux:button type="submit" variant="primary" class="w-full bg-gradient-to-r from-indigo-600 to-pink-600 hover:from-indigo-700 hover:to-pink-700 text-white border-none shadow-md transition-all duration-200 py-3 text-base font-semibold">
+                <flux:button type="submit" variant="primary" class="w-full bg-linear-to-r from-indigo-600 to-pink-600 hover:from-indigo-700 hover:to-pink-700 text-white border-none shadow-md transition-all duration-200 py-3 text-base font-semibold">
                     Ir para o Pagamento
                 </flux:button>
             </div>

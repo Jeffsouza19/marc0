@@ -4,7 +4,7 @@
             <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">Kanban de Projetos</h2>
             <p class="text-xs text-slate-400 mt-0.5">Gerencie fluxos de trabalho em todos os estágios de fabricação e revisão.</p>
         </div>
-        <button class="bg-gradient-to-tr from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white px-4 py-2.5 rounded-xl font-mono text-xs font-bold flex items-center gap-1.5 transition-all shadow-lg border border-white/15 cursor-pointer">
+        <button class="bg-slate-600 hover:from-indigo-600 hover:to-purple-700 text-white px-4 py-2.5 rounded-xl font-mono text-xs font-bold flex items-center gap-1.5 transition-all shadow-lg border border-white/15 cursor-pointer">
             <i data-lucide="plus" class="h-4 w-4 text-white"></i>
             <span>Novo Projeto</span>
         </button>
@@ -45,7 +45,7 @@
                                         <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded leading-none {{ $isApproved ? 'bg-white/10 text-slate-400' : 'bg-indigo-500/20 text-indigo-200 border border-indigo-500/30' }}">
                                             v{{ $version }}
                                         </span>
-                                        
+
                                         <flux:dropdown>
                                             <button class="p-1 hover:bg-white/10 rounded text-slate-400 transition-colors">
                                                 <i data-lucide="more-vertical" class="h-3 w-3"></i>
@@ -70,7 +70,7 @@
 
                                 <!-- Progress bar (dummy logic for visual) -->
                                 <div class="w-full bg-white/5 border border-white/5 h-1.5 rounded-full mb-3.5 relative overflow-hidden">
-                                    <div class="bg-gradient-to-r from-indigo-500 to-cyan-400 h-1.5 rounded-full" 
+                                    <div class="bg-gradient-to-r from-indigo-500 to-cyan-400 h-1.5 rounded-full"
                                          style="width: {{ $isApproved ? 100 : 35 }}%">
                                     </div>
                                 </div>
@@ -85,7 +85,7 @@
                                             <span>Prazo: 5 dias</span>
                                         @endif
                                     </div>
-                                    
+
                                     <div class="w-5.5 h-5.5 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-[8px] font-bold text-slate-300">
                                         {{ substr($project->name, 0, 1) }}
                                     </div>
@@ -122,7 +122,7 @@
             </div>
         </div>
     </flux:modal>
-    
+
     <script>
         document.addEventListener('livewire:navigated', () => {
             lucide.createIcons();

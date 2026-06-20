@@ -66,10 +66,6 @@
 /* Base Body Styles */
 body {
     font-family: var(--font-sans);
-    background: radial-gradient(circle at 0% 0%, #2e1065 0%, transparent 40%),
-                radial-gradient(circle at 100% 100%, #1e1b4b 0%, transparent 45%),
-                radial-gradient(circle at 50% 50%, #111424 0%, #070913 100%);
-    background-attachment: fixed;
     color: #f8fafc;
     min-height: 100vh;
 }
