@@ -1,22 +1,15 @@
 <div>
     <div class="flex justify-between items-end pb-4 border-b border-white/10 mb-6">
-        <div>
-            <p class="text-[10px] font-mono font-medium text-slate-400 uppercase tracking-wider mb-1">Cadastros</p>
-            <h2 class="text-2xl md:text-3xl font-bold text-white tracking-tight">Ambientes</h2>
-        </div>
+        <x-page-header label="Cadastros" title="Ambientes"/>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
         {{-- Form --}}
-        <div class="md:col-span-4 glass-heavy rounded-2xl p-6 h-fit sticky top-24">
-            <h3 class="text-lg font-bold text-white mb-6">
-                {{ $editingId ? 'Editar Ambiente' : 'Novo Ambiente' }}
-            </h3>
-
+        <x-crud-form model-label="Ambiente" :editing-id="$editingId">
             <form wire:submit="save" class="flex flex-col gap-4">
                 <div class="flex flex-col gap-1">
                     <label class="font-mono text-[10px] font-semibold text-slate-400 uppercase">Slug</label>
-                    <input wire:model="slug" type="text" placeholder="cozinha" class="bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:ring-1 focus:ring-indigo-400 focus:outline-none" />
+                    <input wire:model="slug" type="text" placeholder="cozinha" class="dark:bg-white/5 bg-black/5 border dark:border-white/10 border-black/10 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:ring-1 focus:ring-indigo-400 focus:outline-none" />
                     @error('slug') <span class="text-rose-400 font-mono text-[10px] mt-1">{{ $message }}</span> @enderror
                 </div>
 
@@ -27,15 +20,20 @@
                 </div>
 
                 <div class="flex gap-2 pt-2 border-t border-white/10 mt-2">
-                    <button type="submit" class="flex-1 px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 border border-white/10 text-white font-mono text-xs font-bold rounded-xl transition-all cursor-pointer shadow-lg">
+                    <button type="submit"
+                            class="flex-1 px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 border border-white/10 text-white font-mono text-xs font-bold rounded-xl transition-all cursor-pointer shadow-lg">
                         {{ $editingId ? 'Atualizar' : 'Criar' }}
                     </button>
                     @if ($editingId)
-                        <button type="button" wire:click="resetForm" class="px-3.5 py-2 border border-white/10 rounded-xl text-xs font-mono font-medium text-slate-400 hover:bg-white/5 cursor-pointer">Cancelar</button>
+                        <button type="button"
+                                wire:click="resetForm"
+                                class="px-3.5 py-2 border border-white/10 rounded-xl text-xs font-mono font-medium text-slate-400 hover:bg-white/5 cursor-pointer">
+                            Cancelar
+                        </button>
                     @endif
                 </div>
             </form>
-        </div>
+        </x-crud-form>
 
         {{-- List --}}
         <div class="md:col-span-8 glass rounded-2xl overflow-hidden flex flex-col h-fit">
@@ -75,7 +73,7 @@
                     </tbody>
                 </table>
             </div>
-            
+
             @if($environments->isEmpty())
                 <div class="py-12 text-center text-slate-500 font-mono text-xs">
                     Nenhum ambiente encontrado.

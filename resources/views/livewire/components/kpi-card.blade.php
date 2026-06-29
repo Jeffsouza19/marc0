@@ -1,15 +1,28 @@
+<?php
+
+$textClass = match ($style) {
+    "danger" => "text-red-700 dark:text-rose-400",
+    "default" => "text-indigo-600 dark:text-indigo-400"
+};
+
+$borderClass = match ($style) {
+    "danger" => "border-red-700 dark:border-rose-500/20",
+    "default" => "border-indigo-600 dark:border-indigo-500/20"
+};
+
+?>
 <div class="{{ $colSpan }} @if($style === 'danger') bg-rose-500/10 border border-rose-500/20 rounded-2xl @else glass glass-interactive @endif rounded-2xl p-5 flex flex-col justify-between cursor-pointer group">
     <div class="flex justify-between items-start mb-6">
-        <div class="w-8 h-8 rounded-xl dark:bg-white/5 flex items-center justify-center border @if($style === 'danger') border-red-700 dark:border-rose-500/20 @elseif($style === 'default') border-indigo-500 dark:border-white/10 @endif">
-            <i data-lucide="{{ $icon }}" class="h-4.5 w-4.5 @if($style === 'danger') text-red-700 dark:text-rose-400 @else text-indigo-500 dark:text-indigo-300 @endif"></i>
+        <div class="w-8 h-8 rounded-xl dark:bg-white/5 flex items-center justify-center border {{ $borderClass }}">
+            <i data-lucide="{{ $icon }}" class="h-4.5 w-4.5 {{ $textClass }}"></i>
         </div>
         @if($trend)
-            <span class="flex items-center gap-1 font-mono text-[10px] @if($style === 'danger') text-rose-300 bg-rose-500/10 border border-rose-500/20 @else text-indigo-500 dark:text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 @endif px-2 py-1 rounded-lg font-bold">
+            <span class="flex items-center gap-1 font-mono text-[10px] border  {{ $borderClass }} {{ $textClass }} px-2 py-1 rounded-lg font-bold">
                 <i data-lucide="{{ $trendPositive ? 'trending-up' : 'trending-down' }}" class="h-3.5 w-3.5"></i>
                 <span>{{ $trend }}</span>
             </span>
         @elseif($style === 'danger')
-            <span class="font-mono text-[10px] text-red-700 dark:text-rose-300 bg-rose-500/10 border border-red-700 dark:border-rose-500/20 px-2 py-0.5 rounded-lg font-semibold uppercase tracking-wider">
+            <span class="font-mono text-[10px] bg-rose-500/10 border  {{ $textClass }} {{ $borderClass }} px-2 py-0.5 rounded-lg font-semibold uppercase tracking-wider">
                 Ação Necessária
             </span>
         @endif

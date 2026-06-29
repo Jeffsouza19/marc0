@@ -1,10 +1,7 @@
 <x-layouts.app>
     <!-- Page Header -->
     <div class="flex justify-between items-end pb-4 border-b border-white/10 mb-6">
-        <div>
-            <p class="text-[10px] font-mono font-medium dar:text-slate-400 text-slate-600 uppercase tracking-wider mb-1">Visão Geral</p>
-            <h2 class="text-2xl md:text-3xl font-bold text-slate-800 dark:text-white tracking-tight">Executive Dashboard</h2>
-        </div>
+        <x-page-header label="Visão Geral" title="Executive Dashboard" />
         <div class="hidden md:flex items-center gap-3">
             <button class="flex items-center gap-1.5 px-3.5 py-2 border border-slate-400 dark:border-white/10 rounded-xl text-slate-600 dark:text-slate-200 hover:bg-black/10 dark:hover:bg-white/10 bg-white/5 backdrop-blur-md transition-all font-mono text-xs font-semibold cursor-pointer">
                 <i data-lucide="download" class="h-4 w-4 text-slate-600 dark:text-slate-300"></i>
@@ -49,7 +46,7 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Production Output Graphics Panel -->
-        <div class="col-span-1 lg:col-span-8 glass rounded-2xl p-5 flex flex-col min-h-[380px]">
+        <div class="col-span-1 lg:col-span-8 glass rounded-2xl p-5 flex flex-col min-h-95">
             <div class="flex justify-between items-center mb-6 pb-2 border-b border-white/10">
                 <h3 class="text-sm font-bold text-slate-700 dark:text-white tracking-tight">Volume de Produção</h3>
                 <span class="font-mono text-[11px] text-slate-400 uppercase tracking-widest font-semibold">
@@ -68,7 +65,7 @@
                     ['label' => 'S6', 'value' => 90, 'active' => true],
                     ['label' => 'S7', 'value' => 70, 'active' => false],
                 ] as $idx => $week)
-                <div class="flex-grow flex flex-col items-center group relative cursor-pointer">
+                <div class="grow flex flex-col items-center group relative cursor-pointer">
                     <!-- Tooltip -->
                     <div class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-slate-950/90 text-white font-mono text-[10px] px-2.5 py-1.5 rounded-xl opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-150 border border-white/15 backdrop-blur-md shadow-2xl whitespace-nowrap z-10">
                         <span class="font-semibold text-cyan-300">Semana {{ $idx + 1 }}: </span>
@@ -90,7 +87,7 @@
         </div>
 
         <!-- Recent Activity Log Feeds Panel -->
-        <div class="col-span-1 lg:col-span-4 glass rounded-2xl flex flex-col h-[380px]">
+        <div class="col-span-1 lg:col-span-4 glass rounded-2xl flex flex-col h-95">
             <div class="p-4 border-b border-white/10 flex justify-between items-center bg-white/5 rounded-t-2xl">
                 <h3 class="text-sm font-bold text-white tracking-tight">Atividades Recentes</h3>
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-lg shadow-emerald-400/40 animate-pulse" title="System Live"></span>
@@ -100,7 +97,7 @@
             <div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4 custom-scrollbar">
                 <!-- Activity Item 1 -->
                 <div class="flex gap-3 relative">
-                    <div class="absolute left-[11px] top-6 bottom-[-20px] w-px bg-white/10"></div>
+                    <div class="absolute left-2.75 top-6 -bottom-5 w-px bg-white/10"></div>
                     <div class="relative z-10 shrink-0">
                         <div class="w-5.5 h-5.5 rounded-full bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center">
                             <i data-lucide="check" class="h-3 w-3 text-emerald-400"></i>
@@ -116,7 +113,7 @@
 
                 <!-- Activity Item 2 -->
                 <div class="flex gap-3 relative">
-                    <div class="absolute left-[11px] top-6 bottom-[-20px] w-px bg-white/10"></div>
+                    <div class="absolute left-2.75 top-6 -bottom-5 w-px bg-white/10"></div>
                     <div class="relative z-10 shrink-0">
                         <div class="w-5.5 h-5.5 rounded-full bg-blue-500/10 border border-blue-500/40 flex items-center justify-center">
                             <i data-lucide="file-text" class="h-3 w-3 text-blue-400"></i>
@@ -132,7 +129,7 @@
 
                 <!-- Activity Item 3 -->
                 <div class="flex gap-3 relative">
-                    <div class="absolute left-[11px] top-6 bottom-[-20px] w-px bg-white/10"></div>
+                    <div class="absolute left-2.75 top-6 -bottom-5 w-px bg-white/10"></div>
                     <div class="relative z-10 shrink-0">
                         <div class="w-5.5 h-5.5 rounded-full bg-rose-500/10 border border-rose-500/40 flex items-center justify-center">
                             <i data-lucide="alert-triangle" class="h-3 w-3 text-rose-400"></i>

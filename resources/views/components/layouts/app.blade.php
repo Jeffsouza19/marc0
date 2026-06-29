@@ -36,7 +36,7 @@
                         <i data-lucide="factory" class="h-5 w-5 text-slate-700 dark:"></i>
                     </div>
                     <div>
-                        <h1 class="text-base font-bold text-slate-700 dark: tracking-tight truncate max-w-35">{{ $tenant->name }}</h1>
+                        <h1 class="text-base font-bold text-slate-700 dark:text-slate-100 tracking-tight truncate max-w-35">{{ $tenant->name }}</h1>
                         <p class="text-[10px] font-mono tracking-wider uppercase text-slate-700 dark:text-slate-400">Glass Edition v2.4</p>
                     </div>
                 </div>
@@ -127,12 +127,12 @@
             <!-- Main Page Layout Wrapper -->
             <div class="flex-1 flex flex-col min-w-0 md:ml-64 min-h-screen relative">
                 <!-- Global Header -->
-                <header class="sticky top-0 z-30 flex justify-between items-center w-full px-6 h-16 bg-[#070913]/30 backdrop-blur-xl border-b border-white/10 shrink-0">
+                <header class="sticky top-0 z-30 flex justify-between items-center w-full px-6 h-16 dark:bg-[#070913]/30 backdrop-blur-xl border-b border-slate-400 dark:border-white/10 shrink-0">
                     <div class="flex items-center gap-4">
                         <button class="md:hidden  hover:bg-white/10 p-2 rounded-xl transition-colors outline-none cursor-pointer">
-                            <i data-lucide="menu" class="h-5 w-5"></i>
+                            <i data-lucide="menu" class="h-5 w-5 text-slate-700 dark:text-slate-100"></i>
                         </button>
-                        <span class="text-lg font-bold  md:hidden">Marc0 ERP</span>
+                        <span class="text-lg font-bold text-slate-700 dark:text-slate-100 md:hidden">Marc0 ERP</span>
 
                         <!-- Global Search Bar -->
                         <div class="hidden md:flex items-center bg-white/5 border border-white/10 focus-within:border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-950/45 rounded-xl px-3 py-1.5 transition-all w-80">
