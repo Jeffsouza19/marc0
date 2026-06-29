@@ -8,9 +8,12 @@ use App\Models\Environment;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class EnvironmentsManager extends Component
 {
+    use WithPagination;
+
     public string $slug = '';
 
     public string $description = '';
@@ -79,7 +82,7 @@ class EnvironmentsManager extends Component
     public function render(): Factory | View
     {
         return view('livewire.environments.environments-manager', [
-            'environments' => Environment::query()->paginate(),
+            'environments' => Environment::query()->paginate(10)->onEachSide(1),
         ]);
     }
 }

@@ -1,22 +1,18 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 use App\Models\Product;
-use App\Models\ScrapStatus;
-use App\Models\StockMovementType;
 use App\Models\Supplier;
 use App\Models\Tenant;
 use App\Models\TenantStatus;
 use App\Models\User;
 use App\Services\NFeXmlParserService;
-use App\Services\StockMovementService;
 use App\Support\TenantManager;
 use Database\Seeders\ScrapStatusSeeder;
-use Database\Seeders\TenancyLookupSeeder;
 use Database\Seeders\StockMovementTypeSeeder;
+use Database\Seeders\TenancyLookupSeeder;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
-use PHPUnit\Framework\Attributes\Test;
 
 uses(LazilyRefreshDatabase::class);
 
@@ -25,24 +21,21 @@ beforeEach(function (): void {
     $this->seed(ScrapStatusSeeder::class);
     $this->seed(StockMovementTypeSeeder::class);
 
-    $this->status = TenantStatus::where('name', 'Active')->first();
-    $this->tenant = Tenant::factory()->create(['status_id' => $this->status->id]);
-    $this->user = User::factory()->create(['tenant_id' => $this->tenant->id]);
+    $this->status   = TenantStatus::where('name', 'Active')->first();
+    $this->tenant   = Tenant::factory()->create(['status_id' => $this->status->id]);
+    $this->user     = User::factory()->create(['tenant_id' => $this->tenant->id]);
     $this->supplier = Supplier::factory()->create(['tenant_id' => $this->tenant->id]);
-    $this->product = Product::factory()->create([
-        'tenant_id'  => $this->tenant->id,
+    $this->product  = Product::factory()->create([
+        'tenant_id'   => $this->tenant->id,
         'supplier_id' => $this->supplier->id,
-        'brand'      => 'Mármore Carrara',
+        'brand'       => 'Mármore Carrara',
     ]);
 
     app(TenantManager::class)->setTenant($this->tenant);
 });
 
 describe('NFeXmlParserService — parse()', function (): void {
-
-    #[Test]
-    public function it_parses_valid_nfe_xml(): void
-    {
+    it('it parses valid nfe xml', function (): void {
         $xml = <<<XML
         <?xml version="1.0" encoding="UTF-8"?>
         <nfeProc versao="2.00">
@@ -90,20 +83,16 @@ describe('NFeXmlParserService — parse()', function (): void {
             and $result['products'][0]['cProd']->toBe('CARRARA001')
             and $result['products'][0]['xProd']->toBe('Mármore Carrara Branco 2cm')
             and $result['products'][0]['qCom']->toBe(5.0);
-    }
+    });
 
-    #[Test]
-    public function it_throws_on_invalid_xml(): void
-    {
+    it('it throws on invalid xml', function (): void {
         $badXml = '<?xml version="1.0"?><root><not-nfe/></root>';
 
         expect(fn () => app(NFeXmlParserService::class)->parse($badXml))
-            ->toThrow(\RuntimeException::class, 'Invalid NFe XML');
+            ->toThrow(RuntimeException::class, 'Invalid NFe XML');
     });
 
-    #[Test]
-    public function it_parses_multiple_product_lines(): void
-    {
+    it('it parses multiple product lines', function (): void {
         $xml = <<<XML
         <?xml version="1.0" encoding="UTF-8"?>
         <nfeProc versao="2.00">
@@ -128,14 +117,11 @@ describe('NFeXmlParserService — parse()', function (): void {
         expect(count($result['products']))->toBe(2)
             and $result['products'][0]['cProd']->toBe('P1')
             and $result['products'][1]['cProd']->toBe('P2');
-    }
+    });
 });
 
 describe('NFeXmlParserService — resolveProducts()', function (): void {
-
-    #[Test]
-    public function it_resolves_product_via_supplier_reference_mapping(): void
-    {
+    it('it resolves product via supplier reference mapping', function (): void {
         // Map the supplier's cProd to our internal product
         $supplierRef = json_encode([
             '00000000000000' => ['code' => 'CARRARA001', 'mapped_at' => now()->toIsoString()],
@@ -145,11 +131,11 @@ describe('NFeXmlParserService — resolveProducts()', function (): void {
 
         $parsed = [
             'nfe_number'    => '1',
-            'series'       => '1',
+            'series'        => '1',
             'supplier_name' => 'Test',
             'supplier_cnpj' => '00000000000000',
-            'total'        => 1000,
-            'products'     => [
+            'total'         => 1000,
+            'products'      => [
                 ['cProd' => 'CARRARA001', 'xProd' => 'Mármore Carrara', 'qCom' => 5, 'vUnCom' => 200, 'vProd' => 1000, 'uCom' => 'M2'],
             ],
         ];
@@ -162,30 +148,25 @@ describe('NFeXmlParserService — resolveProducts()', function (): void {
             and $resolved[0]['unit_cost']->toBe(200);
     });
 
-    #[Test]
-    public function it_throws_when_product_not_found_and_no_mapping(): void
-    {
+    it('it throws when product not found and no mapping', function (): void {
         $parsed = [
             'nfe_number'    => '1',
-            'series'       => '1',
+            'series'        => '1',
             'supplier_name' => 'Unknown Supplier',
             'supplier_cnpj' => '99999999999999',
-            'total'        => 500,
-            'products'     => [
+            'total'         => 500,
+            'products'      => [
                 ['cProd' => 'UNKNOWN-CODE', 'xProd' => 'Some Unknown Material', 'qCom' => 1, 'vUnCom' => 100, 'vProd' => 100, 'uCom' => 'UN'],
             ],
         ];
 
         expect(fn () => app(NFeXmlParserService::class)->resolveProducts($parsed, $this->tenant->id))
-            ->toThrow(\RuntimeException::class, 'Produto não encontrado na catalog');
+            ->toThrow(RuntimeException::class, 'Produto não encontrado na catalog');
     });
 });
 
 describe('NFeXmlParserService — import()', function (): void {
-
-    #[Test]
-    public function it_imports_xml_and_creates_stock_movements(): void
-    {
+    it('it imports xml and creates stock movements', function (): void {
         // First register a mapping so the product resolves
         $supplierRef = json_encode([
             '00000000000000' => ['code' => 'CARRARA001', 'mapped_at' => now()->toIsoString()],
@@ -214,11 +195,9 @@ describe('NFeXmlParserService — import()', function (): void {
             and count($result['resolved'])->toBe(1)
             and count($result['unmapped'])->toBe(0)
             and $this->product->refresh()->current_stock->toBe(5);
-    }
+    });
 
-    #[Test]
-    public function it_reports_unmapped_products(): void
-    {
+    it('it reports unmapped products', function (): void {
         $xml = <<<XML
         <?xml version="1.0" encoding="UTF-8"?>
         <nfeProc versao="2.00">
@@ -240,14 +219,12 @@ describe('NFeXmlParserService — import()', function (): void {
         expect(count($result['unmapped']))->toBe(1)
             and $result['unmapped'][0]['cProd']->toBe('UNKNOWN-CODE')
             and $result['movements_created']->toBe(0);
-    }
+    });
 
-    #[Test]
-    public function it_throws_without_tenant_context(): void
-    {
+    it('it throws without tenant context', function (): void {
         app(TenantManager::class)->clear();
 
         expect(fn () => app(NFeXmlParserService::class)->import('<xml/>'))
-            ->toThrow(\RuntimeException::class, 'Tenant context not available');
+            ->toThrow(RuntimeException::class, 'Tenant context not available');
     });
 });

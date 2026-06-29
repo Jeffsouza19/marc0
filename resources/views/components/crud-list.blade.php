@@ -23,7 +23,7 @@
                     @endforeach
                 </tr>
             </thead>
-            <tbody class="font-mono text-[10px] divide-y divide-white/5">
+            <tbody class="font-mono text-[12px] divide-y divide-white/5">
             @foreach ($environments as $environment)
                 <tr class="dark:hover:bg-white/5 hover:bg-black/5 transition-colors group">
                     <td class="px-5 py-3 font-bold text-slate-700 dark:text-white">{{ $environment->description }}</td>
@@ -51,8 +51,8 @@
     @endif
 
     @if(method_exists($environments, 'hasPages') && $environments->hasPages())
-        <div class="p-4 border-t border-black/10 dark:border-white/10">
-            {{ $environments->links() }}
+        <div class="p-4 border-t border-black/10 dark:border-white/10 font-mono">
+            {{ $environments->links('components.mini-pagination') }}
         </div>
     @endif
 </div>

@@ -7,8 +7,8 @@
         {{-- Form --}}
         <x-crud-form model-label="Ambiente" :editing-id="$editingId">
             <form wire:submit="save" class="flex flex-col gap-4">
-                <x-input label="Slug" name="slug" wire:model="slug" :disabled="$editingId" placeholder="Cozinha"/>
-                <x-input label="description" name="description" wire:model="description" placeholder="Cozinha" />
+                <x-input label="Slug" name="slug" wire:model="slug" :disabled="$editingId" placeholder="Slug"/>
+                <x-input label="Descrição" name="description" wire:model="description" placeholder="Descrição" />
 
                 <div class="flex gap-2 pt-2 border-t border-white/10 mt-2">
                     <button type="submit"

@@ -14,15 +14,15 @@
             {{ $label }}
         </label>
     @endif
-    
+
     <input {{ $attributes->merge([
-        'type' => 'text', 
-        'class' => 'dark:bg-white/5 bg-black/5 border dark:border-white/10 border-black/10 rounded-xl px-3 py-2 text-xs text-slate-700 dark:text-white placeholder-slate-500 focus:ring-1 focus:ring-indigo-400 focus:outline-none'
+        'type' => 'text',
+        'class' => 'dark:bg-white/5 bg-black/5 border dark:border-white/10 border-black/10 rounded-xl px-3 py-2 text-xs text-slate-700 dark:text-white placeholder-slate-400 focus:ring-1 focus:ring-indigo-400 focus:outline-none'
     ]) }} />
-    
+
     @if($errorKey)
-        @error($errorKey) 
-            <span class="text-rose-400 font-mono text-[10px] mt-1">{{ $message }}</span> 
+        @error($errorKey)
+            <span class="text-rose-400 font-mono text-[10px] mt-1">{{ $message }}</span>
         @enderror
     @endif
 </div>

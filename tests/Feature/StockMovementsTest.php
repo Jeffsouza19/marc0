@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 use App\Models\Product;
 use App\Models\Sale;
@@ -12,10 +12,7 @@ use App\Models\User;
 use App\Services\StockMovementService;
 use Database\Seeders\StockMovementTypeSeeder;
 use Database\Seeders\TenancyLookupSeeder;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
-use Livewire\Livewire;
-use PHPUnit\Framework\Attributes\Test;
 
 uses(LazilyRefreshDatabase::class);
 
@@ -25,65 +22,58 @@ beforeEach(function (): void {
 
     $this->status = TenantStatus::where('name', 'Active')->first();
     $this->tenant = Tenant::factory()->create(['status_id' => $this->status->id]);
-    $this->user = User::factory()->create(['tenant_id' => $this->tenant->id]);
+    $this->user   = User::factory()->create(['tenant_id' => $this->tenant->id]);
 
-    app(\App\Support\TenantManager::class)->setTenant($this->tenant);
+    app(App\Support\TenantManager::class)->setTenant($this->tenant);
 });
 
 describe('StockMovement Ledger — Immutable', function (): void {
-
-    #[Test]
-    public function ledger_entry_cannot_be_updated_after_creation(): void
-    {
+    it('ledger entry cannot be updated after creation', function (): void {
         $purchaseType = StockMovementType::where('name', 'purchase')->first();
-        $product = Product::factory()->create(['tenant_id' => $this->tenant->id]);
+        $product      = Product::factory()->create(['tenant_id' => $this->tenant->id]);
 
         $movement = StockMovement::create([
-            'tenant_id'             => $this->tenant->id,
-            'product_id'            => $product->id,
+            'tenant_id'              => $this->tenant->id,
+            'product_id'             => $product->id,
             'stock_movement_type_id' => $purchaseType->id,
-            'quantity'              => 10,
-            'balance_before'        => 0,
-            'balance_after'         => 10,
-            'notes'                 => 'Initial purchase',
+            'quantity'               => 10,
+            'balance_before'         => 0,
+            'balance_after'          => 10,
+            'notes'                  => 'Initial purchase',
         ]);
 
         expect(fn () => $movement->update(['notes' => 'changed']))
-            ->toThrow(\RuntimeException::class, 'immutable');
-    }
+            ->toThrow(RuntimeException::class, 'immutable');
+    });
 
-    #[Test]
-    public function ledger_entry_cannot_be_deleted(): void
-    {
+    it('ledger entry cannot be deleted', function (): void {
         $purchaseType = StockMovementType::where('name', 'purchase')->first();
-        $product = Product::factory()->create(['tenant_id' => $this->tenant->id]);
+        $product      = Product::factory()->create(['tenant_id' => $this->tenant->id]);
 
         $movement = StockMovement::create([
-            'tenant_id'             => $this->tenant->id,
-            'product_id'            => $product->id,
+            'tenant_id'              => $this->tenant->id,
+            'product_id'             => $product->id,
             'stock_movement_type_id' => $purchaseType->id,
-            'quantity'              => 10,
-            'balance_before'        => 0,
-            'balance_after'         => 10,
+            'quantity'               => 10,
+            'balance_before'         => 0,
+            'balance_after'          => 10,
         ]);
 
         expect(fn () => $movement->delete())
-            ->toThrow(\RuntimeException::class, 'immutable');
+            ->toThrow(RuntimeException::class, 'immutable');
     });
 
-    #[Test]
-    public function new_entries_can_be_created(): void
-    {
+    it('new entries can be created', function (): void {
         $purchaseType = StockMovementType::where('name', 'purchase')->first();
-        $product = Product::factory()->create(['tenant_id' => $this->tenant->id]);
+        $product      = Product::factory()->create(['tenant_id' => $this->tenant->id]);
 
         $movement = StockMovement::create([
-            'tenant_id'             => $this->tenant->id,
-            'product_id'            => $product->id,
+            'tenant_id'              => $this->tenant->id,
+            'product_id'             => $product->id,
             'stock_movement_type_id' => $purchaseType->id,
-            'quantity'              => 5,
-            'balance_before'        => 0,
-            'balance_after'         => 5,
+            'quantity'               => 5,
+            'balance_before'         => 0,
+            'balance_after'          => 5,
         ]);
 
         expect(StockMovement::count())->toBe(1);
@@ -91,38 +81,33 @@ describe('StockMovement Ledger — Immutable', function (): void {
 });
 
 describe('StockMovementService — record()', function (): void {
-
-    #[Test]
-    public function recording_purchase_increments_stock_and_total_value(): void
-    {
+    it('recording purchase increments stock and total value', function (): void {
         $purchaseType = StockMovementType::where('name', 'purchase')->first();
-        $product = Product::factory()->create([
+        $product      = Product::factory()->create([
             'tenant_id'      => $this->tenant->id,
             'current_stock'  => 0,
             'total_value'    => 0,
-            'purchase_price'=> 1000, // R$10.00 in cents
+            'purchase_price' => 1000, // R$10.00 in cents
         ]);
 
         $movement = app(StockMovementService::class)->record([
             'product_id'             => $product->id,
             'stock_movement_type_id' => $purchaseType->id,
-            'quantity'              => 10,
-            'user_id'               => $this->user->id,
-            'unit_cost'             => 1000, // R$10.00
+            'quantity'               => 10,
+            'user_id'                => $this->user->id,
+            'unit_cost'              => 1000, // R$10.00
         ]);
 
         expect($movement->balance_after)->toBe(10)
             and $movement->balance_before->toBe(0)
             and $product->refresh()->current_stock->toBe(10)
             and $product->refresh()->total_value->toBe(10 * 1000);
-    }
+    });
 
-    #[Test]
-    public function recording_sale_decrements_stock_without_changing_total_value(): void
-    {
+    it('recording sale decrements stock without changing total value', function (): void {
         $purchaseType = StockMovementType::where('name', 'purchase')->first();
-        $saleType = StockMovementType::where('name', 'sale')->first();
-        $product = Product::factory()->create([
+        $saleType     = StockMovementType::where('name', 'sale')->first();
+        $product      = Product::factory()->create([
             'tenant_id'     => $this->tenant->id,
             'current_stock' => 20,
             'total_value'   => 20000, // R$200.00
@@ -132,28 +117,26 @@ describe('StockMovementService — record()', function (): void {
         app(StockMovementService::class)->record([
             'product_id'             => $product->id,
             'stock_movement_type_id' => $purchaseType->id,
-            'quantity'              => 20,
-            'user_id'               => $this->user->id,
-            'unit_cost'             => 1000,
+            'quantity'               => 20,
+            'user_id'                => $this->user->id,
+            'unit_cost'              => 1000,
         ]);
 
         // Then: record a sale
         $saleMovement = app(StockMovementService::class)->record([
             'product_id'             => $product->id,
             'stock_movement_type_id' => $saleType->id,
-            'quantity'              => 5,
-            'user_id'               => $this->user->id,
+            'quantity'               => 5,
+            'user_id'                => $this->user->id,
         ]);
 
         expect($saleMovement->balance_after)->toBe(15)
             and $product->refresh()->current_stock->toBe(15);
-    }
+    });
 
-    #[Test]
-    public function cannot_record_out_movement_exceeding_available_stock(): void
-    {
+    it('cannot record out movement exceeding available stock', function (): void {
         $saleType = StockMovementType::where('name', 'sale')->first();
-        $product = Product::factory()->create([
+        $product  = Product::factory()->create([
             'tenant_id'     => $this->tenant->id,
             'current_stock' => 3,
         ]);
@@ -161,19 +144,17 @@ describe('StockMovementService — record()', function (): void {
         expect(fn () => app(StockMovementService::class)->record([
             'product_id'             => $product->id,
             'stock_movement_type_id' => $saleType->id,
-            'quantity'              => 10,
-            'user_id'               => $this->user->id,
-        ]))->toThrow(\RuntimeException::class, 'Insufficient stock');
-    }
+            'quantity'               => 10,
+            'user_id'                => $this->user->id,
+        ]))->toThrow(RuntimeException::class, 'Insufficient stock');
+    });
 
-    #[Test]
-    public function low_stock_alert_is_dispatched_when_threshold_crossed(): void
-    {
+    it('low stock alert is dispatched when threshold crossed', function (): void {
         $purchaseType = StockMovementType::where('name', 'purchase')->first();
-        $product = Product::factory()->create([
+        $product      = Product::factory()->create([
             'tenant_id'     => $this->tenant->id,
             'current_stock' => 0,
-            'min_stock'    => 5,
+            'min_stock'     => 5,
         ]);
 
         Event::fake();
@@ -181,16 +162,14 @@ describe('StockMovementService — record()', function (): void {
         app(StockMovementService::class)->record([
             'product_id'             => $product->id,
             'stock_movement_type_id' => $purchaseType->id,
-            'quantity'              => 3, // below min_stock of 5
-            'user_id'               => $this->user->id,
+            'quantity'               => 3, // below min_stock of 5
+            'user_id'                => $this->user->id,
         ]);
 
-        Event::assertDispatched(\App\Events\LowStockAlert::class);
-    }
+        Event::assertDispatched(App\Events\LowStockAlert::class);
+    });
 
-    #[Test]
-    public function service_respects_tenant_isolation(): void
-    {
+    it('service respects tenant isolation', function (): void {
         $purchaseType = StockMovementType::where('name', 'purchase')->first();
 
         $tenantA = Tenant::factory()->create(['status_id' => $this->status->id]);
@@ -199,18 +178,18 @@ describe('StockMovementService — record()', function (): void {
         $productA = Product::factory()->create(['tenant_id' => $tenantA->id, 'current_stock' => 0]);
         $productB = Product::factory()->create(['tenant_id' => $tenantB->id, 'current_stock' => 0]);
 
-        app(\App\Support\TenantManager::class)->setTenant($tenantA);
+        app(App\Support\TenantManager::class)->setTenant($tenantA);
         app(StockMovementService::class)->record([
             'product_id'             => $productA->id,
             'stock_movement_type_id' => $purchaseType->id,
-            'quantity'              => 10,
+            'quantity'               => 10,
         ]);
 
-        app(\App\Support\TenantManager::class)->setTenant($tenantB);
+        app(App\Support\TenantManager::class)->setTenant($tenantB);
         app(StockMovementService::class)->record([
             'product_id'             => $productB->id,
             'stock_movement_type_id' => $purchaseType->id,
-            'quantity'              => 20,
+            'quantity'               => 20,
         ]);
 
         // Tenant A sees only its own movements
@@ -220,5 +199,5 @@ describe('StockMovementService — record()', function (): void {
         // Tenant B sees only its own movements
         expect(StockMovement::where('product_id', $productB->id)->count())->toBe(1)
             and StockMovement::where('product_id', $productB->id)->first()->balance_after->toBe(20);
-    }
+    });
 });
