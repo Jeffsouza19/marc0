@@ -35,12 +35,12 @@
         />
 
         <livewire:components.kpi-card
-            label="Alertas de Estoque Baixo"
-            value="14"
-            icon="alert-triangle"
-            subtitle="Items"
-            style="danger"
-            :breakdown="[['label' => 'Materiais', 'value' => 9], ['label' => 'Sobras', 'value' => 5]]"
+            label="Monthly Revenue"
+            value="$1.2M"
+            icon="dollar-sign"
+            trend="+4.2%"
+            trend-positive="true"
+            style="default"
         />
     </div>
 
@@ -85,85 +85,92 @@
                 @endforeach
             </div>
         </div>
-
+        <livewire:components.kpi-card
+            label="Alertas de Estoque Baixo"
+            value="14"
+            icon="alert-triangle"
+            subtitle="Items"
+            style="danger"
+            :breakdown="[['label' => 'Materiais', 'value' => 9], ['label' => 'Sobras', 'value' => 5]]"
+        />
         <!-- Recent Activity Log Feeds Panel -->
-        <div class="col-span-1 lg:col-span-4 glass rounded-2xl flex flex-col h-95">
-            <div class="p-4 border-b border-white/10 flex justify-between items-center bg-white/5 rounded-t-2xl">
-                <h3 class="text-sm font-bold text-white tracking-tight">Atividades Recentes</h3>
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-lg shadow-emerald-400/40 animate-pulse" title="System Live"></span>
-            </div>
+{{--        <div class="col-span-1 lg:col-span-4 glass rounded-2xl flex flex-col h-95">--}}
+{{--            <div class="p-4 border-b border-white/10 flex justify-between items-center bg-white/5 rounded-t-2xl">--}}
+{{--                <h3 class="text-sm font-bold text-white tracking-tight">Atividades Recentes</h3>--}}
+{{--                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-lg shadow-emerald-400/40 animate-pulse" title="System Live"></span>--}}
+{{--            </div>--}}
 
-            <!-- Event Stream List -->
-            <div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4 custom-scrollbar">
-                <!-- Activity Item 1 -->
-                <div class="flex gap-3 relative">
-                    <div class="absolute left-2.75 top-6 -bottom-5 w-px bg-white/10"></div>
-                    <div class="relative z-10 shrink-0">
-                        <div class="w-5.5 h-5.5 rounded-full bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center">
-                            <i data-lucide="check" class="h-3 w-3 text-emerald-400"></i>
-                        </div>
-                    </div>
-                    <div class="flex-1 text-left">
-                        <p class="text-xs text-slate-200 leading-tight font-medium">
-                            <span class="font-bold font-mono text-indigo-300">PRJ-8902</span> versão aprovada pelo Controle de Qualidade
-                        </p>
-                        <p class="font-mono text-[9px] text-slate-400 mt-1">10 min atrás • Sarah J.</p>
-                    </div>
-                </div>
+{{--            <!-- Event Stream List -->--}}
+{{--            <div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4 custom-scrollbar">--}}
+{{--                <!-- Activity Item 1 -->--}}
+{{--                <div class="flex gap-3 relative">--}}
+{{--                    <div class="absolute left-2.75 top-6 -bottom-5 w-px bg-white/10"></div>--}}
+{{--                    <div class="relative z-10 shrink-0">--}}
+{{--                        <div class="w-5.5 h-5.5 rounded-full bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center">--}}
+{{--                            <i data-lucide="check" class="h-3 w-3 text-emerald-400"></i>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div class="flex-1 text-left">--}}
+{{--                        <p class="text-xs text-slate-200 leading-tight font-medium">--}}
+{{--                            <span class="font-bold font-mono text-indigo-300">PRJ-8902</span> versão aprovada pelo Controle de Qualidade--}}
+{{--                        </p>--}}
+{{--                        <p class="font-mono text-[9px] text-slate-400 mt-1">10 min atrás • Sarah J.</p>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
 
-                <!-- Activity Item 2 -->
-                <div class="flex gap-3 relative">
-                    <div class="absolute left-2.75 top-6 -bottom-5 w-px bg-white/10"></div>
-                    <div class="relative z-10 shrink-0">
-                        <div class="w-5.5 h-5.5 rounded-full bg-blue-500/10 border border-blue-500/40 flex items-center justify-center">
-                            <i data-lucide="file-text" class="h-3 w-3 text-blue-400"></i>
-                        </div>
-                    </div>
-                    <div class="flex-1 text-left">
-                        <p class="text-xs text-slate-200 leading-tight font-medium">
-                            BOM atualizado para <span class="font-bold font-mono text-indigo-300">PRJ-8850</span>
-                        </p>
-                        <p class="font-mono text-[9px] text-slate-400 mt-1">1 hora atrás • Mike T.</p>
-                    </div>
-                </div>
+{{--                <!-- Activity Item 2 -->--}}
+{{--                <div class="flex gap-3 relative">--}}
+{{--                    <div class="absolute left-2.75 top-6 -bottom-5 w-px bg-white/10"></div>--}}
+{{--                    <div class="relative z-10 shrink-0">--}}
+{{--                        <div class="w-5.5 h-5.5 rounded-full bg-blue-500/10 border border-blue-500/40 flex items-center justify-center">--}}
+{{--                            <i data-lucide="file-text" class="h-3 w-3 text-blue-400"></i>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div class="flex-1 text-left">--}}
+{{--                        <p class="text-xs text-slate-200 leading-tight font-medium">--}}
+{{--                            BOM atualizado para <span class="font-bold font-mono text-indigo-300">PRJ-8850</span>--}}
+{{--                        </p>--}}
+{{--                        <p class="font-mono text-[9px] text-slate-400 mt-1">1 hora atrás • Mike T.</p>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
 
-                <!-- Activity Item 3 -->
-                <div class="flex gap-3 relative">
-                    <div class="absolute left-2.75 top-6 -bottom-5 w-px bg-white/10"></div>
-                    <div class="relative z-10 shrink-0">
-                        <div class="w-5.5 h-5.5 rounded-full bg-rose-500/10 border border-rose-500/40 flex items-center justify-center">
-                            <i data-lucide="alert-triangle" class="h-3 w-3 text-rose-400"></i>
-                        </div>
-                    </div>
-                    <div class="flex-1 text-left">
-                        <p class="text-xs text-slate-200 leading-tight font-medium">Falta de matéria-prima sinalizada na Máquina C</p>
-                        <p class="font-mono text-[9px] text-slate-400 mt-1">3 horas atrás • Sistema</p>
-                    </div>
-                </div>
+{{--                <!-- Activity Item 3 -->--}}
+{{--                <div class="flex gap-3 relative">--}}
+{{--                    <div class="absolute left-2.75 top-6 -bottom-5 w-px bg-white/10"></div>--}}
+{{--                    <div class="relative z-10 shrink-0">--}}
+{{--                        <div class="w-5.5 h-5.5 rounded-full bg-rose-500/10 border border-rose-500/40 flex items-center justify-center">--}}
+{{--                            <i data-lucide="alert-triangle" class="h-3 w-3 text-rose-400"></i>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div class="flex-1 text-left">--}}
+{{--                        <p class="text-xs text-slate-200 leading-tight font-medium">Falta de matéria-prima sinalizada na Máquina C</p>--}}
+{{--                        <p class="font-mono text-[9px] text-slate-400 mt-1">3 horas atrás • Sistema</p>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
 
-                <!-- Activity Item 4 -->
-                <div class="flex gap-3 relative">
-                    <div class="relative z-10 shrink-0">
-                        <div class="w-5.5 h-5.5 rounded-full bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center">
-                            <i data-lucide="check" class="h-3 w-3 text-emerald-400"></i>
-                        </div>
-                    </div>
-                    <div class="flex-1 text-left">
-                        <p class="text-xs text-slate-200 leading-tight font-medium">
-                            <span class="font-bold font-mono text-indigo-300">PRJ-8711</span> versão aprovada pelo Cliente
-                        </p>
-                        <p class="font-mono text-[9px] text-slate-400 mt-1">Ontem • Alex W.</p>
-                    </div>
-                </div>
-            </div>
+{{--                <!-- Activity Item 4 -->--}}
+{{--                <div class="flex gap-3 relative">--}}
+{{--                    <div class="relative z-10 shrink-0">--}}
+{{--                        <div class="w-5.5 h-5.5 rounded-full bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center">--}}
+{{--                            <i data-lucide="check" class="h-3 w-3 text-emerald-400"></i>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div class="flex-1 text-left">--}}
+{{--                        <p class="text-xs text-slate-200 leading-tight font-medium">--}}
+{{--                            <span class="font-bold font-mono text-indigo-300">PRJ-8711</span> versão aprovada pelo Cliente--}}
+{{--                        </p>--}}
+{{--                        <p class="font-mono text-[9px] text-slate-400 mt-1">Ontem • Alex W.</p>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
+{{--            </div>--}}
 
-            <!-- Quick interactive trigger -->
-            <div class="p-3 border-t border-white/10 text-center bg-white/5 rounded-b-2xl">
-                <button class="font-mono text-[10px] font-bold text-indigo-300 hover:text-indigo-200 transition-colors uppercase tracking-wider cursor-pointer">
-                    Ver Todas as Atividades
-                </button>
-            </div>
-        </div>
+{{--            <!-- Quick interactive trigger -->--}}
+{{--            <div class="p-3 border-t border-white/10 text-center bg-white/5 rounded-b-2xl">--}}
+{{--                <button class="font-mono text-[10px] font-bold text-indigo-300 hover:text-indigo-200 transition-colors uppercase tracking-wider cursor-pointer">--}}
+{{--                    Ver Todas as Atividades--}}
+{{--                </button>--}}
+{{--            </div>--}}
+{{--        </div>--}}
     </div>
 
     <!-- Onboarding Tour Component -->
