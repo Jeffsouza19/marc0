@@ -30,12 +30,12 @@
         <div class="md:col-span-8">
             @php
                 $headers = [
-                    ['label' => 'Descrição', 'class' => ''],
-                    ['label' => 'Slug', 'class' => ''],
-                    ['label' => 'Ações', 'class' => 'text-right']
+                    ['label' => 'Descrição', 'class' => 'px-5 py-3 font-bold text-slate-700 dark:text-white', 'name' => 'description'],
+                    ['label' => 'Slug', 'class' => 'px-5 py-3 text-slate-600 dark:text-slate-400', 'name' => 'slug'],
+                    ['label' => 'Ações', 'class' => 'text-right', 'name' => '']
                 ]
             @endphp
-            <x-crud-list title="Ambientes Cadastrados" :is-empty="$environments->isEmpty()" empty-message="Nenhum ambiente encontrado." :environments="$environments" :headers="$headers" />
+            <x-crud-list title="Ambientes Cadastrados" :is-empty="$environments->isEmpty()" empty-message="Nenhum ambiente encontrado." :items="$environments" :headers="$headers" />
         </div>
     </div>
 

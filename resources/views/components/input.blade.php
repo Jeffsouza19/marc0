@@ -22,7 +22,7 @@
 
     @if($errorKey)
         @error($errorKey)
-            <span class="text-rose-400 font-mono text-[10px] mt-1">{{ $message }}</span>
+            <span class="dark:text-rose-400 text-red-700 font-mono text-[10px] mt-1">{{ $message }}</span>
         @enderror
     @endif
 </div>

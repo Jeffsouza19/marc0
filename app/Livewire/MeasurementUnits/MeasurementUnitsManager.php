@@ -8,9 +8,12 @@ use App\Models\MeasurementUnit;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class MeasurementUnitsManager extends Component
 {
+    use WithPagination;
+
     public string $name = '';
 
     public string $abbreviation = '';
@@ -79,7 +82,7 @@ class MeasurementUnitsManager extends Component
     public function render(): Factory | View
     {
         return view('livewire.measurement-units.measurement-units-manager', [
-            'units' => MeasurementUnit::all(),
+            'units' => MeasurementUnit::query()->paginate(10)->onEachSide(1),
         ]);
     }
 }

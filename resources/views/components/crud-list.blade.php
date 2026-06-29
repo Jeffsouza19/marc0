@@ -2,7 +2,7 @@
     'title' => 'Registros Cadastrados',
     'isEmpty' => false,
     'emptyMessage' => 'Nenhum registro encontrado.',
-    'environments' => [],
+    'items' => [],
     'headers' => []
 ])
 
@@ -24,10 +24,13 @@
                 </tr>
             </thead>
             <tbody class="font-mono text-[12px] divide-y divide-white/5">
-            @foreach ($environments as $environment)
+            @foreach ($items as $environment)
                 <tr class="dark:hover:bg-white/5 hover:bg-black/5 transition-colors group">
-                    <td class="px-5 py-3 font-bold text-slate-700 dark:text-white">{{ $environment->description }}</td>
-                    <td class="px-5 py-3 text-slate-600 dark:text-slate-400">{{ $environment->slug }}</td>
+                    @foreach($headers as $item)
+                        @if(!empty($item['name']))
+                            <td class="{{ $item['class'] }}">{{ $environment->{$item['name']} }}</td>
+                        @endif
+                    @endforeach
                     <td class="px-5 py-3 text-right">
                         <div class="flex justify-end gap-2">
                             <button wire:click="edit({{ $environment->id }})" class="p-1 hover:bg-white/10 hover:text-indigo-400 rounded transition-all text-slate-500">
@@ -50,9 +53,9 @@
         </div>
     @endif
 
-    @if(method_exists($environments, 'hasPages') && $environments->hasPages())
+    @if(method_exists($items, 'hasPages') && $items->hasPages())
         <div class="p-4 border-t border-black/10 dark:border-white/10 font-mono">
-            {{ $environments->links('components.mini-pagination') }}
+            {{ $items->links('components.mini-pagination') }}
         </div>
     @endif
 </div>
