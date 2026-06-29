@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace App\Models;
 
@@ -23,9 +23,11 @@ class SefazNfeProtocol extends Model
     use HasFactory;
     use BelongsToTenant;
 
-    public const STATUS_AUTHORIZED   = 'authorized';
-    public const STATUS_DENIED        = 'denied';
-    public const STATUS_CANCELLED    = 'cancelled';
+    public const STATUS_AUTHORIZED = 'authorized';
+
+    public const STATUS_DENIED = 'denied';
+
+    public const STATUS_CANCELLED = 'cancelled';
 
     /**
      * @return BelongsTo<SefazConfig, $this>

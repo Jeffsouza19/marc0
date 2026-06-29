@@ -49,4 +49,10 @@
             {{ $emptyMessage }}
         </div>
     @endif
+
+    @if(method_exists($environments, 'hasPages') && $environments->hasPages())
+        <div class="p-4 border-t border-black/10 dark:border-white/10">
+            {{ $environments->links() }}
+        </div>
+    @endif
 </div>

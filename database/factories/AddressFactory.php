@@ -24,7 +24,7 @@ class AddressFactory extends Factory
             'street'       => $this->faker->streetName(),
             'neighborhood' => $this->faker->word(),
             'city'         => $this->faker->city(),
-            'state' => $this->faker->randomElement(['SP', 'RJ', 'MG', 'RS', 'SC', 'PR', 'BA', 'PE', 'CE', 'AM']),
+            'state'        => $this->faker->randomElement(['SP', 'RJ', 'MG', 'RS', 'SC', 'PR', 'BA', 'PE', 'CE', 'AM']),
             'zip_code'     => $this->faker->postcode(),
         ];
     }

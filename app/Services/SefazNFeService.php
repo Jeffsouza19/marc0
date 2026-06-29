@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace App\Services;
 
@@ -34,18 +34,17 @@ use SimpleXMLElement;
  */
 class SefazNFeService
 {
-    private ?SefazConfig $config = null;
-
     public function __construct(
         private readonly string $storageDisk = 'local',
-    ) {}
+    ) {
+    }
 
     /**
      * Find the active SEFAZ config for the given tenant, or the global one.
      */
     public function resolveConfig(Tenant $tenant): ?SefazConfig
     {
-        return $this->config = $tenant->sefazConfigs()
+        return $tenant->sefazConfigs()
             ->where('is_active', true)
             ->first();
     }
@@ -58,12 +57,12 @@ class SefazNFeService
      *
      * @return SimpleXMLElement The signed-or-unsigned-NFe XML
      */
-    public function buildNFeXml(Sale $sale, SefazConfig $config): SimpleXMLElement
+    public function buildNFeXml(Sale $sale, SefazConfig $sefazConfig): SimpleXMLElement
     {
         $invoice = $sale->invoice;
         $client  = $sale->project?->client;
 
-        $nfeKey = $this->generateNFeKey($config, $sale);
+        $nfeKey = $this->generateNFeKey($sefazConfig, $sale);
         $now    = now()->format('Y-m-d\TH:i:sP');
 
         $xml = new SimpleXMLElement(
@@ -78,7 +77,7 @@ class SefazNFeService
 
         // ─── IDE (Identificação) ───────────────────────────────────────────
         $ide = $infNFe->addChild('ide');
-        $ide->addChild('cUF', $this->stateIbgeCode($config->state));
+        $ide->addChild('cUF', $this->stateIbgeCode($sefazConfig->state));
         $ide->addChild('cNF', str_pad((string) random_int(1, 99999999), 8, '0', STR_PAD_LEFT));
         $ide->addChild('natOp', 'Venda de mercadoria adquirida');
         $ide->addChild('mod', '55');       // 55 = NF-e
@@ -92,38 +91,39 @@ class SefazNFeService
         $ide->addChild('tpImp', '1');      // 1=DANFE normal
         $ide->addChild('tpEmis', '1');     // 1=Normal
         $ide->addChild('cDV', substr($nfeKey, -1));
-        $ide->addChild('tpAmb', $config->isProduction() ? '1' : '2'); // 1=Produção, 2=Homologação
+        $ide->addChild('tpAmb', $sefazConfig->isProduction() ? '1' : '2'); // 1=Produção, 2=Homologação
         $ide->addChild('verProc', 'Marc0ERP/1.0');
         $ide->addChild('cNF', str_pad((string) random_int(1, 99999999), 8, '0', STR_PAD_LEFT));
 
         // ─── Emitente (tenant) ────────────────────────────────────────────
         $emit = $infNFe->addChild('emit');
-        $emit->addChild('CNPJ', preg_replace('/\D/', '', $config->tenant->cnpj ?? ''));
-        $emit->addChild('xNome', $config->tenant->name);
-        $emit->addChild('IE', $config->tenant->ie ?? '');
+        $emit->addChild('CNPJ', preg_replace('/\D/', '', $sefazConfig->tenant->cnpj ?? ''));
+        $emit->addChild('xNome', $sefazConfig->tenant->name);
+        $emit->addChild('IE', $sefazConfig->tenant->ie ?? '');
         $emit->addChild('CRT', '1'); // 1=Simples Nacional, 3=Regime Normal
 
         $emitAddr = $emit->addChild('enderEmit');
-        $emitAddr->addChild('xLgr', $config->tenant->address?->street ?? 'Rua Principal');
-        $emitAddr->addChild('nro', $config->tenant->address?->number ?? 'S/N');
-        $emitAddr->addChild('xBairro', $config->tenant->address?->district ?? 'Centro');
-        $emitAddr->addChild('cMun', $config->tenant->address?->city_ibge_code ?? '3550308');
-        $emitAddr->addChild('xMun', $config->tenant->address?->city ?? 'São Paulo');
-        $emitAddr->addChild('UF', $config->state);
-        $emitAddr->addChild('CEP', preg_replace('/\D/', '', $config->tenant->address?->zip ?? '01000000'));
+        $emitAddr->addChild('xLgr', $sefazConfig->tenant->address?->street ?? 'Rua Principal');
+        $emitAddr->addChild('nro', $sefazConfig->tenant->address?->number ?? 'S/N');
+        $emitAddr->addChild('xBairro', $sefazConfig->tenant->address?->district ?? 'Centro');
+        $emitAddr->addChild('cMun', $sefazConfig->tenant->address?->city_ibge_code ?? '3550308');
+        $emitAddr->addChild('xMun', $sefazConfig->tenant->address?->city ?? 'São Paulo');
+        $emitAddr->addChild('UF', $sefazConfig->state);
+        $emitAddr->addChild('CEP', preg_replace('/\D/', '', $sefazConfig->tenant->address?->zip ?? '01000000'));
         $emitAddr->addChild('cPais', '1058');
         $emitAddr->addChild('xPais', 'BRASIL');
-        $emitAddr->addChild('fone', preg_replace('/\D/', '', $config->tenant->phone ?? ''));
+        $emitAddr->addChild('fone', preg_replace('/\D/', '', $sefazConfig->tenant->phone ?? ''));
 
         // ─── Destinatário (client) ────────────────────────────────────────
         if ($client) {
-            $dest = $infNFe->addChild('dest');
+            $dest        = $infNFe->addChild('dest');
             $destCpfCnpj = $client->cpf_cnpj
                 ? (strlen($client->cpf_cnpj) === 14 ? 'CNPJ' : 'CPF')
                 : 'CNPJ';
             $dest->addChild($destCpfCnpj, preg_replace('/\D/', '', $client->cpf_cnpj ?? ''));
             $dest->addChild('xNome', $client->name);
             $dest->addChild('indIEDest', '9'); // 9=Não contribuinte
+
             if ($client->ie) {
                 $dest->addChild('IE', $client->ie);
             }
@@ -142,9 +142,10 @@ class SefazNFeService
 
         // ─── Produtos (det) ───────────────────────────────────────────────
         $sale->load(['items.product', 'installments']);
+
         foreach ($sale->items as $item) {
             $product = $item->product;
-            $det = $infNFe->addChild('det');
+            $det     = $infNFe->addChild('det');
             $det->addAttribute('nItem', (string) $item->id);
 
             $prod = $det->addChild('prod');
@@ -163,8 +164,8 @@ class SefazNFeService
             $prod->addChild('vUnTrib', number_format((float) $item->unit_price, 4, '.', ''));
             $prod->addChild('indTot', '1');
 
-            $imposto = $det->addChild('imposto');
-            $ICMS    = $imposto->addChild('ICMS');
+            $imposto  = $det->addChild('imposto');
+            $ICMS     = $imposto->addChild('ICMS');
             $ICMSItem = $ICMS->addChild('ICMS00');
             $ICMSItem->addChild('orig', '0');
             $ICMSItem->addChild('CST', '00');
@@ -173,14 +174,14 @@ class SefazNFeService
             $ICMSItem->addChild('pICMS', '0.00');
             $ICMSItem->addChild('vICMS', '0.00');
 
-            $PIS  = $imposto->addChild('PIS');
+            $PIS     = $imposto->addChild('PIS');
             $PISItem = $PIS->addChild('PISAliq');
             $PISItem->addChild('CST', '01');
             $PISItem->addChild('vBC', number_format((float) $item->subtotal, 2, '.', ''));
             $PISItem->addChild('pPIS', '1.65');
             $PISItem->addChild('vPIS', number_format((float) $item->subtotal * 0.0165, 2, '.', ''));
 
-            $COFINS = $imposto->addChild('COFINS');
+            $COFINS     = $imposto->addChild('COFINS');
             $COFINSItem = $COFINS->addChild('COFINSAliq');
             $COFINSItem->addChild('CST', '01');
             $COFINSItem->addChild('vBC', number_format((float) $item->subtotal, 2, '.', ''));
@@ -189,8 +190,8 @@ class SefazNFeService
         }
 
         // ─── Totais ────────────────────────────────────────────────────────
-        $total     = $infNFe->addChild('total');
-        $ICMSTot   = $total->addChild('ICMSTot');
+        $total   = $infNFe->addChild('total');
+        $ICMSTot = $total->addChild('ICMSTot');
         $ICMSTot->addChild('vBC', '0.00');
         $ICMSTot->addChild('vICMS', '0.00');
         $ICMSTot->addChild('vICMSDeson', '0.00');
@@ -215,6 +216,7 @@ class SefazNFeService
         // ─── Cobrança (duplicate payment info from Sale) ─────────────────
         if ($sale->installments->count() > 0) {
             $cobr = $infNFe->addChild('cobr');
+
             foreach ($sale->installments as $idx => $installment) {
                 $dup = $cobr->addChild('dup');
                 $dup->addChild('nDup', str_pad((string) ($idx + 1), 3, '0', STR_PAD_LEFT));
@@ -245,40 +247,39 @@ class SefazNFeService
      * @param  SimpleXMLElement|string  $nfeXml  Signed NFe XML
      * @return array{status: string, protocol?: SefazNfeProtocol, error?: string}
      */
-    public function submitNFe(SimpleXMLElement|string $nfeXml, SefazConfig $config, Invoice $invoice): array
+    public function submitNFe(SimpleXMLElement | string $nfeXml, SefazConfig $sefazConfig, Invoice $invoice): array
     {
         if (is_string($nfeXml)) {
             $nfeXml = new SimpleXMLElement($nfeXml);
         }
 
-        $nfeKey    = $this->extractNFeKey($nfeXml);
-        $apiUrl    = $config->getApiUrl('/NFeAutorizacao4/NFeAutorizacao4.asmx');
-        $envelope  = $this->buildSoapEnvelope($nfeXml->asXML(), $config);
+        $nfeKey   = $this->extractNFeKey($nfeXml);
+        $apiUrl   = $sefazConfig->getApiUrl('/NFeAutorizacao4/NFeAutorizacao4.asmx');
+        $envelope = $this->buildSoapEnvelope($nfeXml->asXML(), $sefazConfig);
 
         try {
             $response = Http::withoutVerifying()
                 ->withHeaders([
-                    'Content-Type'  => 'application/soap+xml; charset=utf-8',
-                    'action'        => 'http://www.portalfiscal.inf.br/nfe/wsdl/NFeAutorizacao4',
+                    'Content-Type' => 'application/soap+xml; charset=utf-8',
+                    'action'       => 'http://www.portalfiscal.inf.br/nfe/wsdl/NFeAutorizacao4',
                 ])
                 ->timeout(30)
                 ->withOptions([
-                    'cert' => $this->resolveCertificatePath($config),
-                    'passphrase' => $config->certificate_password,
+                    'cert'       => $this->resolveCertificatePath($sefazConfig),
+                    'passphrase' => $sefazConfig->certificate_password,
                 ])
                 ->send('POST', $apiUrl, ['body' => $envelope]);
 
-            return $this->parseSubmitResponse($response->body(), $config, $invoice, $nfeKey);
-
-        } catch (\Throwable $e) {
+            return $this->parseSubmitResponse($response->body(), $sefazConfig, $invoice, $nfeKey);
+        } catch (\Throwable $throwable) {
             Log::error('SEFAZ NF-e submission failed', [
-                'config_id' => $config->id,
-                'error'     => $e->getMessage(),
+                'config_id' => $sefazConfig->id,
+                'error'     => $throwable->getMessage(),
             ]);
 
             return [
                 'status' => 'error',
-                'error'  => $e->getMessage(),
+                'error'  => $throwable->getMessage(),
             ];
         }
     }
@@ -289,12 +290,12 @@ class SefazNFeService
      * After submitting, poll this endpoint to get the protocolo de autorização
      * (evento 110111). Without this protocol the NF-e is not valid.
      */
-    public function consultProtocol(SefazConfig $config, Invoice $invoice, string $nfeKey): array
+    public function consultProtocol(SefazConfig $sefazConfig, Invoice $invoice, string $nfeKey): array
     {
-        $apiUrl = $config->getApiUrl('/NFeConsultaProtocolo4/NFeConsultaProtocolo4.asmx');
+        $apiUrl = $sefazConfig->getApiUrl('/NFeConsultaProtocolo4/NFeConsultaProtocolo4.asmx');
 
-        $cUF   = $this->stateIbgeCode($config->state);
-        $tpAmb = $config->isProduction() ? '1' : '2';
+        $cUF   = $this->stateIbgeCode($sefazConfig->state);
+        $tpAmb = $sefazConfig->isProduction() ? '1' : '2';
 
         $xmlBody = <<<XML
         <?xml version="1.0" encoding="UTF-8"?>
@@ -326,17 +327,16 @@ class SefazNFeService
                 ])
                 ->timeout(20)
                 ->withOptions([
-                    'cert'      => $this->resolveCertificatePath($config),
-                    'passphrase' => $config->certificate_password,
+                    'cert'       => $this->resolveCertificatePath($sefazConfig),
+                    'passphrase' => $sefazConfig->certificate_password,
                 ])
                 ->send('POST', $apiUrl, ['body' => $xmlBody]);
 
-            return $this->parseProtocolResponse($response->body(), $config, $invoice);
-
-        } catch (\Throwable $e) {
+            return $this->parseProtocolResponse($response->body());
+        } catch (\Throwable $throwable) {
             return [
                 'status' => 'error',
-                'error'  => $e->getMessage(),
+                'error'  => $throwable->getMessage(),
             ];
         }
     }
@@ -344,28 +344,26 @@ class SefazNFeService
     /**
      * Cancel an authorized NF-e (evento 110111).
      *
-     * @param  SefazNfeProtocol  $protocol  Valid authorization protocol
+     * @param SefazNfeProtocol $sefazNfeProtocol Valid authorization protocol
      * @param  string  $justification  Min 15 characters justification
      */
-    public function cancelNFe(SefazNfeProtocol $protocol, string $justification): array
+    public function cancelNFe(SefazNfeProtocol $sefazNfeProtocol, string $justification): array
     {
         if (mb_strlen($justification) < 15) {
             return ['status' => 'error', 'error' => 'Justificativa deve ter no mínimo 15 caracteres.'];
         }
 
-        $config      = $protocol->config;
+        $config      = $sefazNfeProtocol->config;
         $apiUrl      = $config->getApiUrl('/NFeCancelamento4/NFeCancelamento4.asmx');
         $cUF         = $this->stateIbgeCode($config->state);
         $tpAmb       = $config->isProduction() ? '1' : '2';
         $cnpj        = $this->stateCnpj($config);
         $idLote      = $this->generateLoteId();
-        $cancelKey   = $this->generateCancelKey($protocol->nfe_key, now()->format('YmdHis'));
-        $nProt       = $protocol->protocol_number;
-        $chNFe       = $protocol->nfe_key;
+        $cancelKey   = $this->generateCancelKey($sefazNfeProtocol->nfe_key, now()->format('YmdHis'));
         $just        = $justification;
         $dhEvento    = now()->format('Y-m-d\TH:i:sP');
-        $nfeKey      = $protocol->nfe_key;
-        $protocolNum = $protocol->protocol_number;
+        $nfeKey      = $sefazNfeProtocol->nfe_key;
+        $protocolNum = $sefazNfeProtocol->protocol_number;
 
         $xmlBody = <<<XML
         <?xml version="1.0" encoding="UTF-8"?>
@@ -411,15 +409,14 @@ class SefazNFeService
                 ->withHeaders(['Content-Type' => 'application/soap+xml; charset=utf-8'])
                 ->timeout(20)
                 ->withOptions([
-                    'cert'      => $this->resolveCertificatePath($config),
+                    'cert'       => $this->resolveCertificatePath($config),
                     'passphrase' => $config->certificate_password,
                 ])
                 ->send('POST', $apiUrl, ['body' => $xmlBody]);
 
-            return $this->parseCancelResponse($response->body(), $protocol);
-
-        } catch (\Throwable $e) {
-            return ['status' => 'error', 'error' => $e->getMessage()];
+            return $this->parseCancelResponse($response->body(), $sefazNfeProtocol);
+        } catch (\Throwable $throwable) {
+            return ['status' => 'error', 'error' => $throwable->getMessage()];
         }
     }
 
@@ -430,13 +427,13 @@ class SefazNFeService
      * When the SEFAZ web service is unavailable, this generates a special
      * offline XML that can be transmitted later via SVC-AN or SVC-RS.
      */
-    public function enterContingency(Sale $sale, SefazConfig $config): SimpleXMLElement
+    public function enterContingency(Sale $sale, SefazConfig $sefazConfig): SimpleXMLElement
     {
-        $xml = $this->buildNFeXml($sale, $config);
+        $xml = $this->buildNFeXml($sale, $sefazConfig);
 
         // Change emission type to contingency
-        $infNFe = $xml->NFe->infNFe;
-        $ide    = $infNFe->ide;
+        $infNFe      = $xml->NFe->infNFe;
+        $ide         = $infNFe->ide;
         $ide->tpEmis = '4'; // 4 = FS-DA (Formulário de Segurança — Contingência)
 
         return $xml;
@@ -446,28 +443,26 @@ class SefazNFeService
      * Generate the unique NF-e key (chave de acesso) for this invoice.
      * Format: cUF(2) + AAMM(4) + CNPJ(14) + mod(2) + serie(3) + nNF(9) + cNF(9) + cDV(1) = 44 digits
      */
-    public function generateNFeKey(SefazConfig $config, Sale $sale): string
+    public function generateNFeKey(SefazConfig $sefazConfig, Sale $sale): string
     {
-        $cUF   = str_pad($this->stateIbgeCode($config->state), 2, '0', STR_PAD_LEFT);
+        $cUF   = str_pad($this->stateIbgeCode($sefazConfig->state), 2, '0', STR_PAD_LEFT);
         $aamm  = now()->format('ym');
-        $cnpj  = preg_replace('/\D/', '', $config->tenant->cnpj ?? '');
+        $cnpj  = preg_replace('/\D/', '', $sefazConfig->tenant->cnpj ?? '');
         $mod   = '55';
         $serie = str_pad('1', 3, '0', STR_PAD_LEFT);
         $nNF   = str_pad($sale->invoice?->nfe_number ?? '1', 9, '0', STR_PAD_LEFT);
         $cNF   = str_pad((string) random_int(1, 99999999), 8, '0', STR_PAD_LEFT);
 
         $base = $cUF . $aamm . $cnpj . $mod . $serie . $nNF . $cNF;
-        $base40 = $base . $this->calculateDV44($base);
 
-        return $base40;
+        return $base . $this->calculateDV44($base);
     }
 
     // ─── Private helpers ────────────────────────────────────────────────
 
-    private function buildSoapEnvelope(string $xmlContent, SefazConfig $config): string
+    private function buildSoapEnvelope(string $xmlContent, SefazConfig $sefazConfig): string
     {
-        $action = 'http://www.portalfiscal.inf.br/nfe/wsdl/NFeAutorizacao4';
-        $cUF    = $this->stateIbgeCode($config->state);
+        $cUF    = $this->stateIbgeCode($sefazConfig->state);
         $xmlEsc = $this->escapeXml($xmlContent);
 
         return <<<XML
@@ -488,10 +483,11 @@ class SefazNFeService
         XML;
     }
 
-    private function parseSubmitResponse(string $body, SefazConfig $config, Invoice $invoice, string $nfeKey): array
+    private function parseSubmitResponse(string $body, SefazConfig $sefazConfig, Invoice $invoice, string $nfeKey): array
     {
         // Extract protocol number from SEFAZ response XML
         $xml = @simplexml_load_string($body);
+
         if (! $xml) {
             return ['status' => 'error', 'error' => 'Resposta inválida do SEFAZ.'];
         }
@@ -501,14 +497,15 @@ class SefazNFeService
 
         if (! $protNFe) {
             $rejeicoes = $xml->xpath('//nfe:cMsg') ?: [];
-            $msg = $rejeicoes[0] ?? null;
+            $msg       = $rejeicoes[0] ?? null;
+
             return [
                 'status' => 'rejected',
                 'error'  => $msg ? (string) $msg : 'NF-e rejeitada pelo SEFAZ.',
             ];
         }
 
-        /** @var \SimpleXMLElement $protocol */
+        /** @var SimpleXMLElement $protocol */
         $protocol = $protNFe[0];
         $nProt    = (string) ($protocol->nProt ?? '');
         $dhRecbto = (string) ($protocol->dhRecbto ?? now()->toIsoString());
@@ -518,8 +515,8 @@ class SefazNFeService
         Storage::disk($this->storageDisk)->put($protocolXml, $body);
 
         $protocolModel = SefazNfeProtocol::create([
-            'tenant_id'           => $config->tenant_id,
-            'sefaz_config_id'    => $config->id,
+            'tenant_id'          => $sefazConfig->tenant_id,
+            'sefaz_config_id'    => $sefazConfig->id,
             'invoice_id'         => $invoice->id,
             'nfe_key'            => $nfeKey,
             'nfe_number'         => $invoice->nfe_number,
@@ -530,14 +527,15 @@ class SefazNFeService
         ]);
 
         return [
-            'status'    => $cStat === '100' ? 'authorized' : 'denied',
-            'protocol'  => $protocolModel,
+            'status'   => $cStat === '100' ? 'authorized' : 'denied',
+            'protocol' => $protocolModel,
         ];
     }
 
-    private function parseProtocolResponse(string $body, SefazConfig $config, Invoice $invoice): array
+    private function parseProtocolResponse(string $body): array
     {
         $xml = @simplexml_load_string($body);
+
         if (! $xml) {
             return ['status' => 'error', 'error' => 'Resposta inválida do SEFAZ.'];
         }
@@ -549,20 +547,21 @@ class SefazNFeService
             return ['status' => 'error', 'error' => 'Protocolo não encontrado.'];
         }
 
-        /** @var \SimpleXMLElement $protocol */
+        /** @var SimpleXMLElement $protocol */
         $protocol = $protNFe[0];
         $cStat    = (string) ($protocol->cStat ?? '');
 
         return [
-            'status'      => $cStat === '100' ? 'authorized' : 'pending',
-            'protocol'    => $protocol,
-            'cStat'       => $cStat,
+            'status'   => $cStat === '100' ? 'authorized' : 'pending',
+            'protocol' => $protocol,
+            'cStat'    => $cStat,
         ];
     }
 
-    private function parseCancelResponse(string $body, SefazNfeProtocol $protocol): array
+    private function parseCancelResponse(string $body, SefazNfeProtocol $sefazNfeProtocol): array
     {
         $xml = @simplexml_load_string($body);
+
         if (! $xml) {
             return ['status' => 'error', 'error' => 'Resposta inválida do SEFAZ.'];
         }
@@ -574,13 +573,13 @@ class SefazNFeService
             return ['status' => 'error', 'error' => 'Cancelamento não autorizado.'];
         }
 
-        /** @var \SimpleXMLElement $event */
+        /** @var SimpleXMLElement $event */
         $event    = $retEvento[0];
         $cStat    = (string) ($event->cStat ?? '');
         $approved = $cStat === '101';
 
         if ($approved) {
-            $protocol->update(['status' => SefazNfeProtocol::STATUS_CANCELLED]);
+            $sefazNfeProtocol->update(['status' => SefazNfeProtocol::STATUS_CANCELLED]);
         }
 
         return [
@@ -594,22 +593,28 @@ class SefazNFeService
     {
         $infNFe = $xml->NFe->infNFe ?? null;
         $idAttr = $infNFe['Id'] ?? null;
+
         if ($idAttr) {
             $id = (string) $idAttr;
+
             return str_starts_with($id, 'NFe') ? substr($id, 3) : $id;
         }
+
         return '';
     }
 
-    private function resolveCertificatePath(SefazConfig $config): string
+    private function resolveCertificatePath(SefazConfig $sefazConfig): string
     {
-        $certPath = $config->certificate_path;
+        $certPath = $sefazConfig->certificate_path;
+
         if (! Str::startsWith($certPath, '/')) {
             $certPath = storage_path('app/sefaz/certificates/' . ltrim($certPath, '/'));
         }
+
         if (! file_exists($certPath)) {
-            throw new \RuntimeException("Certificado A1 não encontrado em: {$certPath}");
+            throw new \RuntimeException('Certificado A1 não encontrado em: ' . $certPath);
         }
+
         return $certPath;
     }
 
@@ -617,10 +622,13 @@ class SefazNFeService
     {
         $weights = [2, 3, 4, 5, 6, 7, 8, 9];
         $sum     = 0;
+
         for ($i = 0; $i < 43; $i++) {
             $sum += (int) $base[$i] * $weights[$i % 8];
         }
+
         $dv = 11 - ($sum % 11);
+
         return $dv >= 10 ? 0 : $dv;
     }
 
@@ -639,9 +647,9 @@ class SefazNFeService
         return htmlspecialchars($xml, ENT_XML1 | ENT_QUOTES, 'UTF-8');
     }
 
-    private function stateCnpj(SefazConfig $config): string
+    private function stateCnpj(SefazConfig $sefazConfig): string
     {
-        return preg_replace('/\D/', '', $config->tenant->cnpj ?? '');
+        return preg_replace('/\D/', '', $sefazConfig->tenant->cnpj ?? '');
     }
 
     private function stateIbgeCode(string $uf): string
@@ -654,6 +662,7 @@ class SefazNFeService
             'RS' => '43', 'RO' => '11', 'RR' => '14', 'SC' => '42', 'SP' => '35',
             'SE' => '28', 'TO' => '17',
         ];
+
         return $codes[strtoupper($uf)] ?? '35';
     }
 }

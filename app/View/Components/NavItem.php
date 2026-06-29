@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types = 1);
+
 namespace App\View\Components;
 
 use Illuminate\Contracts\View\View;
@@ -12,7 +14,8 @@ class NavItem extends Component
         public string $icon,
         public string $label,
         public bool $active = false,
-    ) {}
+    ) {
+    }
 
     public function render(): View
     {

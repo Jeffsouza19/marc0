@@ -40,15 +40,15 @@ class KpiCard extends Component
         ?array $breakdown = null,
         string $colSpan = 'col-span-1 md:col-span-4',
     ): void {
-        $this->label = $label;
-        $this->value = $value;
-        $this->icon = $icon;
-        $this->trend = $trend;
+        $this->label         = $label;
+        $this->value         = $value;
+        $this->icon          = $icon;
+        $this->trend         = $trend;
         $this->trendPositive = $trendPositive;
-        $this->style = $style;
-        $this->subtitle = $subtitle;
-        $this->breakdown = $breakdown;
-        $this->colSpan = $colSpan;
+        $this->style         = $style;
+        $this->subtitle      = $subtitle;
+        $this->breakdown     = $breakdown;
+        $this->colSpan       = $colSpan;
     }
 
     /**

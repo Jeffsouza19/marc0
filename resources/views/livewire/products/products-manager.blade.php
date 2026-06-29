@@ -141,12 +141,10 @@
         document.addEventListener('livewire:navigated', () => {
             lucide.createIcons();
         });
-        document.addEventListener('livewire:load', () => {
-            lucide.createIcons();
-        });
-        // Hook into Livewire message processing to re-initialize icons after DOM updates
-        Livewire.hook('message.processed', (message, component) => {
-            lucide.createIcons();
+        document.addEventListener('livewire:init', () => {
+            Livewire.hook('morph.updated', () => {
+                lucide.createIcons();
+            });
         });
     </script>
 </div>

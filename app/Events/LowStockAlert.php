@@ -1,11 +1,10 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace App\Events;
 
 use App\Models\Product;
-use App\Models\StockMovement;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
@@ -20,5 +19,6 @@ class LowStockAlert
         public readonly Product $product,
         public readonly int $currentStock,
         public readonly int $minStock,
-    ) {}
+    ) {
+    }
 }

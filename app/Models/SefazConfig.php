@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace App\Models;
 
@@ -18,7 +18,8 @@ class SefazConfig extends Model
     use BelongsToTenant;
 
     public const ENVIRONMENT_HOMOLOGATION = 'homologacao';
-    public const ENVIRONMENT_PRODUCTION    = 'producao';
+
+    public const ENVIRONMENT_PRODUCTION = 'producao';
 
     public const ENVIRONMENTS = [
         self::ENVIRONMENT_HOMOLOGATION,

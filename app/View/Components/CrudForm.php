@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types = 1);
+
 namespace App\View\Components;
 
 use Illuminate\Contracts\View\View;
@@ -10,7 +12,8 @@ class CrudForm extends Component
     public function __construct(
         public string $modelLabel,
         public ?bool $editingId = false,
-    ) {}
+    ) {
+    }
 
     public function render(): View
     {

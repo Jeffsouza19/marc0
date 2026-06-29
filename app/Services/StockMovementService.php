@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace App\Services;
 
@@ -28,37 +28,37 @@ class StockMovementService
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            $movementType = StockMovementType::query()
+            $stockMovementType = StockMovementType::query()
                 ->where('id', $attributes['stock_movement_type_id'])
                 ->firstOrFail();
 
             $balanceBefore = (int) $product->current_stock;
-            $quantity = (int) $attributes['quantity'];
+            $quantity      = (int) $attributes['quantity'];
 
             // Adjust sign based on entry_type direction
-            $signedQuantity = $movementType->entry_type === 'OUT' ? -$quantity : $quantity;
-            $balanceAfter = $balanceBefore + $signedQuantity;
+            $signedQuantity = $stockMovementType->entry_type === 'OUT' ? -$quantity : $quantity;
+            $balanceAfter   = $balanceBefore + $signedQuantity;
 
             if ($balanceAfter < 0) {
                 throw new \RuntimeException(
-                    "Insufficient stock for product {$product->id}. Current: {$balanceBefore}, Requested OUT: {$quantity}"
+                    sprintf('Insufficient stock for product %s. Current: %d, Requested OUT: %d', $product->id, $balanceBefore, $quantity)
                 );
             }
 
             // Create the immutable ledger entry
-            /** @var StockMovement $movement */
-            $movement = StockMovement::query()->create([
-                'tenant_id'             => $product->tenant_id,
-                'product_id'            => $product->id,
-                'stock_movement_type_id' => $movementType->id,
-                'user_id'               => $attributes['user_id'] ?? null,
-                'sale_id'               => $attributes['sale_id'] ?? null,
-                'quantity'              => $quantity,
-                'balance_before'        => $balanceBefore,
-                'balance_after'         => $balanceAfter,
-                'reference_type'        => $attributes['reference_type'] ?? null,
-                'reference_id'          => $attributes['reference_id'] ?? null,
-                'notes'                 => $attributes['notes'] ?? null,
+            /** @var StockMovement $stockMovement */
+            $stockMovement = StockMovement::query()->create([
+                'tenant_id'              => $product->tenant_id,
+                'product_id'             => $product->id,
+                'stock_movement_type_id' => $stockMovementType->id,
+                'user_id'                => $attributes['user_id'] ?? null,
+                'sale_id'                => $attributes['sale_id'] ?? null,
+                'quantity'               => $quantity,
+                'balance_before'         => $balanceBefore,
+                'balance_after'          => $balanceAfter,
+                'reference_type'         => $attributes['reference_type'] ?? null,
+                'reference_id'           => $attributes['reference_id'] ?? null,
+                'notes'                  => $attributes['notes'] ?? null,
             ]);
 
             // Update product stock aggregates
@@ -66,7 +66,7 @@ class StockMovementService
 
             if ($signedQuantity > 0 && isset($attributes['unit_cost'])) {
                 // Only update total_value when receiving stock (IN movements)
-                $unitCost = (int) $attributes['unit_cost'];
+                $unitCost             = (int) $attributes['unit_cost'];
                 $product->total_value = ($balanceAfter * $unitCost);
             }
 
@@ -77,7 +77,7 @@ class StockMovementService
                 LowStockAlert::dispatch($product, $balanceAfter, (int) $product->min_stock);
             }
 
-            return $movement;
+            return $stockMovement;
         });
     }
 

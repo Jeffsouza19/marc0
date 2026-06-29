@@ -107,11 +107,10 @@
         document.addEventListener('livewire:navigated', () => {
             lucide.createIcons();
         });
-        document.addEventListener('livewire:load', () => {
-            lucide.createIcons();
-        });
-        Livewire.hook('message.processed', (message, component) => {
-            lucide.createIcons();
+        document.addEventListener('livewire:init', () => {
+            Livewire.hook('morph.updated', () => {
+                lucide.createIcons();
+            });
         });
     </script>
 </div>

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace App\Livewire\NFe;
 
@@ -21,12 +21,16 @@ class NFeImportManager extends Component
 
     // Parsed results
     public array $parsed = [];
+
     public array $resolved = [];
+
     public array $unmapped = [];
 
     // De-Para state: supplier_code => product_id
     public array $mappings = [];
+
     public bool $showMappingModal = false;
+
     public int $mappingIndex = -1;
 
     // Step tracker
@@ -36,7 +40,7 @@ class NFeImportManager extends Component
     {
         return view('livewire.nfe.nfe-import-manager', [
             'suppliers' => Supplier::with('products')->get(),
-            'products' => Product::all(),
+            'products'  => Product::all(),
         ]);
     }
 
@@ -44,25 +48,24 @@ class NFeImportManager extends Component
     {
         $this->validate(['xmlFile' => 'required|file|mimes:xml,txt|max:10240']); // 10MB max
 
-        $content = file_get_contents($this->xmlFile->getRealPath());
-        $service = app(NFeXmlParserService::class);
+        $content             = file_get_contents($this->xmlFile->getRealPath());
+        $nFeXmlParserService = app(NFeXmlParserService::class);
 
         try {
-            $result = $service->import($content);
+            $result = $nFeXmlParserService->import($content);
 
-            $this->parsed = $result['parsed'];
+            $this->parsed   = $result['parsed'];
             $this->resolved = $result['resolved'];
             $this->unmapped = $result['unmapped'];
-            $this->step = 2;
-
-        } catch (\RuntimeException $e) {
-            $this->addError('xmlFile', $e->getMessage());
+            $this->step     = 2;
+        } catch (\RuntimeException $runtimeException) {
+            $this->addError('xmlFile', $runtimeException->getMessage());
         }
     }
 
     public function openMappingModal(int $index): void
     {
-        $this->mappingIndex = $index;
+        $this->mappingIndex     = $index;
         $this->mappings[$index] = $this->mappings[$index] ?? null;
         $this->showMappingModal = true;
     }
@@ -73,18 +76,19 @@ class NFeImportManager extends Component
             return;
         }
 
-        $line = $this->unmapped[$this->mappingIndex];
+        $line      = $this->unmapped[$this->mappingIndex];
         $productId = (int) ($this->mappings[$this->mappingIndex] ?? 0);
 
         if ($productId <= 0) {
-            $this->addError("mappings.{$this->mappingIndex}", 'Selecione um produto válido.');
+            $this->addError('mappings.' . $this->mappingIndex, 'Selecione um produto válido.');
+
             return;
         }
 
-        $product = Product::findOrFail($productId);
-        $service = app(NFeXmlParserService::class);
+        $product             = Product::findOrFail($productId);
+        $nFeXmlParserService = app(NFeXmlParserService::class);
 
-        $service->registerMapping(
+        $nFeXmlParserService->registerMapping(
             supplierCnpj: $this->parsed['supplier_cnpj'],
             supplierCode: $line['cProd'],
             productId: $product->id
@@ -92,13 +96,13 @@ class NFeImportManager extends Component
 
         // Re-import with mapping now available
         $content = file_get_contents($this->xmlFile->getRealPath());
-        $result = app(NFeXmlParserService::class)->import($content);
+        $result  = app(NFeXmlParserService::class)->import($content);
 
-        $this->parsed = $result['parsed'];
-        $this->resolved = $result['resolved'];
-        $this->unmapped = $result['unmapped'];
+        $this->parsed           = $result['parsed'];
+        $this->resolved         = $result['resolved'];
+        $this->unmapped         = $result['unmapped'];
         $this->showMappingModal = false;
-        $this->mappingIndex = -1;
+        $this->mappingIndex     = -1;
 
         $this->dispatch('mapping-saved');
     }
@@ -108,7 +112,7 @@ class NFeImportManager extends Component
         $this->step = 4;
 
         $this->dispatch('import-complete', [
-            'total' => count($this->parsed['products'] ?? []),
+            'total'    => count($this->parsed['products'] ?? []),
             'resolved' => count($this->resolved),
             'unmapped' => count($this->unmapped),
         ]);
@@ -116,12 +120,12 @@ class NFeImportManager extends Component
 
     public function resetImport(): void
     {
-        $this->xmlFile = null;
-        $this->parsed = [];
+        $this->xmlFile  = null;
+        $this->parsed   = [];
         $this->resolved = [];
         $this->unmapped = [];
         $this->mappings = [];
-        $this->step = 1;
+        $this->step     = 1;
     }
 
     protected function rules(): array

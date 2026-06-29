@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace App\Models;
 
@@ -37,13 +37,13 @@ class Scrap extends Model
     use SoftDeletes;
 
     protected $casts = [
-        'width'       => 'decimal:2',
-        'height'      => 'decimal:2',
-        'area'        => 'decimal:4',
-        'thickness'   => 'decimal:2',
-        'unit_cost'   => 'decimal:2',
-        'sale_price'  => 'decimal:2',
-        'discarded_at'=> 'datetime',
+        'width'        => 'decimal:2',
+        'height'       => 'decimal:2',
+        'area'         => 'decimal:4',
+        'thickness'    => 'decimal:2',
+        'unit_cost'    => 'decimal:2',
+        'sale_price'   => 'decimal:2',
+        'discarded_at' => 'datetime',
     ];
 
     public function product(): BelongsTo
@@ -92,8 +92,8 @@ class Scrap extends Model
 
         $this->forceFill([
             'scrap_status_id' => $discardedStatus?->id,
-            'discarded_at'     => now(),
-            'notes'            => $notes ?? $this->notes,
+            'discarded_at'    => now(),
+            'notes'           => $notes ?? $this->notes,
         ])->save();
     }
 

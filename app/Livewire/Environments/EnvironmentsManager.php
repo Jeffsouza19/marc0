@@ -22,7 +22,6 @@ class EnvironmentsManager extends Component
      */
     public function save(): void
     {
-
         $this->validate([
             'slug'        => ['required', 'string', 'max:255'],
             'description' => ['required', 'string', 'max:255'],
@@ -80,7 +79,7 @@ class EnvironmentsManager extends Component
     public function render(): Factory | View
     {
         return view('livewire.environments.environments-manager', [
-            'environments' => Environment::all(),
+            'environments' => Environment::query()->paginate(),
         ]);
     }
 }

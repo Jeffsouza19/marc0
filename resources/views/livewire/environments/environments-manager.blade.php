@@ -7,8 +7,8 @@
         {{-- Form --}}
         <x-crud-form model-label="Ambiente" :editing-id="$editingId">
             <form wire:submit="save" class="flex flex-col gap-4">
-                <x-input label="Slug" name="slug" :value="$slug" :disabled="$editingId" placeholder="Cozinha"/>
-                <x-input label="description" name="description" :value="$description" placeholder="Cozinha" />
+                <x-input label="Slug" name="slug" wire:model="slug" :disabled="$editingId" placeholder="Cozinha"/>
+                <x-input label="description" name="description" wire:model="description" placeholder="Cozinha" />
 
                 <div class="flex gap-2 pt-2 border-t border-white/10 mt-2">
                     <button type="submit"
@@ -35,8 +35,7 @@
                     ['label' => 'Ações', 'class' => 'text-right']
                 ]
             @endphp
-            <x-crud-list title="Ambientes Cadastrados" :is-empty="$environments->isEmpty()" empty-message="Nenhum ambiente encontrado." :environments="$environments" :headers="$headers">
-            </x-crud-list>
+            <x-crud-list title="Ambientes Cadastrados" :is-empty="$environments->isEmpty()" empty-message="Nenhum ambiente encontrado." :environments="$environments" :headers="$headers" />
         </div>
     </div>
 
@@ -44,11 +43,10 @@
         document.addEventListener('livewire:navigated', () => {
             lucide.createIcons();
         });
-        document.addEventListener('livewire:load', () => {
-            lucide.createIcons();
-        });
-        Livewire.hook('message.processed', () => {
-            lucide.createIcons();
+        document.addEventListener('livewire:init', () => {
+            Livewire.hook('morph.updated', () => {
+                lucide.createIcons();
+            });
         });
     </script>
 </div>

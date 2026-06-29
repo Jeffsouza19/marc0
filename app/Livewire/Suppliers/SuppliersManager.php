@@ -92,14 +92,15 @@ class SuppliersManager extends Component
      */
     public function edit(int $id): void
     {
-        $supplier       = Supplier::with('addresses')->findOrFail($id);
-        $this->editingId   = $id;
-        $this->name        = $supplier->name;
-        $this->phone       = $supplier->phone;
-        $this->email       = $supplier->email ?? '';
-        $this->cpf_cnpj    = $supplier->cpf_cnpj;
+        $supplier        = Supplier::with('addresses')->findOrFail($id);
+        $this->editingId = $id;
+        $this->name      = $supplier->name;
+        $this->phone     = $supplier->phone;
+        $this->email     = $supplier->email ?? '';
+        $this->cpf_cnpj  = $supplier->cpf_cnpj;
 
         $address = $supplier->addresses->first();
+
         if ($address instanceof Address) {
             /** @var object{number: string, complement: ?string} $pivot */
             $pivot = $address->pivot;

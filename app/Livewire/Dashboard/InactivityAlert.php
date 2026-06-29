@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace App\Livewire\Dashboard;
 
@@ -20,7 +20,7 @@ class InactivityAlert extends Component
 {
     public int $inactiveCount = 0;
 
-    /** @var \Illuminate\Support\Collection<int, \App\Models\Conversation> */
+    /** @var \Illuminate\Support\Collection<int, Conversation> */
     public iterable $inactiveConversations;
 
     /** How many items to show in the expanded list (max 10). */
@@ -72,7 +72,7 @@ class InactivityAlert extends Component
         $minutes = now()->diffInMinutes($conversation->last_client_message_at);
 
         if ($minutes < 60) {
-            return "{$minutes}m";
+            return $minutes . 'm';
         }
 
         $hours = floor($minutes / 60);
@@ -80,7 +80,7 @@ class InactivityAlert extends Component
 
         return $hours > 24
             ? now()->diffInDays($conversation->last_client_message_at) . 'd'
-            : "{$hours}h {$mins}m";
+            : sprintf('%sh %dm', $hours, $mins);
     }
 
     /**

@@ -111,7 +111,7 @@ class ClientsManager extends Component
      */
     public function edit(int $id): void
     {
-        $client         = Client::with('addresses')->findOrFail($id);
+        $client          = Client::with('addresses')->findOrFail($id);
         $this->editingId = $id;
         $this->name      = $client->name;
         $this->phone     = $client->phone;
