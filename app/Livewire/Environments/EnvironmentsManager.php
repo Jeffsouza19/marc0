@@ -22,6 +22,7 @@ class EnvironmentsManager extends Component
      */
     public function save(): void
     {
+
         $this->validate([
             'slug'        => ['required', 'string', 'max:255'],
             'description' => ['required', 'string', 'max:255'],
