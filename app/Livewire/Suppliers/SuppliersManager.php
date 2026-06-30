@@ -9,9 +9,11 @@ use App\Models\Supplier;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class SuppliersManager extends Component
 {
+    use WithPagination;
     public string $name = '';
 
     public string $phone = '';
@@ -43,12 +45,12 @@ class SuppliersManager extends Component
             'phone'                => ['required', 'string', 'max:20'],
             'email'                => ['nullable', 'email', 'max:255'],
             'cpf_cnpj'             => ['required', 'string', 'max:20'],
-            'address.street'       => ['required', 'string', 'max:255'],
-            'address.number'       => ['required', 'string', 'max:20'],
-            'address.neighborhood' => ['required', 'string', 'max:255'],
-            'address.city'         => ['required', 'string', 'max:255'],
-            'address.state'        => ['required', 'string', 'max:2'],
-            'address.zip_code'     => ['required', 'string', 'max:10'],
+            'address.street'       => ['', 'string', 'max:255'],
+            'address.number'       => ['', 'string', 'max:20'],
+            'address.neighborhood' => ['', 'string', 'max:255'],
+            'address.city'         => ['', 'string', 'max:255'],
+            'address.state'        => ['', 'string', 'max:2'],
+            'address.zip_code'     => ['', 'string', 'max:10'],
         ]);
 
         if ($this->editingId) {
@@ -70,19 +72,21 @@ class SuppliersManager extends Component
             ]);
         }
 
-        $address = Address::create([
-            'tenant_id'    => $supplier->tenant_id,
-            'street'       => $this->address['street'],
-            'neighborhood' => $this->address['neighborhood'],
-            'city'         => $this->address['city'],
-            'state'        => $this->address['state'],
-            'zip_code'     => $this->address['zip_code'],
-        ]);
+        if (! empty($this->address['zip_code'])) {
+            $address = Address::create([
+                'tenant_id'    => $supplier->tenant_id,
+                'street'       => $this->address['street'],
+                'neighborhood' => $this->address['neighborhood'],
+                'city'         => $this->address['city'],
+                'state'        => $this->address['state'],
+                'zip_code'     => $this->address['zip_code'],
+            ]);
 
-        $supplier->addresses()->attach($address->id, [
-            'number'     => $this->address['number'],
-            'complement' => $this->address['complement'] !== '' ? $this->address['complement'] : null,
-        ]);
+            $supplier->addresses()->attach($address->id, [
+                'number'     => $this->address['number'],
+                'complement' => $this->address['complement'] !== '' ? $this->address['complement'] : null,
+            ]);
+        }
 
         $this->resetForm();
     }
@@ -153,7 +157,7 @@ class SuppliersManager extends Component
     public function render(): Factory | View
     {
         return view('livewire.suppliers.suppliers-manager', [
-            'suppliers' => Supplier::all(),
+            'suppliers' => Supplier::query()->paginate(10)->onEachSide(1),
         ]);
     }
 }

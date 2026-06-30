@@ -32,7 +32,7 @@
                 $headers = [
                     ['label' => 'Descrição', 'class' => 'px-5 py-3 font-bold text-slate-700 dark:text-white', 'name' => 'description'],
                     ['label' => 'Slug', 'class' => 'px-5 py-3 text-slate-600 dark:text-slate-400', 'name' => 'slug'],
-                    ['label' => 'Ações', 'class' => 'text-right', 'name' => '']
+                    ['label' => 'Ações', 'class' => 'text-right', 'name' => 'action']
                 ]
             @endphp
             <x-crud-list title="Ambientes Cadastrados" :is-empty="$environments->isEmpty()" empty-message="Nenhum ambiente encontrado." :items="$environments" :headers="$headers" />

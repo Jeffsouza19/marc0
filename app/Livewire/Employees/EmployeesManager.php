@@ -9,9 +9,12 @@ use App\Models\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class EmployeesManager extends Component
 {
+    use WithPagination;
+
     public string $name = '';
 
     public string $phone = '';
@@ -22,7 +25,7 @@ class EmployeesManager extends Component
 
     public string $job_title = '';
 
-    public int $salary = 0;
+    public string $salary = '';
 
     // in cents
     public string $admission_date = '';
@@ -44,7 +47,7 @@ class EmployeesManager extends Component
             'email'          => ['nullable', 'email', 'max:255'],
             'cpf_cnpj'       => ['required', 'string', 'max:20'],
             'job_title'      => ['required', 'string', 'max:255'],
-            'salary'         => ['required', 'integer', 'min:0'],
+            'salary'         => ['required', 'string', 'min:0'],
             'admission_date' => ['required', 'date'],
             'dismissal_date' => ['nullable', 'date'],
             'user_id'        => ['nullable', 'exists:users,id'],
@@ -56,7 +59,7 @@ class EmployeesManager extends Component
             'email'          => $this->email,
             'cpf_cnpj'       => $this->cpf_cnpj,
             'job_title'      => $this->job_title,
-            'salary'         => $this->salary,
+            'salary'         => (int) str_replace(',', '', $this->salary),
             'admission_date' => $this->admission_date,
             'dismissal_date' => $this->dismissal_date,
             'user_id'        => $this->user_id,
@@ -84,7 +87,7 @@ class EmployeesManager extends Component
         $this->email          = $employee->email ?? '';
         $this->cpf_cnpj       = $employee->cpf_cnpj;
         $this->job_title      = $employee->job_title;
-        $this->salary         = $employee->salary;
+        $this->salary         = (string) $employee->salary;
         $this->admission_date = $employee->admission_date->format('Y-m-d');
         $this->dismissal_date = $employee->dismissal_date?->format('Y-m-d');
         $this->user_id        = $employee->user_id;
@@ -109,7 +112,7 @@ class EmployeesManager extends Component
         $this->email          = '';
         $this->cpf_cnpj       = '';
         $this->job_title      = '';
-        $this->salary         = 0;
+        $this->salary         = '0,00';
         $this->admission_date = '';
         $this->dismissal_date = null;
         $this->user_id        = null;

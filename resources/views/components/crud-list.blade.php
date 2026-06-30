@@ -6,7 +6,7 @@
     'headers' => []
 ])
 
-<div {{ $attributes->merge(['class' => 'md:col-span-8 glass rounded-2xl overflow-hidden flex flex-col h-fit']) }}>
+<div {{ $attributes->merge(['class' => 'md:col-span-8 glass-heavy rounded-2xl overflow-hidden flex flex-col h-fit']) }}>
     <div class="px-5 py-4 border-b border-black/10 dark:border-white/10 flex justify-between items-center bg-black/5 dark:bg-white/5">
         <h3 class="text-xs font-bold font-mono text-slate-700 dark:text-slate-200 tracking-wider uppercase">{{ $title }}</h3>
         <div class="flex gap-2">
@@ -27,20 +27,22 @@
             @foreach ($items as $environment)
                 <tr class="dark:hover:bg-white/5 hover:bg-black/5 transition-colors group">
                     @foreach($headers as $item)
-                        @if(!empty($item['name']))
+                        @if(!empty($item['name'] && $item['name'] != 'action'))
                             <td class="{{ $item['class'] }}">{{ $environment->{$item['name']} }}</td>
                         @endif
                     @endforeach
-                    <td class="px-5 py-3 text-right">
-                        <div class="flex justify-end gap-2">
-                            <button wire:click="edit({{ $environment->id }})" class="p-1 hover:bg-white/10 hover:text-indigo-400 rounded transition-all text-slate-500">
-                                <i data-lucide="edit-3" class="h-3.5 w-3.5"></i>
-                            </button>
-                            <button wire:click="delete({{ $environment->id }})" wire:confirm="Deseja excluir este ambiente?" class="p-1 hover:bg-white/10 hover:text-rose-400 rounded transition-all text-slate-500">
-                                <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
-                            </button>
-                        </div>
-                    </td>
+                    @if($item['name'] === 'action')
+                        <td class="px-5 py-3 text-right">
+                            <div class="flex justify-end gap-2">
+                                <button wire:click="edit({{ $environment->id }})" class="p-1 hover:bg-white/10 hover:text-indigo-400 rounded transition-all text-slate-500">
+                                    <i data-lucide="edit-3" class="h-3.5 w-3.5"></i>
+                                </button>
+                                <button wire:click="delete({{ $environment->id }})" wire:confirm="Deseja excluir este ambiente?" class="p-1 hover:bg-white/10 hover:text-rose-400 rounded transition-all text-slate-500">
+                                    <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+                                </button>
+                            </div>
+                        </td>
+                    @endif
                 </tr>
             @endforeach
             </tbody>
