@@ -125,7 +125,7 @@ class EmployeesManager extends Component
     public function render(): Factory | View
     {
         return view('livewire.employees.employees-manager', [
-            'employees' => Employee::all(),
+            'employees' => Employee::query()->paginate(10)->onEachSide(1),
             'users'     => User::all(), // to link employee to user
         ]);
     }

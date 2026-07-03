@@ -24,20 +24,20 @@
                 </tr>
             </thead>
             <tbody class="font-mono text-[12px] divide-y divide-white/5">
-            @foreach ($items as $environment)
+            @foreach ($items as $each)
                 <tr class="dark:hover:bg-white/5 hover:bg-black/5 transition-colors group">
                     @foreach($headers as $item)
                         @if(!empty($item['name'] && $item['name'] != 'action'))
-                            <td class="{{ $item['class'] }}">{{ $environment->{$item['name']} }}</td>
+                            <td class="{{ $item['class'] }}">{{ $each->{$item['name']} }}</td>
                         @endif
                     @endforeach
                     @if($item['name'] === 'action')
                         <td class="px-5 py-3 text-right">
                             <div class="flex justify-end gap-2">
-                                <button wire:click="edit({{ $environment->id }})" class="p-1 hover:bg-white/10 hover:text-indigo-400 rounded transition-all text-slate-500">
+                                <button wire:click="edit({{ $each->id }})" class="p-1 hover:bg-white/10 hover:text-indigo-400 rounded transition-all text-slate-500">
                                     <i data-lucide="edit-3" class="h-3.5 w-3.5"></i>
                                 </button>
-                                <button wire:click="delete({{ $environment->id }})" wire:confirm="Deseja excluir este ambiente?" class="p-1 hover:bg-white/10 hover:text-rose-400 rounded transition-all text-slate-500">
+                                <button wire:click="delete({{ $each->id }})" wire:confirm="Deseja excluir este ambiente?" class="p-1 hover:bg-white/10 hover:text-rose-400 rounded transition-all text-slate-500">
                                     <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
                                 </button>
                             </div>

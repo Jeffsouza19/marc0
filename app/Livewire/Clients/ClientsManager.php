@@ -9,9 +9,12 @@ use App\Models\Client;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class ClientsManager extends Component
 {
+    use WithPagination;
+
     public string $name = '';
 
     public string $phone = '';
@@ -59,12 +62,12 @@ class ClientsManager extends Component
             'phone'                    => ['required', 'string', 'max:20'],
             'email'                    => ['nullable', 'email', 'max:255'],
             'cpf_cnpj'                 => ['required', 'string', 'max:20'],
-            'addresses.*.street'       => ['required', 'string', 'max:255'],
-            'addresses.*.number'       => ['required', 'string', 'max:20'],
-            'addresses.*.neighborhood' => ['required', 'string', 'max:255'],
-            'addresses.*.city'         => ['required', 'string', 'max:255'],
-            'addresses.*.state'        => ['required', 'string', 'max:2'],
-            'addresses.*.zip_code'     => ['required', 'string', 'max:10'],
+            'addresses.*.street'       => ['nullable', 'string', 'max:255'],
+            'addresses.*.number'       => ['nullable', 'string', 'max:20'],
+            'addresses.*.neighborhood' => ['nullable', 'string', 'max:255'],
+            'addresses.*.city'         => ['nullable', 'string', 'max:255'],
+            'addresses.*.state'        => ['nullable', 'string', 'max:2'],
+            'addresses.*.zip_code'     => ['nullable', 'string', 'max:10'],
         ]);
 
         if ($this->editingId) {
@@ -170,7 +173,7 @@ class ClientsManager extends Component
     public function render(): Factory | View
     {
         return view('livewire.clients.clients-manager', [
-            'clients' => Client::all(),
+            'clients' => Client::query()->paginate(10)->onEachSide(1),
         ]);
     }
 }

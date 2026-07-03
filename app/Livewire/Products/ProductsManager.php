@@ -11,9 +11,12 @@ use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class ProductsManager extends Component
 {
+    use WithPagination;
+
     public string $slug = '';
 
     public string $brand = '';
@@ -120,7 +123,14 @@ class ProductsManager extends Component
     public function render(): Factory | View
     {
         return view('livewire.products.products-manager', [
-            'products'         => Product::with(['supplier', 'measurementUnit'])->get(),
+            'products'         => Product::with(['supplier', 'measurementUnit'])
+                ->paginate(10)
+                ->onEachSide(1)
+                ->through(function ($products) {
+                    $products->supplier_name = $products->supplier?->name;
+                    $products->measurement_unit_name = $products->measurementUnit?->name . ' (' . $products->measurementUnit?->abbreviation . ')';
+                    return $products;
+            }),
             'suppliers'        => Supplier::all(),
             'measurementUnits' => MeasurementUnit::all(),
         ]);
