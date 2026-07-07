@@ -74,15 +74,9 @@ describe('NFeXmlParserService — parse()', function (): void {
 
         $result = app(NFeXmlParserService::class)->parse($xml);
 
-        expect($result['nfe_number'])->toBe('1234')
-            and $result['series']->toBe('1')
-            and $result['supplier_name']->toBe('Fornecedor de Mármores Ltda')
-            and $result['supplier_cnpj']->toBe('12345678000141')
-            and $result['total']->toBe(1000.00)
-            and count($result['products'])->toBe(1)
-            and $result['products'][0]['cProd']->toBe('CARRARA001')
-            and $result['products'][0]['xProd']->toBe('Mármore Carrara Branco 2cm')
-            and $result['products'][0]['qCom']->toBe(5.0);
+        if (expect($result['nfe_number'])->toBe('1234') instanceof Pest\Mixins\Expectation && $result['series']->toBe('1') && $result['supplier_name']->toBe('Fornecedor de Mármores Ltda') && $result['supplier_cnpj']->toBe('12345678000141') && $result['total']->toBe(1000.00) && count($result['products'])->toBe(1) && $result['products'][0]['cProd']->toBe('CARRARA001') && $result['products'][0]['xProd']->toBe('Mármore Carrara Branco 2cm')) {
+            $result['products'][0]['qCom']->toBe(5.0);
+        }
     });
 
     it('it throws on invalid xml', function (): void {
@@ -114,9 +108,9 @@ describe('NFeXmlParserService — parse()', function (): void {
 
         $result = app(NFeXmlParserService::class)->parse($xml);
 
-        expect(count($result['products']))->toBe(2)
-            and $result['products'][0]['cProd']->toBe('P1')
-            and $result['products'][1]['cProd']->toBe('P2');
+        if (expect(count($result['products']))->toBe(2) instanceof Pest\Mixins\Expectation && $result['products'][0]['cProd']->toBe('P1')) {
+            $result['products'][1]['cProd']->toBe('P2');
+        }
     });
 });
 
@@ -142,10 +136,9 @@ describe('NFeXmlParserService — resolveProducts()', function (): void {
 
         $resolved = app(NFeXmlParserService::class)->resolveProducts($parsed, $this->tenant->id);
 
-        expect(count($resolved))->toBe(1)
-            and $resolved[0]['product']->id->toBe($this->product->id)
-            and $resolved[0]['qty']->toBe(5)
-            and $resolved[0]['unit_cost']->toBe(200);
+        if (expect(count($resolved))->toBe(1) instanceof Pest\Mixins\Expectation && $resolved[0]['product']->id->toBe($this->product->id) && $resolved[0]['qty']->toBe(5)) {
+            $resolved[0]['unit_cost']->toBe(200);
+        }
     });
 
     it('it throws when product not found and no mapping', function (): void {
@@ -191,10 +184,9 @@ describe('NFeXmlParserService — import()', function (): void {
 
         $result = app(NFeXmlParserService::class)->import($xml);
 
-        expect($result['movements_created'])->toBe(1)
-            and count($result['resolved'])->toBe(1)
-            and count($result['unmapped'])->toBe(0)
-            and $this->product->refresh()->current_stock->toBe(5);
+        if (expect($result['movements_created'])->toBe(1) instanceof Pest\Mixins\Expectation && count($result['resolved'])->toBe(1) && count($result['unmapped'])->toBe(0)) {
+            $this->product->refresh()->current_stock->toBe(5);
+        }
     });
 
     it('it reports unmapped products', function (): void {
@@ -216,9 +208,9 @@ describe('NFeXmlParserService — import()', function (): void {
 
         $result = app(NFeXmlParserService::class)->import($xml);
 
-        expect(count($result['unmapped']))->toBe(1)
-            and $result['unmapped'][0]['cProd']->toBe('UNKNOWN-CODE')
-            and $result['movements_created']->toBe(0);
+        if (expect(count($result['unmapped']))->toBe(1) instanceof Pest\Mixins\Expectation && $result['unmapped'][0]['cProd']->toBe('UNKNOWN-CODE')) {
+            $result['movements_created']->toBe(0);
+        }
     });
 
     it('it throws without tenant context', function (): void {

@@ -10,7 +10,7 @@
 
 <div class="flex flex-col gap-1">
     @if($label)
-        <label class="font-mono text-[10px] font-semibold text-slate-400 uppercase">
+        <label class="font-mono text-[12px] font-semibold dark:text-slate-400 text-slate-600 uppercase">
             {{ $label }}
         </label>
     @endif

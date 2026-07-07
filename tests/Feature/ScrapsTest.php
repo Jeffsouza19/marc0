@@ -62,8 +62,7 @@ describe('Scrap Model — lifecycle', function (): void {
 
         $scrap->discard('Material danificado no corte');
 
-        expect($scrap->refresh()->discarded_at)->not->toBeNull()
-            and $scrap->scrapStatus->name->toBe('Discarded');
+        expect($scrap->refresh()->discarded_at)->not->toBeNull() && $scrap->scrapStatus->name->toBe('Discarded');
     });
 
     it('reserve changes status to reserved', function (): void {
@@ -103,13 +102,16 @@ describe('Scrap Model — lifecycle', function (): void {
         $scrapB = Scrap::factory()->create(['tenant_id' => $tenantB->id, 'product_id' => $productB->id]);
 
         // Active tenant sees only own scraps
-        expect(Scrap::count())->toBe(1)
-            and Scrap::first()->id->toBe($scrapA->id);
+        if (expect(Scrap::count())->toBe(1) instanceof Pest\Mixins\Expectation) {
+            Scrap::first()->id->toBe($scrapA->id);
+        }
 
         // Switch to tenant B — sees only own scraps
         app(TenantManager::class)->setTenant($tenantB);
-        expect(Scrap::count())->toBe(1)
-            and Scrap::first()->id->toBe($scrapB->id);
+
+        if (expect(Scrap::count())->toBe(1) instanceof Pest\Mixins\Expectation) {
+            Scrap::first()->id->toBe($scrapB->id);
+        }
     });
 });
 

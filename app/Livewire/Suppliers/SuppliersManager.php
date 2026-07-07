@@ -14,6 +14,7 @@ use Livewire\WithPagination;
 class SuppliersManager extends Component
 {
     use WithPagination;
+
     public string $name = '';
 
     public string $phone = '';

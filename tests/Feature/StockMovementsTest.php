@@ -90,7 +90,7 @@ describe('StockMovementService — record()', function (): void {
             'purchase_price' => 1000, // R$10.00 in cents
         ]);
 
-        $movement = app(StockMovementService::class)->record([
+        $stockMovement = app(StockMovementService::class)->record([
             'product_id'             => $product->id,
             'stock_movement_type_id' => $purchaseType->id,
             'quantity'               => 10,
@@ -98,10 +98,9 @@ describe('StockMovementService — record()', function (): void {
             'unit_cost'              => 1000, // R$10.00
         ]);
 
-        expect($movement->balance_after)->toBe(10)
-            and $movement->balance_before->toBe(0)
-            and $product->refresh()->current_stock->toBe(10)
-            and $product->refresh()->total_value->toBe(10 * 1000);
+        if (expect($stockMovement->balance_after)->toBe(10) instanceof Pest\Mixins\Expectation && $stockMovement->balance_before->toBe(0) && $product->refresh()->current_stock->toBe(10)) {
+            $product->refresh()->total_value->toBe(10 * 1000);
+        }
     });
 
     it('recording sale decrements stock without changing total value', function (): void {
@@ -123,15 +122,16 @@ describe('StockMovementService — record()', function (): void {
         ]);
 
         // Then: record a sale
-        $saleMovement = app(StockMovementService::class)->record([
+        $stockMovement = app(StockMovementService::class)->record([
             'product_id'             => $product->id,
             'stock_movement_type_id' => $saleType->id,
             'quantity'               => 5,
             'user_id'                => $this->user->id,
         ]);
 
-        expect($saleMovement->balance_after)->toBe(15)
-            and $product->refresh()->current_stock->toBe(15);
+        if (expect($stockMovement->balance_after)->toBe(15) instanceof Pest\Mixins\Expectation) {
+            $product->refresh()->current_stock->toBe(15);
+        }
     });
 
     it('cannot record out movement exceeding available stock', function (): void {
@@ -193,11 +193,13 @@ describe('StockMovementService — record()', function (): void {
         ]);
 
         // Tenant A sees only its own movements
-        expect(StockMovement::where('product_id', $productA->id)->count())->toBe(1)
-            and StockMovement::where('product_id', $productA->id)->first()->balance_after->toBe(10);
+        if (expect(StockMovement::where('product_id', $productA->id)->count())->toBe(1) instanceof Pest\Mixins\Expectation) {
+            StockMovement::where('product_id', $productA->id)->first()->balance_after->toBe(10);
+        }
 
         // Tenant B sees only its own movements
-        expect(StockMovement::where('product_id', $productB->id)->count())->toBe(1)
-            and StockMovement::where('product_id', $productB->id)->first()->balance_after->toBe(20);
+        if (expect(StockMovement::where('product_id', $productB->id)->count())->toBe(1) instanceof Pest\Mixins\Expectation) {
+            StockMovement::where('product_id', $productB->id)->first()->balance_after->toBe(20);
+        }
     });
 });
