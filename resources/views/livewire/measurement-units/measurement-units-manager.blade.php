@@ -5,9 +5,9 @@
 
     <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
         {{-- Form --}}
-        <x-crud-form model-label="Ambiente" :editing-id="$editingId">
+        <x-crud-form model-label="Unidade de medida" :editing-id="$editingId">
             <form wire:submit="save" class="flex flex-col gap-4">
-                <x-input label="Name" name="name" wire:model="name" :disabled="$editingId" placeholder="Name"/>
+                <x-input label="Nome" name="name" wire:model="name" :disabled="$editingId" placeholder="Nome"/>
                 <x-input label="Abreviação" name="abbreviation" wire:model="abbreviation" placeholder="Abreviação" />
 
                 <div class="flex gap-2 pt-2 border-t border-white/10 mt-2">

@@ -81,4 +81,14 @@ class Project extends Model
     {
         return $this->hasMany(Sale::class);
     }
+
+    /**
+     * Get the images for this project.
+     *
+     * @return HasMany<ProjectImage, $this>
+     */
+    public function images(): HasMany
+    {
+        return $this->hasMany(ProjectImage::class);
+    }
 }

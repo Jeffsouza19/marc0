@@ -61,7 +61,7 @@ if ($flyout) {
 } else {
     $classes = Flux::classes()
         ->add(match ($variant) {
-            default => 'p-6 [:where(&)]:max-w-4xl [:where(&)]:min-w-xs shadow-lg rounded-xl',
+            default => 'p-6 [:where(&)]:max-w-6xl [:where(&)]:min-w-xs shadow-lg rounded-xl',
             'bare' => '',
         })
         ->add(match ($variant) {
