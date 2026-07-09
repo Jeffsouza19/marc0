@@ -23,6 +23,10 @@ class ProjectDetailsModal extends Component
 
     public bool $show = false;
 
+    public bool $showImagePreview = false;
+
+    public ?string $previewImageUrl = null;
+
     public ?Project $project = null;
 
     public ?ProjectVersion $version = null;
@@ -64,6 +68,12 @@ class ProjectDetailsModal extends Component
         $this->show    = false;
         $this->project = null;
         $this->version = null;
+    }
+
+    public function openImagePreview(string $url): void
+    {
+        $this->previewImageUrl  = $url;
+        $this->showImagePreview = true;
     }
 
     public function addItem(): void

@@ -16,7 +16,7 @@
                     <h4 class="text-lg font-bold text-white border-b border-white/10 pb-2">Itens do Projeto</h4>
 
                     @if($version && $version->items->count() > 0)
-                        <div class="space-y-2">
+                        <div class="space-y-2 max-h-[50vh] overflow-y-auto">
                             @foreach($version->items as $item)
                                 <div class="flex items-center justify-between bg-white/5 border border-white/10 p-3 rounded-xl">
                                     <div>
@@ -38,10 +38,9 @@
                                     </div>
                                 </div>
                             @endforeach
-
-                            <div class="text-right text-sm font-bold text-white pt-2">
-                                Total: R$ {{ number_format($version->total_amount, 2, ',', '.') }}
-                            </div>
+                        </div>
+                        <div class="text-right text-sm font-bold text-white pt-2">
+                            Total: R$ {{ number_format($version->total_amount, 2, ',', '.') }}
                         </div>
                     @else
                         <p class="text-sm text-slate-400">Nenhum item adicionado.</p>
@@ -71,22 +70,19 @@
                     <h4 class="text-lg font-bold text-white border-b border-white/10 pb-2">Imagens</h4>
 
                     @if($project->images->isNotEmpty())
-                        <div class="grid grid-cols-2 gap-3">
+                        <div class="grid grid-cols-2 gap-3 max-h-[50vh] overflow-y-auto mb-15">
                             @foreach($project->images as $image)
-                                <div class="relative group aspect-video rounded-lg overflow-hidden border border-white/10">
+                                <div class="relative group aspect-video rounded-lg overflow-hidden border border-white/10 cursor-pointer" wire:click="openImagePreview('{{ $image->url }}')">
                                     <img src="{{ $image->url }}" alt="Project Image" class="w-full h-full object-cover">
-                                    <button wire:click="removeImage({{ $image->id }})" class="absolute top-2 right-2 bg-red-500/80 hover:bg-red-500 text-white p-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+                                    <button wire:click.stop="removeImage({{ $image->id }})" class="absolute top-2 right-2 bg-red-500/80 hover:bg-red-500 text-white p-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
                                         <i data-lucide="trash-2" class="h-3 w-3"></i>
                                     </button>
                                 </div>
                             @endforeach
                         </div>
-                    @endif
-
-                    @if($project->images->isEmpty())
+                    @elseif($project->images->isEmpty())
                         <p class="text-sm text-slate-400">Nenhuma imagem adicionada.</p>
                     @endif
-
                     <div class="bg-white/5 border border-white/10 p-4 rounded-xl space-y-3">
                         <h5 class="text-sm font-bold text-white">Adicionar Imagem</h5>
                         <div class="flex items-center gap-2">
@@ -114,5 +110,14 @@
                 });
             });
         </script>
+    </flux:modal>
+
+    <!-- Image Preview Modal -->
+    <flux:modal wire:model.self="showImagePreview" name="image-preview"  class="w-full max-w-5xl">
+        <div class="relative flex items-center justify-center p-2">
+            @if($previewImageUrl)
+                <img src="{{ $previewImageUrl }}" class="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl">
+            @endif
+        </div>
     </flux:modal>
 </div>
