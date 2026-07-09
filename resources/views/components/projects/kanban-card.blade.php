@@ -1,7 +1,7 @@
 @props(['project', 'stage', 'stages'])
 
 @php
-    $isApproved = $stage->name === 'Aprovado';
+    $isApproved = $stage->name === 'Approved';
     $version = $project->versions->max('version_number') ?? 1;
 @endphp
 
@@ -12,11 +12,11 @@
 >
     <!-- Card Top Row -->
     <div class="flex justify-between items-start mb-2.5">
-        <span class="font-mono text-[9px] font-bold text-slate-400">
+        <span class="font-mono text-[9px] font-bold dark:text-slate-400 text-slate-600">
             PRJ-{{ $project->id }}
         </span>
         <div class="flex items-center gap-1.5">
-            <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded leading-none {{ $isApproved ? 'bg-white/10 text-slate-400' : 'bg-indigo-500/20 text-indigo-200 border border-indigo-500/30' }}">
+            <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded leading-none {{ $isApproved ? 'bg-green-600/10 text-green-600 border border-green-700' : 'bg-indigo-500/20 dark:text-indigo-200 text-indigo-600 border border-indigo-500/30' }}">
                 v{{ $version }}
             </span>
 
@@ -39,13 +39,13 @@
         </div>
     </div>
 
-    <h4 class="text-xs font-bold text-white leading-snug tracking-tight truncate {{ $isApproved ? 'line-through text-slate-400' : '' }}">
+    <h4 class="text-xs font-bold dark:text-white text-slate-700 leading-snug tracking-tight truncate {{ $isApproved ? 'line-through dark:text-slate-300 text-slate-500' : '' }}">
         {{ $project->name }}
     </h4>
-    <p class="text-[10px] text-slate-400 truncate mb-4">{{ $project->client_name }}</p>
+    <p class="text-[10px] dark:text-slate-400 text-slate-500 truncate mb-4">{{ $project->client_name }}</p>
 
     <!-- Progress bar (dummy logic for visual) -->
-    <div class="w-full bg-white/5 border border-white/5 h-1.5 rounded-full mb-3.5 relative overflow-hidden">
+    <div class="w-full dark:bg-white/5 border dark:border-white/5 bg-black/5 border-black/5 h-1.5 rounded-full mb-3.5 relative overflow-hidden">
         <div class="bg-linear-to-r from-indigo-500 to-cyan-400 h-1.5 rounded-full"
              style="width: {{ $isApproved ? 100 : 35 }}%">
         </div>
@@ -54,11 +54,11 @@
     <div class="flex justify-between items-center mt-auto">
         <div class="flex items-center gap-1 text-[10px] font-mono text-slate-400">
             @if($isApproved)
-                <i data-lucide="check-circle" class="h-3 w-3 text-emerald-400"></i>
-                <span class="text-emerald-400 font-bold">Concluído</span>
+                <i data-lucide="check-circle" class="h-3 w-3 text-green-600"></i>
+                <span class="text-green-600 font-bold">Concluído</span>
             @else
-                <i data-lucide="clock" class="h-3 w-3 text-slate-400"></i>
-                <span>Prazo: 5 dias</span>
+                <i data-lucide="clock" class="h-3 w-3 dark:text-slate-400 text-slate-600"></i>
+                <span class="text-slate-600 dark:text-slate-400">Prazo: 5 dias</span>
             @endif
         </div>
 

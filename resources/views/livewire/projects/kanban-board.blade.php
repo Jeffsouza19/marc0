@@ -10,13 +10,13 @@
     <div class="flex-1 overflow-x-auto min-h-125 py-1 pb-4">
         <div class="flex gap-4 h-full min-w-300">
             @foreach ($stages as $stage)
-                <div class="w-80 flex flex-col bg-slate-950/20 backdrop-blur-xl rounded-2xl border border-white/5 shrink-0">
+                <div class="w-80 flex flex-col dark:bg-slate-950/20 bg-slate-300/20 backdrop-blur-xl rounded-2xl border border-white/5 shrink-0">
                     <!-- Column Banner -->
                     <div class="p-3.5 bg-white/5 border-b border-white/10 rounded-t-2xl flex justify-between items-center shrink-0">
-                        <span class="text-xs font-bold font-mono text-slate-200 tracking-wide uppercase">
+                        <span class="text-xs font-bold font-mono dark:text-slate-200 text-slate-800 tracking-wide uppercase">
                             {{ $stage->name }}
                         </span>
-                        <span class="text-[10px] font-mono font-bold bg-white/10 text-slate-300 border border-white/5 px-2 py-0.5 rounded-full">
+                        <span class="text-[10px] font-mono font-bold bg-white/10 dark:text-slate-300 text-slate-700 border border-white/5 px-2 py-0.5 rounded-full">
                             {{ $projects->where('kanban_stage_id', $stage->id)->count() }}
                         </span>
                     </div>
