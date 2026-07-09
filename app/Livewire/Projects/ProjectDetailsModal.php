@@ -1,0 +1,181 @@
+<?php
+
+declare(strict_types = 1);
+
+namespace App\Livewire\Projects;
+
+use App\Models\Product;
+use App\Models\Project;
+use App\Models\ProjectImage;
+use App\Models\ProjectItem;
+use App\Models\ProjectVersion;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Storage;
+use Livewire\Attributes\On;
+use Livewire\Component;
+use Livewire\WithFileUploads;
+
+class ProjectDetailsModal extends Component
+{
+    use WithFileUploads;
+
+    public bool $show = false;
+
+    public ?Project $project = null;
+
+    public ?ProjectVersion $version = null;
+
+    // Item form
+    public ?int $selectedProductId = null;
+
+    public float $quantity = 1.0;
+
+    // Image upload
+    /** @var mixed */
+    public $newImage;
+
+    #[On('open-project-details')]
+    public function openModal(int $projectId): void
+    {
+        $this->project = Project::with(['versions', 'images'])->findOrFail($projectId);
+
+        $this->version = $this->project->versions()->latest('version_number')->first();
+
+        if (! $this->version) {
+            $this->version = ProjectVersion::create([
+                'project_id'     => $this->project->id,
+                'version_number' => 1,
+                'name'           => 'V1',
+                'status'         => 'draft',
+                'total_amount'   => 0,
+            ]);
+        }
+
+        $this->version->load('items.product');
+
+        $this->resetItemForm();
+        $this->show = true;
+    }
+
+    public function closeModal(): void
+    {
+        $this->show    = false;
+        $this->project = null;
+        $this->version = null;
+    }
+
+    public function addItem(): void
+    {
+        if (! $this->version instanceof ProjectVersion || ! $this->selectedProductId) {
+            return;
+        }
+
+        $product = Product::find($this->selectedProductId);
+
+        if (! $product) {
+            return;
+        }
+
+        $unitPrice = (float) $product->suggested_sale_price;
+        $subtotal  = $unitPrice * $this->quantity;
+
+        ProjectItem::create([
+            'project_version_id' => $this->version->id,
+            'product_id'         => $this->selectedProductId,
+            'quantity'           => $this->quantity,
+            'unit_price'         => $unitPrice,
+            'subtotal'           => $subtotal,
+        ]);
+
+        $this->updateVersionTotal();
+        if ($this->version instanceof ProjectVersion) {
+            $this->version->load('items.product');
+        }
+        $this->resetItemForm();
+    }
+
+    public function updateQuantity(int $itemId, float $quantity): void
+    {
+        $item = ProjectItem::find($itemId);
+
+        if ($item && $item->project_version_id === $this->version?->id) {
+            $item->quantity = $quantity;
+            $item->subtotal = $item->unit_price * $quantity;
+            $item->save();
+
+            $this->updateVersionTotal();
+            if ($this->version instanceof ProjectVersion) {
+                $this->version->load('items.product');
+            }
+        }
+    }
+
+    public function removeItem(int $itemId): void
+    {
+        $item = ProjectItem::find($itemId);
+
+        if ($item && $item->project_version_id === $this->version?->id) {
+            $item->delete();
+
+            $this->updateVersionTotal();
+            if ($this->version instanceof ProjectVersion) {
+                $this->version->load('items.product');
+            }
+        }
+    }
+
+    private function updateVersionTotal(): void
+    {
+        if ($this->version instanceof ProjectVersion) {
+            $total = $this->version->items()->sum('subtotal');
+            $this->version->update(['total_amount' => $total]);
+        }
+    }
+
+    private function resetItemForm(): void
+    {
+        $this->selectedProductId = null;
+        $this->quantity          = 1.0;
+    }
+
+    public function uploadImage(): void
+    {
+        $this->validate([
+            'newImage' => 'image|max:5120', // 5MB max
+        ]);
+
+        if ($this->project instanceof \App\Models\Project && $this->newImage) {
+            /** @var \Illuminate\Http\UploadedFile $image */
+            $image = $this->newImage;
+            $path = $image->store('project-images', 'public');
+
+            ProjectImage::create([
+                'project_id' => $this->project->id,
+                'path'       => $path,
+            ]);
+
+            $this->project->load('images');
+            $this->newImage = null;
+        }
+    }
+
+    public function removeImage(int $imageId): void
+    {
+        $image = ProjectImage::find($imageId);
+
+        if ($image && $image->project_id === $this->project?->id) {
+            Storage::disk('public')->delete($image->path);
+            $image->delete();
+
+            $this->project->load('images');
+        }
+    }
+
+    public function render(): Factory | View
+    {
+        return view('livewire.projects.project-details-modal', [
+            'products' => Product::orderBy('slug')->get(),
+        ]);
+    }
+}
