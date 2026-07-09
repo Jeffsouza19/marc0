@@ -11,6 +11,7 @@ use App\Models\ProjectItem;
 use App\Models\ProjectVersion;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -89,9 +90,11 @@ class ProjectDetailsModal extends Component
         ]);
 
         $this->updateVersionTotal();
+
         if ($this->version instanceof ProjectVersion) {
             $this->version->load('items.product');
         }
+
         $this->resetItemForm();
     }
 
@@ -105,6 +108,7 @@ class ProjectDetailsModal extends Component
             $item->save();
 
             $this->updateVersionTotal();
+
             if ($this->version instanceof ProjectVersion) {
                 $this->version->load('items.product');
             }
@@ -119,6 +123,7 @@ class ProjectDetailsModal extends Component
             $item->delete();
 
             $this->updateVersionTotal();
+
             if ($this->version instanceof ProjectVersion) {
                 $this->version->load('items.product');
             }
@@ -145,10 +150,10 @@ class ProjectDetailsModal extends Component
             'newImage' => 'image|max:5120', // 5MB max
         ]);
 
-        if ($this->project instanceof \App\Models\Project && $this->newImage) {
-            /** @var \Illuminate\Http\UploadedFile $image */
+        if ($this->project instanceof Project && $this->newImage) {
+            /** @var UploadedFile $image */
             $image = $this->newImage;
-            $path = $image->store('project-images', 'public');
+            $path  = $image->store('project-images', 's3');
 
             ProjectImage::create([
                 'project_id' => $this->project->id,
@@ -165,7 +170,7 @@ class ProjectDetailsModal extends Component
         $image = ProjectImage::find($imageId);
 
         if ($image && $image->project_id === $this->project?->id) {
-            Storage::disk('public')->delete($image->path);
+            Storage::disk('s3')->delete($image->path);
             $image->delete();
 
             $this->project->load('images');
