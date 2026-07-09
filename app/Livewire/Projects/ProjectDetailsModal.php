@@ -43,7 +43,7 @@ class ProjectDetailsModal extends Component
     #[On('open-project-details')]
     public function openModal(int $projectId): void
     {
-        $this->project = Project::with(['versions', 'images'])->findOrFail($projectId);
+        $this->project = Project::with(['versions', 'images', 'kanbanStage', 'tenant'])->findOrFail($projectId);
 
         $this->version = $this->project->versions()->latest('version_number')->first();
 
@@ -91,13 +91,23 @@ class ProjectDetailsModal extends Component
         $unitPrice = (float) $product->suggested_sale_price;
         $subtotal  = $unitPrice * $this->quantity;
 
-        ProjectItem::create([
-            'project_version_id' => $this->version->id,
-            'product_id'         => $this->selectedProductId,
-            'quantity'           => $this->quantity,
-            'unit_price'         => $unitPrice,
-            'subtotal'           => $subtotal,
-        ]);
+        $existingItem = ProjectItem::where('project_version_id', $this->version->id)
+            ->where('product_id', $this->selectedProductId)
+            ->first();
+
+        if ($existingItem) {
+            $existingItem->quantity += $this->quantity;
+            $existingItem->subtotal = $existingItem->quantity * $existingItem->unit_price;
+            $existingItem->save();
+        } else {
+            ProjectItem::create([
+                'project_version_id' => $this->version->id,
+                'product_id'         => $this->selectedProductId,
+                'quantity'           => $this->quantity,
+                'unit_price'         => $unitPrice,
+                'subtotal'           => $subtotal,
+            ]);
+        }
 
         $this->updateVersionTotal();
 

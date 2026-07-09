@@ -96,7 +96,12 @@
                 </div>
             </div>
 
-            <div class="flex justify-end pt-4 border-t border-white/10">
+            <div class="flex justify-end gap-3 pt-4 border-t border-white/10">
+                @if(strtolower($project->kanbanStage?->name ?? '') === 'approved')
+                    <a href="{{ route('tenant.projects.finalize', ['tenant' => $project->tenant->slug, 'project' => $project->id]) }}" class="px-4 py-2 bg-indigo-500 hover:bg-indigo-600 border border-indigo-500/50 text-white font-mono text-xs font-bold rounded-xl transition-all flex items-center justify-center shadow-[0_0_15px_rgba(99,102,241,0.5)] cursor-pointer">
+                        Visualizar Venda
+                    </a>
+                @endif
                 <button wire:click="closeModal" class="px-4 py-2 bg-white/10 hover:bg-white/15 border border-white/10 text-white font-mono text-xs font-bold rounded-xl transition-all cursor-pointer">
                     Fechar
                 </button>
