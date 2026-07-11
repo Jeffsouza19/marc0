@@ -13,11 +13,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->redirectGuestsTo(function (): string {
-            $tenantManager = app(App\Support\TenantManager::class);
+        $middleware->redirectGuestsTo(function (Illuminate\Http\Request $request): string {
+            if ($tenantSlug = $request->route('tenant')) {
+                return route('login', ['tenant' => $tenantSlug]);
+            }
 
-            if ($tenantManager->hasTenant()) {
-                return route('login', ['tenant' => $tenantManager->getTenant()->slug]);
+            $tenant = app(App\Support\TenantManager::class)->getTenant();
+            if ($tenant) {
+                return route('login', ['tenant' => $tenant->slug]);
             }
 
             return route('central.landing');
