@@ -8,7 +8,7 @@ use App\Support\TenantManager;
 use Illuminate\Support\Facades\Route;
 
 /** @var string $appUrl */
-$appUrl = config('app.url', 'localhost');
+$appUrl        = config('app.url', 'localhost');
 $centralDomain = parse_url($appUrl, PHP_URL_HOST) ?: 'localhost';
 $centralDomain = ltrim($centralDomain, '.');
 
@@ -40,18 +40,23 @@ Route::domain('{tenant}.' . $centralDomain)->middleware(['web', TenantMiddleware
         return app(TenantManager::class)->getTenantId();
     });
 
-    // Magic Link Login Request
+    // Password Login (Default)
     Route::get('/login', function (): Illuminate\Contracts\View\Factory | Illuminate\Contracts\View\View {
-        return view('auth.login-magic');
+        return view('auth.login');
     })->name('login');
+
+    // Magic Link Login Request
+    Route::get('/login/magic', function (): Illuminate\Contracts\View\Factory | Illuminate\Contracts\View\View {
+        return view('auth.login-magic');
+    })->name('tenant.magic.login.request');
 
     // Magic Link Login Callback
     Route::get('/login/magic/{token}', [App\Http\Controllers\Auth\MagicLinkLoginController::class, 'login'])->name('tenant.magic.login');
 
     Route::get('/login/2fa', function (): Illuminate\Contracts\View\Factory | Illuminate\Contracts\View\View {
-        /** @var \App\Support\TenantManager $tenantManager */
+        /** @var TenantManager $tenantManager */
         $tenantManager = app(TenantManager::class);
-        $tenantSlug = (string) $tenantManager->getTenant()?->slug;
+        $tenantSlug    = (string) $tenantManager->getTenant()?->slug;
 
         return view('auth.login-2fa', ['tenantSlug' => $tenantSlug]);
     })->name('tenant.login.2fa');

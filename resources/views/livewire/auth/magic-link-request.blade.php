@@ -34,8 +34,11 @@
         @endif
 
         <div class="mt-6 text-center border-t border-zinc-100 dark:border-zinc-800 pt-6">
-            <a href="#" class="text-sm font-medium text-zinc-500 hover:text-indigo-600 dark:text-zinc-400 dark:hover:text-indigo-400 transition-colors">
-                Entrar com Senha (Fallback)
+            @php
+                $tenantSlug = app(\App\Support\TenantManager::class)->getTenant()?->slug ?? request()->route('tenant');
+            @endphp
+            <a href="{{ route('login', ['tenant' => $tenantSlug]) }}" class="text-sm font-medium text-zinc-500 hover:text-indigo-600 dark:text-zinc-400 dark:hover:text-indigo-400 transition-colors">
+                Entrar com Senha (Padrão)
             </a>
         </div>
     </flux:card>
