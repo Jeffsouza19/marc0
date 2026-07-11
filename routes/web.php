@@ -7,8 +7,9 @@ use App\Models\Project;
 use App\Support\TenantManager;
 use Illuminate\Support\Facades\Route;
 
-// Get central domain from app.url configuration
-$centralDomain = parse_url(config('app.url'), PHP_URL_HOST) ?: 'localhost';
+/** @var string $appUrl */
+$appUrl = config('app.url', 'localhost');
+$centralDomain = parse_url($appUrl, PHP_URL_HOST) ?: 'localhost';
 $centralDomain = ltrim($centralDomain, '.');
 
 // Central Domain Routes
@@ -47,15 +48,18 @@ Route::domain('{tenant}.' . $centralDomain)->middleware(['web', TenantMiddleware
     // Magic Link Login Callback
     Route::get('/login/magic/{token}', [App\Http\Controllers\Auth\MagicLinkLoginController::class, 'login'])->name('tenant.magic.login');
 
-    // 2FA Challenge page
     Route::get('/login/2fa', function (): Illuminate\Contracts\View\Factory | Illuminate\Contracts\View\View {
-        $tenantSlug = app(TenantManager::class)->getTenant()->slug;
+        /** @var \App\Support\TenantManager $tenantManager */
+        $tenantManager = app(TenantManager::class);
+        $tenantSlug = (string) $tenantManager->getTenant()?->slug;
 
         return view('auth.login-2fa', ['tenantSlug' => $tenantSlug]);
     })->name('tenant.login.2fa');
 
     // Protected Tenant Routes
     Route::middleware(['auth'])->group(function (): void {
+        Route::post('/logout', App\Http\Controllers\Auth\LogoutController::class)->name('tenant.logout');
+
         // Dashboard
 
         Route::get('/dashboard', function (): Illuminate\Contracts\View\Factory | Illuminate\Contracts\View\View {
