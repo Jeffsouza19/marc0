@@ -2,7 +2,10 @@
 
 @php
     $isApproved = $stage->name === 'Approved';
-    $version = $project->versions->max('version_number') ?? 1;
+    $approvedVersion = $project->versions->firstWhere('status', 'approved');
+    $version = ($isApproved && $approvedVersion) 
+        ? $approvedVersion->version_number 
+        : ($project->versions->max('version_number') ?? 1);
 @endphp
 
 <div

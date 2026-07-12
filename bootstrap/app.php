@@ -19,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             $tenant = app(App\Support\TenantManager::class)->getTenant();
+
             if ($tenant) {
                 return route('login', ['tenant' => $tenant->slug]);
             }

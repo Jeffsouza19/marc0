@@ -13,12 +13,13 @@ use Illuminate\Support\Facades\Storage;
 /**
  * @property int $id
  * @property int $project_id
+ * @property int|null $project_version_id
  * @property string $path
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read string $url
  */
-#[Fillable(['project_id', 'path'])]
+#[Fillable(['project_id', 'project_version_id', 'path'])]
 class ProjectImage extends Model
 {
     /**
@@ -29,6 +30,16 @@ class ProjectImage extends Model
     public function project(): BelongsTo
     {
         return $this->belongsTo(Project::class);
+    }
+
+    /**
+     * Get the version that owns the image.
+     *
+     * @return BelongsTo<ProjectVersion, $this>
+     */
+    public function projectVersion(): BelongsTo
+    {
+        return $this->belongsTo(ProjectVersion::class);
     }
 
     /**

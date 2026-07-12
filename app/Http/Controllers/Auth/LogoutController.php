@@ -24,8 +24,8 @@ class LogoutController extends Controller
 
         /** @var TenantManager $tenantManager */
         $tenantManager = app(TenantManager::class);
-        $tenant = $tenantManager->getTenant();
-        $tenantSlug = $tenant ? $tenant->slug : (string) request()->route('tenant');
+        $tenant        = $tenantManager->getTenant();
+        $tenantSlug    = $tenant ? $tenant->slug : (string) request()->route('tenant');
 
         return redirect()->route('login', ['tenant' => $tenantSlug]);
     }

@@ -31,6 +31,8 @@ class ProjectDetailsModal extends Component
 
     public ?ProjectVersion $version = null;
 
+    public ?int $selectedVersionId = null;
+
     // Item form
     public ?int $selectedProductId = null;
 
@@ -45,7 +47,8 @@ class ProjectDetailsModal extends Component
     {
         $this->project = Project::with(['versions', 'images', 'kanbanStage', 'tenant'])->findOrFail($projectId);
 
-        $this->version = $this->project->versions()->latest('version_number')->first();
+        $this->version = $this->project->versions()->where('status', 'approved')->first()
+            ?? $this->project->versions()->latest('version_number')->first();
 
         if (! $this->version) {
             $this->version = ProjectVersion::create([
@@ -55,12 +58,55 @@ class ProjectDetailsModal extends Component
                 'status'         => 'draft',
                 'total_amount'   => 0,
             ]);
+            $this->project->load('versions');
         }
 
-        $this->version->load('items.product');
+        $this->selectedVersionId = $this->version->id;
+        $this->version->load(['items.product', 'images']);
 
         $this->resetItemForm();
         $this->show = true;
+    }
+
+    public function updatedSelectedVersionId(?int $value): void
+    {
+        if ($value && $this->project instanceof Project) {
+            $this->version = $this->project->versions()->find($value);
+            $this->version?->load(['items.product', 'images']);
+        }
+    }
+
+    public function cloneVersion(): void
+    {
+        if ($this->version instanceof ProjectVersion && $this->project instanceof Project) {
+            $newVersion = $this->version->clone();
+            $this->project->load('versions');
+            $this->version           = $newVersion;
+            $this->selectedVersionId = $newVersion->id;
+            $this->version->load(['items.product', 'images']);
+        }
+    }
+
+    public function newVersion(): void
+    {
+        if ($this->project instanceof Project) {
+            /** @var int|null $maxVersion */
+            $maxVersion        = $this->project->versions()->max('version_number');
+            $nextVersionNumber = (int) ($maxVersion ?? 0) + 1;
+
+            $newVersion = ProjectVersion::create([
+                'project_id'     => $this->project->id,
+                'version_number' => $nextVersionNumber,
+                'name'           => 'V' . $nextVersionNumber,
+                'status'         => 'draft',
+                'total_amount'   => 0,
+            ]);
+
+            $this->project->load('versions');
+            $this->version           = $newVersion;
+            $this->selectedVersionId = $newVersion->id;
+            $this->version->load(['items.product', 'images']);
+        }
     }
 
     public function closeModal(): void
@@ -170,17 +216,18 @@ class ProjectDetailsModal extends Component
             'newImage' => 'image|max:5120', // 5MB max
         ]);
 
-        if ($this->project instanceof Project && $this->newImage) {
+        if ($this->project instanceof Project && $this->version instanceof ProjectVersion && $this->newImage) {
             /** @var UploadedFile $image */
             $image = $this->newImage;
             $path  = $image->store('project-images', 's3');
 
             ProjectImage::create([
-                'project_id' => $this->project->id,
-                'path'       => $path,
+                'project_id'         => $this->project->id,
+                'project_version_id' => $this->version->id,
+                'path'               => $path,
             ]);
 
-            $this->project->load('images');
+            $this->version->load('images');
             $this->newImage = null;
         }
     }
@@ -189,11 +236,11 @@ class ProjectDetailsModal extends Component
     {
         $image = ProjectImage::find($imageId);
 
-        if ($image && $image->project_id === $this->project?->id) {
+        if ($image && $image->project_version_id === $this->version?->id) {
             Storage::disk('s3')->delete($image->path);
             $image->delete();
 
-            $this->project->load('images');
+            $this->version?->load('images');
         }
     }
 

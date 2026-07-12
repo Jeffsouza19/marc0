@@ -35,6 +35,8 @@ class KanbanBoard extends Component
 
     public ?int $approvingVersionId = null;
 
+    public ?Project $projectToApprove = null;
+
     /**
      * Move a project to a new stage.
      */
@@ -45,23 +47,17 @@ class KanbanBoard extends Component
 
         if ($stage->name === 'Approved') {
             $this->approvingProjectId = $projectId;
-            // Get the first draft version or create one if none exists
-            $version = $project->versions()->where('status', 'draft')->first();
+            $this->projectToApprove   = $project; // We will need to define this property
+
+            // Get the first draft version or latest version as default selection
+            $version = $project->versions()->where('status', 'draft')->latest('version_number')->first()
+                ?? $project->versions()->latest('version_number')->first();
 
             if ($version) {
                 $this->approvingVersionId = $version->id;
                 $this->showApprovalModal  = true;
             } else {
-                // If no draft version, maybe check if there's already an approved one
-                $approved = $project->versions()->where('status', 'approved')->first();
-
-                if ($approved) {
-                    $project->kanban_stage_id = $stageId;
-                    $project->save();
-                } else {
-                    // This shouldn't happen with normal flow, but handle it
-                    session()->flash('error', 'No project version found to approve.');
-                }
+                session()->flash('error', 'No project version found to approve.');
             }
 
             return;
@@ -84,21 +80,16 @@ class KanbanBoard extends Component
         if ($project->kanban_stage_id !== $stageId) {
             if ($stage->name === 'Approved' || $stage->name === 'Aprovado') {
                 $this->approvingProjectId = $projectId;
-                $version                  = $project->versions()->where('status', 'draft')->first();
+                $this->projectToApprove   = $project;
+
+                $version = $project->versions()->where('status', 'draft')->latest('version_number')->first()
+                    ?? $project->versions()->latest('version_number')->first();
 
                 if ($version) {
                     $this->approvingVersionId = $version->id;
                     $this->showApprovalModal  = true;
-                    // Will update order later if confirmed, or we can just update order now for others
                 } else {
-                    $approved = $project->versions()->where('status', 'approved')->first();
-
-                    if ($approved) {
-                        $project->kanban_stage_id = $stageId;
-                        $project->save();
-                    } else {
-                        session()->flash('error', 'No project version found to approve.');
-                    }
+                    session()->flash('error', 'No project version found to approve.');
                 }
             } else {
                 $project->kanban_stage_id = $stageId;

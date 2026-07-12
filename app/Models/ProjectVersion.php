@@ -48,6 +48,16 @@ class ProjectVersion extends Model
     }
 
     /**
+     * Get the images for this project version.
+     *
+     * @return HasMany<ProjectImage, $this>
+     */
+    public function images(): HasMany
+    {
+        return $this->hasMany(ProjectImage::class);
+    }
+
+    /**
      * Clone this version with all its items.
      */
     public function clone(?string $name = null): self
@@ -57,9 +67,11 @@ class ProjectVersion extends Model
             /** @var Project $project */
             $project = $this->project;
             /** @var int|null $maxVersion */
-            $maxVersion                 = $project->versions()->max('version_number');
-            $newVersion->version_number = (int) ($maxVersion ?? 0) + 1;
-            $newVersion->name           = $name ?? ($this->name . ' (Clone)');
+            $maxVersion        = $project->versions()->max('version_number');
+            $nextVersionNumber = (int) ($maxVersion ?? 0) + 1;
+
+            $newVersion->version_number = $nextVersionNumber;
+            $newVersion->name           = $name ?? ('V' . $nextVersionNumber);
             $newVersion->status         = 'draft';
             $newVersion->save();
 
@@ -67,6 +79,12 @@ class ProjectVersion extends Model
                 $newItem                     = $item->replicate();
                 $newItem->project_version_id = $newVersion->id;
                 $newItem->save();
+            }
+
+            foreach ($this->images as $image) {
+                $newImage                     = $image->replicate();
+                $newImage->project_version_id = $newVersion->id;
+                $newImage->save();
             }
 
             return $newVersion;

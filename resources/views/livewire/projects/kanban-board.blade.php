@@ -76,6 +76,19 @@
                 <p class="text-sm text-slate-400 mt-2">Deseja aprovar este projeto e gerar a venda?</p>
             </div>
 
+            @if($projectToApprove)
+            <div class="bg-white/5 border border-white/10 p-4 rounded-xl space-y-3">
+                <label class="text-sm font-bold text-white block">Selecione a Versão para Aprovar</label>
+                <select wire:model="approvingVersionId" class="dark:bg-black bg-white border dark:border-white/10 border-black/10 rounded-xl px-3 py-2 text-sm text-slate-700 dark:text-white placeholder-slate-400 focus:ring-1 focus:ring-indigo-400 w-full focus:outline-none">
+                    <option value="">Selecione uma versão...</option>
+                    @foreach($projectToApprove->versions as $v)
+                        <option value="{{ $v->id }}">{{ $v->name }} (R$ {{ number_format($v->total_amount, 2, ',', '.') }})</option>
+                    @endforeach
+                </select>
+                @error('approvingVersionId') <span class="text-xs text-red-400">{{ $message }}</span> @enderror
+            </div>
+            @endif
+
             <div class="flex justify-end gap-2 pt-4 border-t border-white/10">
                 <button x-on:click="$wire.showApprovalModal = false" class="px-3.5 py-2 border border-white/10 rounded-xl text-xs font-mono font-medium text-slate-400 hover:bg-white/5 cursor-pointer">
                     Cancelar
