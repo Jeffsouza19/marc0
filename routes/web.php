@@ -142,6 +142,11 @@ Route::domain('{tenant}.' . $centralDomain)->middleware(['web', TenantMiddleware
         Route::get('/service-orders', function (): Illuminate\Contracts\View\Factory | Illuminate\Contracts\View\View {
             return view('tenant.service-orders');
         })->name('tenant.service-orders');
+
+        // Documentation
+        Route::get('/docs', function (): Illuminate\Contracts\View\Factory | Illuminate\Contracts\View\View {
+            return view('tenant.docs');
+        })->name('tenant.docs');
     });
 
     // WhatsApp Webhook (no auth required — external webhook)

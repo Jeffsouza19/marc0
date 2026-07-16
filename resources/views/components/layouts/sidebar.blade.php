@@ -73,6 +73,13 @@
                     label="Ordens de Serviço"
                     :active="request()->routeIs('tenant.service-orders')" />
 
+        <x-nav-section label="Documentação" />
+
+        <x-nav-item :href="route('tenant.docs', ['tenant' => $slug])"
+                    icon="book-open"
+                    label="Documentação"
+                    :active="request()->routeIs('tenant.docs')" />
+
         <x-nav-section label="Configurações" />
 
         <x-nav-item :href="route('tenant.settings.roles', ['tenant' => $slug])"

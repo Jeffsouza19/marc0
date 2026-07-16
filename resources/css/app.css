@@ -177,3 +177,65 @@ body {
     right: 15%;
     animation: float-blob-2 25s infinite alternate ease-in-out;
 }
+
+/* Rendered Markdown content (Docs Browser) */
+.docs-content h1, .docs-content h2, .docs-content h3, .docs-content h4 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #1e293b;
+    margin-top: 1.75em;
+    margin-bottom: 0.75em;
+}
+.dark .docs-content h1, .dark .docs-content h2, .dark .docs-content h3, .dark .docs-content h4 {
+    color: #f1f5f9;
+}
+.docs-content h1 { font-size: 1.6rem; }
+.docs-content h2 { font-size: 1.3rem; }
+.docs-content h3 { font-size: 1.1rem; }
+.docs-content h1:first-child, .docs-content h2:first-child, .docs-content h3:first-child { margin-top: 0; }
+.docs-content p, .docs-content ul, .docs-content ol, .docs-content blockquote, .docs-content table {
+    margin-bottom: 1em;
+    color: #475569;
+    line-height: 1.7;
+}
+.dark .docs-content p, .dark .docs-content ul, .dark .docs-content ol, .dark .docs-content blockquote {
+    color: #cbd5e1;
+}
+.docs-content ul, .docs-content ol { padding-left: 1.4em; }
+.docs-content ul { list-style: disc; }
+.docs-content ol { list-style: decimal; }
+.docs-content a { color: #6366f1; text-decoration: underline; text-underline-offset: 2px; }
+.dark .docs-content a { color: #a5b4fc; }
+.docs-content strong { font-weight: 700; color: inherit; }
+.docs-content code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 0.35em;
+    padding: 0.1em 0.4em;
+}
+.docs-content pre {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75em;
+    padding: 1em;
+    overflow-x: auto;
+    margin-bottom: 1em;
+}
+.docs-content pre code { background: none; border: none; padding: 0; }
+.docs-content blockquote {
+    border-left: 3px solid #6366f1;
+    padding-left: 1em;
+    font-style: italic;
+    opacity: 0.9;
+}
+.docs-content table { width: 100%; border-collapse: collapse; font-size: 0.85em; }
+.docs-content th, .docs-content td {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.5em 0.75em;
+    text-align: left;
+}
+.docs-content th { font-family: var(--font-mono); text-transform: uppercase; font-size: 0.75em; letter-spacing: 0.05em; }
+.docs-content hr { border-color: rgba(255, 255, 255, 0.1); margin: 1.5em 0; }
+.docs-content img { border-radius: 0.75em; max-width: 100%; }
