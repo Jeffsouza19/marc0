@@ -9,7 +9,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <flux:card class="flex flex-col items-center justify-center p-8 gap-4 border-dashed">
-                        <flux:icon icon="document-text" size="xl" class="text-primary" />
+                        <flux:icon icon="document-text" size="xl" class="text-slate-700 dark:text-slate-100" />
                         <div class="text-center">
                             <flux:heading>Fatura do Cliente</flux:heading>
                             <flux:text>Resumo limpo para o cliente.</flux:text>
@@ -24,7 +24,7 @@
                     </flux:card>
 
                     <flux:card class="flex flex-col items-center justify-center p-8 gap-4 border-dashed">
-                        <flux:icon icon="clipboard-document-list" size="xl" class="text-secondary" />
+                        <flux:icon icon="clipboard-document-list" size="xl" class="text-slate-700 dark:text-slate-100" />
                         <div class="text-center">
                             <flux:heading>Manifesto de Produção</flux:heading>
                             <flux:text>Lista detalhada de materiais.</flux:text>
